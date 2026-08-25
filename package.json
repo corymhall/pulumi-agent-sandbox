@@ -1,0 +1,29 @@
+{
+    "name": "pulumi-agent-sandbox-policy",
+    "version": "0.0.1",
+    "private": true,
+    "scripts": {
+        "build": "npm run clean --silent && tsc",
+        "check": "npm run format:check && npm run lint && npm run typecheck",
+        "clean": "node -e \"require('node:fs').rmSync('bin', { recursive: true, force: true })\"",
+        "format": "oxfmt .",
+        "format:check": "oxfmt --check .",
+        "lint": "oxlint .",
+        "lint:fix": "oxlint --fix .",
+        "test": "npm run check && npm run test:unit",
+        "test:unit": "npm run build --silent && find bin/policies -type f -name '*.test.js' -exec node --test {} +",
+        "typecheck": "oxlint --type-aware --type-check ."
+    },
+    "dependencies": {
+        "@pulumi/aws": "7.43.0",
+        "@pulumi/policy": "1.21.0",
+        "@pulumi/pulumi": "3.259.0"
+    },
+    "devDependencies": {
+        "@types/node": "26.2.0",
+        "oxfmt": "0.65.0",
+        "oxlint": "1.80.0",
+        "oxlint-tsgolint": "7.0.2001",
+        "typescript": "6.0.3"
+    }
+}

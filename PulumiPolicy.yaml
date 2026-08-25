@@ -1,0 +1,2 @@
+description: Policies for the Pulumi agent AWS sandbox.
+runtime: nodejs

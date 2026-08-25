@@ -1,0 +1,39 @@
+import type { ResourceValidationPolicy } from "@pulumi/policy";
+
+import { readOptionalProperty } from "../readProperty";
+import { serviceTrustConfigSchemaProperties, validateServiceTrustPolicy } from "./policyDocument";
+
+/**
+ * Trust-policy input property for each supported IAM role resource type.
+ */
+const trustPolicyPropertyByResourceType: Readonly<Record<string, string>> = {
+    "aws:iam/role:Role": "assumeRolePolicy",
+    "aws-native:iam:Role": "assumeRolePolicyDocument",
+};
+
+/**
+ * `IAM-012` restricts role trust to configured principals and sources.
+ */
+export const restrictIamRoleTrust: ResourceValidationPolicy = {
+    name: "iam-012-restrict-role-trust",
+    description: "IAM role trust policies must use approved principals and source conditions.",
+    enforcementLevel: "mandatory",
+    severity: "critical",
+    configSchema: { properties: { ...serviceTrustConfigSchemaProperties } },
+    /**
+     * Locates each supported role trust policy and validates its principals.
+     */
+    validateResource: (args, reportViolation) => {
+        const propertyName = trustPolicyPropertyByResourceType[args.type];
+        if (!propertyName) {
+            return;
+        }
+
+        const policy = readOptionalProperty(args.props, propertyName);
+        if (policy === undefined) {
+            reportViolation(`IAM-012: Resource type '${args.type}' must have a role trust policy.`);
+            return;
+        }
+        validateServiceTrustPolicy(args, policy, reportViolation);
+    },
+};
