@@ -4,8 +4,8 @@ import { isKmsKeyResourceType } from "../data/denyExplicitKmsKeyPolicies";
 import { isSqsPolicyResourceType } from "../integration/allowSnsSqsDelivery";
 import { isLambdaPermissionResourceType } from "../integration/lambdaPermission";
 import { readOptionalProperty } from "../readProperty";
-import { isIamResourceType } from "./denyAllIamResources";
 import { hasAllowPrincipal, normalizePolicyDocument, PolicyDocumentError } from "./policyDocument";
+import { isIamResourceType } from "./resourceTypes";
 
 /**
  * Property names that can hold a resource policy or a provider policy wrapper.

@@ -114,9 +114,7 @@ void test("IAM-002 permits attachments only to sandbox roles", async () => {
     );
 });
 
-void test("IAM-002 denies unsupported IAM resource types and protected attachment targets", async () => {
-    assert.equal((await violations("aws:iam/user:User", {})).length, 1);
-    assert.equal((await violations("aws-native:iam:OidcProvider", {})).length, 1);
+void test("IAM-002 denies protected attachment targets", async () => {
     assert.equal(
         (
             await violations("aws-native:iam:ManagedPolicy", {

@@ -1,7 +1,7 @@
 import type { ResourceValidationArgs, ResourceValidationPolicy } from "@pulumi/policy";
 
 import { readOptionalProperty } from "../readProperty";
-import { isIamResourceType } from "./denyAllIamResources";
+import { boundedIamResourceTypes, isIamResourceType } from "./resourceTypes";
 
 /**
  * Trusted naming scope and permissions boundary for agent-managed IAM resources.
@@ -22,24 +22,7 @@ interface BoundedIamConfig {
 }
 
 /**
- * IAM resource types supported by the bounded provider-reproduction profile.
- */
-export const boundedIamResourceTypes = [
-    "aws:iam/instanceProfile:InstanceProfile",
-    "aws:iam/policy:Policy",
-    "aws:iam/role:Role",
-    "aws:iam/rolePoliciesExclusive:RolePoliciesExclusive",
-    "aws:iam/rolePolicy:RolePolicy",
-    "aws:iam/rolePolicyAttachment:RolePolicyAttachment",
-    "aws:iam/rolePolicyAttachmentsExclusive:RolePolicyAttachmentsExclusive",
-    "aws-native:iam:InstanceProfile",
-    "aws-native:iam:ManagedPolicy",
-    "aws-native:iam:Role",
-    "aws-native:iam:RolePolicy",
-] as const;
-
-/**
- * Set form of the supported bounded IAM resource inventory.
+ * Set form of the gate-approved bounded IAM resource inventory.
  */
 const boundedIamResourceTypeSet: ReadonlySet<string> = new Set(boundedIamResourceTypes);
 /**
@@ -79,7 +62,7 @@ interface IdentityFields {
 }
 
 /**
- * Property adapters for every IAM resource type allowed by the bounded profile.
+ * Property adapters for every IAM resource type allowed by the resource-type gate.
  */
 const identityFieldsByResourceType: Readonly<Record<string, IdentityFields>> = {
     "aws:iam/instanceProfile:InstanceProfile": {
@@ -208,14 +191,13 @@ export const requireBoundedIamResources: ResourceValidationPolicy = {
         return { ...args.props, permissionsBoundary: permissionsBoundaryArn };
     },
     /**
-     * Validates IAM type support, naming scope, boundary, and attachment targets.
+     * Validates naming scope, boundary, and attachment targets for gate-approved IAM types.
      */
     validateResource: (args, reportViolation) => {
         if (!isIamResourceType(args.type)) {
             return;
         }
         if (!boundedIamResourceTypeSet.has(args.type)) {
-            reportViolation(`IAM-002: IAM resource type '${args.type}' is not permitted in the bounded profile.`);
             return;
         }
 

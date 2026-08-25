@@ -4,19 +4,32 @@
 
 This document is an inventory of rules for this TypeScript Pulumi policy pack. A rule remains proposed until its implementation is exported from `policies/index.ts` and it has unit tests.
 
+## Security model
+
+`SECURITY_MODEL.md` defines the trust boundaries, system assumptions, security objectives, and known limits for every rule in this inventory. Read it before adding, removing, or changing a rule.
+
+These rules assume that a trusted Pulumi runner:
+
+- keeps AWS credentials out of the agent sandbox and generated program process;
+- exposes AWS access only to approved Pulumi provider processes;
+- fixes the target credentials before agent code runs;
+- attaches this mandatory policy pack to every preview and update;
+- supplies policy configuration outside the agent-controlled workspace; and
+- prevents the agent from changing providers, credentials, policy configuration, or runner controls.
+
+If the agent can call AWS directly or change these controls, this policy pack is not a sufficient security boundary.
+
 ### Implemented rules
 
 | Implementation                                             | Rule                                                              | Tests                                                           |
 | ---------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- |
-| `policies/exec/denyDynamicProviderResourceTypes.ts`        | `EXEC-001`: deny Node.js and Python dynamic resources             | `policies/exec/denyDynamicProviderResourceTypes.test.ts`        |
 | `policies/exec/restrictResourcePackages.ts`                | `EXEC-002`: allow only `aws`, `awsx`, and `aws-native` packages   | `policies/exec/restrictResourcePackages.test.ts`                |
-| `policies/cred/denyCredentialProducingResources.ts`        | `CRED-006`: deny credential-producing resources and forms         | `policies/cred/denyCredentialProducingResources.test.ts`        |
+| `policies/resource/restrictResourceTypes.ts`               | `EXEC-003`: apply one reviewed decision to every resource type    | `policies/resource/restrictResourceTypes.test.ts`               |
+| `policies/cred/denyCredentialProducingResources.ts`        | `CRED-006`: deny credential-producing property forms              | `policies/cred/denyCredentialProducingResources.test.ts`        |
 | `policies/data/denyExplicitKmsKeyPolicies.ts`              | `DATA-007`: require default KMS IAM delegation                    | `policies/data/denyExplicitKmsKeyPolicies.test.ts`              |
-| `policies/iam/denyAllIamResources.ts`                      | `IAM-001`: optional strict denial of all IAM resources            | `policies/iam/denyAllIamResources.test.ts`                      |
 | `policies/iam/requireBoundedIamResources.ts`               | `IAM-002`: require bounded sandbox IAM resources                  | `policies/iam/requireBoundedIamResources.test.ts`               |
 | `policies/iam/restrictIamRoleTrust.ts`                     | `IAM-012`: restrict IAM role trust to services                    | `policies/iam/restrictIamRoleTrust.test.ts`                     |
 | `policies/iam/denyUnsupportedResourcePolicies.ts`          | `IAM-017`: deny unsupported resource-policy grants                | `policies/iam/denyUnsupportedResourcePolicies.test.ts`          |
-| `policies/iam/denyOrganizationAndAccountResources.ts`      | `IAM-019`: deny Organizations and account resources               | `policies/iam/denyOrganizationAndAccountResources.test.ts`      |
 | `policies/integration/allowS3LambdaInvocation.ts`          | `INTEGRATION-001`: allow bounded S3-to-Lambda invocation          | `policies/integration/allowS3LambdaInvocation.test.ts`          |
 | `policies/integration/allowEventBridgeLambdaInvocation.ts` | `INTEGRATION-002`: allow bounded EventBridge-to-Lambda invocation | `policies/integration/allowEventBridgeLambdaInvocation.test.ts` |
 | `policies/integration/allowSnsSqsDelivery.ts`              | `INTEGRATION-003`: allow bounded SNS-to-SQS delivery              | `policies/integration/allowSnsSqsDelivery.test.ts`              |
@@ -37,7 +50,9 @@ The rules aim to prevent managed resources from:
 - modifying protected infrastructure; or
 - using a resource type or property form that the policy pack cannot classify.
 
-The default posture is deny by default. A policy profile must explicitly add each permitted capability.
+The repository has one policy posture. Every resource type has one source-controlled allow or deny decision. Unknown types fail closed until the checked-in provider inventory and decision logic are reviewed and updated. Policy configuration cannot enable a denied type.
+
+`policies/resource/deferredServiceNames.ts` temporarily denies services that need service-specific controls before safe use. A deferred service remains denied until its public-access, cross-account, IAM, data-source, network, and cost rules are implemented and tested. Policy configuration cannot enable a deferred service.
 
 ## Scope
 
@@ -46,19 +61,18 @@ Include a rule in this inventory only when this repository can implement or test
 ## Terms
 
 - **Agent sandbox**: The untrusted agent, program, language runtime, local components, dependencies, and writable workspace.
-- **Policy profile**: Trusted policy configuration that defines approved accounts, Regions, capabilities, limits, and exceptions.
 - **Managed-resource gate**: Per-resource Pulumi Policy analysis of resource inputs and options before a create or update operation.
 - **Capability**: Permission to provision a defined set of resource types with defined property constraints.
 - **Escape path**: A managed resource that can produce credentials, delegate authority, provision hidden child resources, or perform unreviewed AWS actions.
 
 ## Priority
 
-| Priority | Meaning                                                                                                                                   |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **P0**   | Required for the initial mandatory resource-policy profile. Prevents a direct authority or containment escape through a managed resource. |
-| **P1**   | Required for a generally useful shared sandbox. Contains network, data, lifecycle-option, and high-cost risk.                             |
-| **P2**   | Recommended for metadata, ownership, cost hygiene, auditability, and safe defaults.                                                       |
-| **P3**   | Optional organization controls and security best practices implemented as resource policies.                                              |
+| Priority | Meaning                                                                                                                           |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **P0**   | Required for the mandatory resource-policy posture. Prevents a direct authority or containment escape through a managed resource. |
+| **P1**   | Required for a generally useful shared sandbox. Contains network, data, lifecycle-option, and high-cost risk.                     |
+| **P2**   | Recommended for metadata, ownership, cost hygiene, auditability, and safe defaults.                                               |
+| **P3**   | Optional organization controls and security best practices implemented as resource policies.                                      |
 
 ## Enforcement surfaces
 
@@ -73,12 +87,11 @@ Include a rule in this inventory only when this repository can implement or test
 
 # P0: execution integrity and bypass prevention
 
-| ID       | Proposed rule                                                    | Surface                  | Notes                                                                                                                                                                                                         |
-| -------- | ---------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| EXEC-001 | Deny dynamic-provider resource types.                            | Resource Policy          | Implemented for the Node.js and Python dynamic-resource type tokens in `policies/exec/denyDynamicProviderResourceTypes.ts`.                                                                                   |
-| EXEC-002 | Deny unknown provider and resource packages by default.          | Resource Policy          | Implemented in `policies/exec/restrictResourcePackages.ts` with an initial allowlist of `aws`, `awsx`, and `aws-native`.                                                                                      |
-| EXEC-003 | Deny opaque resource types that the policy pack cannot classify. | Resource Policy          | A policy profile can add an explicit exception.                                                                                                                                                               |
-| EXEC-004 | Treat unresolvable security-critical inputs as denied.           | Resource Policy, limited | The implementation needs a clear preview rule because normal preview values can be unknown. The update must not proceed with an unvalidated account, principal, policy, Region, size, or public-access value. |
+| ID       | Proposed rule                                                     | Surface                  | Notes                                                                                                                                                                                                                           |
+| -------- | ----------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| EXEC-002 | Deny unknown provider and resource packages.                      | Resource Policy          | Implemented in `policies/exec/restrictResourcePackages.ts` with the fixed `aws`, `awsx`, and `aws-native` package allowlist.                                                                                                    |
+| EXEC-003 | Apply one reviewed allow or deny decision to every resource type. | Resource Policy          | Implemented in `policies/resource/restrictResourceTypes.ts`; dynamic providers, credential producers, unsupported IAM, account administration, indirect provisioning, protected network links, and commitments are denied here. |
+| EXEC-004 | Treat unresolvable security-critical inputs as denied.            | Resource Policy, limited | The implementation needs a clear preview rule because normal preview values can be unknown. The update must not proceed with an unvalidated account, principal, policy, Region, size, or public-access value.                   |
 
 ## P0: target and provider properties
 
@@ -93,31 +106,33 @@ A resource callback can inspect the associated provider identity and properties 
 
 `TARGET-002` allows `us-east-1` for ACM certificate resources because CloudFront viewer certificates must be in that Region, and for WAFv2 resources whose `scope` is `CLOUDFRONT` because AWS requires the `us-east-1` endpoint. See the [CloudFront certificate Region requirement](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html#https-requirements-aws-region) and the [AWS WAF endpoint requirement](https://docs.aws.amazon.com/waf/latest/APIReference/Welcome.html).
 
-`TARGET-003` expects ESC to project `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_SESSION_TOKEN` into the process environment. These values do not appear in managed provider inputs. See [Dynamically generate credentials via Pulumi ESC](https://www.pulumi.com/registry/packages/aws/installation-configuration/#dynamically-generate-credentials-via-pulumi-esc).
+`TARGET-003` expects the trusted runner to supply `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_SESSION_TOKEN` to approved provider processes through a controlled environment. Pulumi ESC is one possible credential source; it is not required. See [Dynamically generate credentials via Pulumi ESC](https://www.pulumi.com/registry/packages/aws/installation-configuration/#dynamically-generate-credentials-via-pulumi-esc).
 
-`TARGET-003` can prove only that prohibited authentication properties are absent from managed provider inputs. It cannot inspect the process environment or prove that credentials came from ESC. The runtime environment must remove other AWS credential-source variables and files and prevent fallback to workload metadata credentials.
+`TARGET-003` can prove only that prohibited authentication properties are absent from managed provider inputs. It cannot inspect the provider process environment or prove that the runner isolated credentials correctly. The runner must keep credentials out of the agent and generated program processes, remove other AWS credential sources, and prevent fallback to workload metadata credentials.
 
 ## P0: credential creation and disclosure
 
-| ID       | Proposed rule                                                                                                           | Surface         | Notes                                                                                                                                                                                                         |
-| -------- | ----------------------------------------------------------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CRED-006 | Deny managed resource types and input forms that create or expose agent-usable credentials, private keys, or passwords. | Resource Policy | Implemented in `policies/cred/denyCredentialProducingResources.ts` with an exact resource-type inventory and checks for secret generation, EC2 password retrieval, and generated AWS Native EC2 key material. |
+| ID       | Proposed rule                                                                                                          | Surface         | Notes                                                                                                                                                                                                                        |
+| -------- | ---------------------------------------------------------------------------------------------------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CRED-006 | Deny input forms on allowed resource types that create or expose agent-usable credentials, private keys, or passwords. | Resource Policy | Implemented in `policies/cred/denyCredentialProducingResources.ts` for secret generation, EC2 password retrieval, and generated AWS Native EC2 key material. Unconditionally unsafe resource types are denied by `EXEC-003`. |
 
 IAM rules own IAM users, identity providers, signing certificates, and protected execution identities. Data and network rules own public or cross-account delivery paths. Pulumi secret marking does not make a credential safe from the untrusted program because the program can consume a secret output.
 
 ## P0: IAM and authority escalation
 
-The normal provider-reproduction profile permits bounded IAM roles and policies. A trusted AWS permissions boundary limits their effective authority. The strict profile can instead deny all IAM resources.
+The policy permits only the IAM resource types supported by the bounded IAM implementation. `EXEC-003` denies all other IAM, Organizations, and account-administration resource types. A trusted AWS permissions boundary limits the effective authority of allowed roles and policies.
 
-| ID      | Proposed rule                                                                                               | Surface                       | Notes                                                                                                                                     |
-| ------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| IAM-001 | Deny all IAM resources in the optional strict profile.                                                      | Resource Policy               | Implemented in `policies/iam/denyAllIamResources.ts`; disabled by default because provider reproductions need IAM resources.              |
-| IAM-002 | Allow only approved IAM resource types and sandbox identities, and attach the trusted permissions boundary. | Resource Policy / remediation | Implemented in `policies/iam/requireBoundedIamResources.ts`; requires exact trusted boundary, name prefix, and path prefix configuration. |
-| IAM-012 | Restrict role trust to exact approved AWS service principals and `sts:AssumeRole`.                          | Resource Policy               | Implemented in `policies/iam/restrictIamRoleTrust.ts`; AWS and federated principals are not supported.                                    |
-| IAM-017 | Deny resource-policy grants that are not owned by a narrow supported integration rule.                      | Resource Policy               | Implemented in `policies/iam/denyUnsupportedResourcePolicies.ts`; also denies unsupported Lambda permission principals.                   |
-| IAM-019 | Deny Organizations and account-management resources.                                                        | Resource Policy               | Implemented in `policies/iam/denyOrganizationAndAccountResources.ts`; denies Organizations and account resource type packages.            |
+| ID      | Proposed rule                                                                          | Surface                       | Notes                                                                                                                                     |
+| ------- | -------------------------------------------------------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| IAM-002 | Validate sandbox IAM identities and attach the trusted permissions boundary.           | Resource Policy / remediation | Implemented in `policies/iam/requireBoundedIamResources.ts`; requires exact trusted boundary, name prefix, and path prefix configuration. |
+| IAM-012 | Restrict role trust to exact approved AWS service principals and `sts:AssumeRole`.     | Resource Policy               | Implemented in `policies/iam/restrictIamRoleTrust.ts`; AWS and federated principals are not supported.                                    |
+| IAM-017 | Deny resource-policy grants that are not owned by a narrow supported integration rule. | Resource Policy               | Implemented in `policies/iam/denyUnsupportedResourcePolicies.ts`; also denies unsupported Lambda permission principals.                   |
 
-The sandbox AWS identity must independently require the exact permissions boundary on `CreateRole` and `CreateUser`, prevent changes to the boundary policy, restrict `PassRole`, and restrict IAM targets to the sandbox naming scope. Policy remediation applies only to resources registered through Pulumi and does not control direct AWS API calls.
+The trusted runner must prevent the agent and generated program from making direct AWS API calls. `IAM-002` still requires the exact permissions boundary because agent-authored workloads can receive role credentials and make AWS calls after deployment. Treat the complete boundary as authority available to arbitrary workload code. It must remain safe if a workload extracts and discloses its temporary credentials.
+
+Every workload role reference must depend on a bounded role declared in the same stack. This relationship requires stack validation through the role property's Pulumi dependencies; an unknown ARN alone is not sufficient. Role trust uses one exact configured allowlist of AWS service principals for all roles. It does not need to match each workload type to a different trust principal.
+
+Pulumi policies must also prevent the agent from managing the trusted boundary or protected control-plane identities through declared resources. Restrictions on the runner's AWS identity are useful defense in depth when the user can configure them, but this project does not assume that the user can change those permissions.
 
 ## P0: supported service integrations
 
@@ -129,53 +144,46 @@ The sandbox AWS identity must independently require the exact permissions bounda
 
 All other resource-policy principal grants are denied by `IAM-017`. The integration rules require trusted `sandboxAccountId` and `sandboxNamePrefix` configuration.
 
-## P0: indirect provisioning and executable escape paths
+## P0: indirect provisioning and executable workloads
 
-An allowed resource can delegate AWS authority to another service or provision resources that Policy cannot inspect. The strict profile denies these paths. Capability profiles can add narrowly constrained exceptions.
+Indirect provisioning resources can create child resources or perform AWS actions that Policy cannot inspect. `EXEC-003` is the only policy that denies these resource types. Its source-controlled decision inventory denies CloudFormation, Service Catalog, SSM automation, build and deployment systems, Step Functions, Bedrock agents, and unknown generic provisioning resources.
 
-| ID         | Proposed rule                                                                                                                          | Surface                  | Notes                                                                                                                                 |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| ESCAPE-001 | Deny CloudFormation stacks, stack sets, and custom resources.                                                                          | Resource Policy          | Their child resources are not normal Pulumi resources in the analyzed graph.                                                          |
-| ESCAPE-002 | Deny Service Catalog provisioned products and portfolios that can launch products.                                                     | Resource Policy          | They can create resources outside the Pulumi graph.                                                                                   |
-| ESCAPE-003 | Deny arbitrary SSM documents, associations, commands, automation, and maintenance-window tasks.                                        | Resource Policy          | They can execute commands on managed systems.                                                                                         |
-| ESCAPE-004 | Deny CodeBuild, CodePipeline, CodeDeploy, and other arbitrary build or deployment jobs by default.                                     | Resource Policy          | Build specifications and deployment hooks can execute code with a service role.                                                       |
-| ESCAPE-005 | Deny Lambda functions, layers, extensions, and arbitrary container images in the strict profile.                                       | Resource Policy          | A capability profile can allow them only with bounded roles, network controls, source controls, and capacity limits.                  |
-| ESCAPE-006 | Deny EC2 instances, launch templates, launch configurations, Image Builder, and user data in the strict profile.                       | Resource Policy          | User data and images execute arbitrary code.                                                                                          |
-| ESCAPE-007 | Deny ECS, EKS, Batch, App Runner, Elastic Beanstalk, EMR, Glue, SageMaker, and similar compute in the strict profile.                  | Resource Policy          | Each approved compute capability needs service-specific role, image, network, and size rules.                                         |
-| ESCAPE-008 | Deny Step Functions, EventBridge targets, scheduler targets, and API integrations that can call unapproved AWS actions.                | Resource Policy          | Service integrations can perform operations under a delegated role.                                                                   |
-| ESCAPE-009 | Deny Bedrock agents, action groups, automation, and other services that can invoke tools or AWS actions.                               | Resource Policy          | Model invocation without action authority can be a separate capability.                                                               |
-| ESCAPE-010 | Deny nested IaC, deployment, automation, orchestration, and resource-management services not explicitly classified by the policy pack. | Resource Policy          | This is a category rule backed by a versioned resource-type inventory.                                                                |
-| ESCAPE-011 | Require every allowed executable workload to use an approved service role.                                                             | Resource Policy          | The role must pass the IAM rules in this document.                                                                                    |
-| ESCAPE-012 | Require approved source locations, image registries, image digests, runtimes, handlers, entry points, and architectures.               | Resource Policy          | Deny mutable public images and unreviewed code locations.                                                                             |
-| ESCAPE-013 | Deny privileged containers, host networking, host PID/IPC, host paths, Docker sockets, and broad Linux capabilities.                   | Resource Policy          | Apply to ECS, EKS, Batch, and related services.                                                                                       |
-| ESCAPE-014 | Deny workload access to instance metadata credentials except where a reviewed capability needs it.                                     | Resource Policy, limited | Apply IMDSv2 and hop-limit controls for EC2. Other services need service-specific controls.                                           |
-| ESCAPE-015 | Deny visible workload network-egress settings by default in strict compute profiles.                                                   | Resource Policy, limited | Validate security groups, routes, public addresses, and service-specific network properties exposed on managed resources.             |
-| ESCAPE-016 | Deny managed return channels that can expose role credentials or protected data to the agent.                                          | Resource Policy, limited | Check public endpoints, logging, messaging, storage, and egress properties. No single resource callback proves the complete property. |
+Compute workloads are allowed to run arbitrary agent-authored code. Public workload ingress and unrestricted Internet egress are accepted by the security model. Compute policies enforce properties, same-stack bounded role relationships, and service-specific capacity limits. They do not repeat the resource-type admission decision or approve workload code.
+
+| ID         | Proposed rule                                                                                                               | Surface                            | Notes                                                                                                                                    |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| ESCAPE-005 | Require allowed Lambda workloads to use a same-stack bounded role and bounded memory, timeout, storage, and concurrency.    | Resource Policy / Stack Validation | Inline and packaged agent-authored code is allowed.                                                                                      |
+| ESCAPE-006 | Deny EC2 instance profiles by default and bound instance type, storage, and autoscaling capacity.                           | Resource Policy / Stack Validation | Platform services such as ECS on EC2, EKS nodes, and EMR can have reviewed same-stack bounded-role rules.                                |
+| ESCAPE-007 | Require allowed ECS, EKS, Batch, App Runner, and similar platform roles to be same-stack bounded roles, and bound capacity. | Resource Policy / Stack Validation | ECS task and execution roles are separate dependencies and both must pass validation when configured or required.                        |
+| ESCAPE-008 | Deny EventBridge targets, scheduler targets, and API integration forms that can call unapproved AWS actions.                | Resource Policy                    | The resource types remain allowed because reviewed service-to-service forms use the same types.                                          |
+| ESCAPE-011 | Require every workload role property to depend on a bounded IAM role declared in the same stack.                            | Stack Validation                   | Follow `propertyDependencies`; unknown role values without an IAM role dependency are denied.                                            |
+| ESCAPE-012 | Deny protected or cross-account private artifact sources.                                                                   | Resource Policy                    | Arbitrary agent-authored code, user data, mutable tags, and sandbox artifacts are allowed.                                               |
+| ESCAPE-013 | Deny privileged containers, host networking, host PID/IPC, host paths, Docker sockets, and broad Linux capabilities.        | Resource Policy                    | Apply to ECS, EKS, Batch, and related services.                                                                                          |
+| ESCAPE-014 | Require no EC2 instance profile or secure IMDS settings for an explicit platform-role use.                                  | Resource Policy, limited           | Require IMDSv2 when metadata credentials are enabled; this does not stop agent-authored code from intentionally reading its credentials. |
 
 ---
 
 # P1: network and exposure containment
 
-| ID      | Proposed rule                                                                                                        | Surface         | Notes                                                                                                    |
-| ------- | -------------------------------------------------------------------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------- |
-| NET-001 | Deny ingress from `0.0.0.0/0` and `::/0` by default.                                                                 | Resource Policy | A profile can allow exact ports and protocols for an approved public service.                            |
-| NET-002 | Deny unrestricted ingress protocol or port ranges.                                                                   | Resource Policy | Reject all-protocol and broad port-range rules unless explicitly approved.                               |
-| NET-003 | Deny default security groups with permissive rules.                                                                  | Resource Policy | Prefer dedicated, named security groups.                                                                 |
-| NET-004 | Deny public IP assignment by default.                                                                                | Resource Policy | Cover subnets, network interfaces, instances, launch templates, ECS tasks, and managed services.         |
-| NET-005 | Deny public-facing load balancers by default.                                                                        | Resource Policy | A public-web capability can add TLS, WAF, port, and target constraints.                                  |
-| NET-006 | Deny public service endpoints for databases, caches, search, analytics, Kubernetes, and management APIs.             | Resource Policy | Use service-specific public-access properties.                                                           |
-| NET-007 | Deny Internet gateways, egress-only gateways, NAT gateways, and public routes in the strict profile.                 | Resource Policy | A networked profile can explicitly permit a governed egress design.                                      |
-| NET-008 | Deny VPC peering, Transit Gateway attachments, VPN, Direct Connect, Cloud WAN, and network-manager links.            | Resource Policy | Prevent connection to corporate or cross-account networks.                                               |
-| NET-009 | Deny AWS RAM shares and subnet sharing outside approved accounts.                                                    | Resource Policy | Treat all cross-account network sharing as an explicit capability.                                       |
-| NET-010 | Deny PrivateLink endpoint services exposed to unknown principals.                                                    | Resource Policy | Interface endpoints used as clients can be separately allowed.                                           |
-| NET-011 | Deny VPC endpoint policies that grant broad or cross-account access.                                                 | Resource Policy | Apply normalized IAM policy checks.                                                                      |
-| NET-012 | Deny Route 53 domain registration, transfer, and hosted-zone changes outside approved sandbox zones.                 | Resource Policy | Prevent changes to production DNS and commercial domain commitments.                                     |
-| NET-013 | Deny CloudFront, Global Accelerator, API Gateway, function URLs, and other global or public entry points by default. | Resource Policy | Add explicit capability profiles for public applications.                                                |
-| NET-014 | Require TLS for approved public listeners and endpoints.                                                             | Resource Policy | Enforce current minimum protocol versions and approved certificates.                                     |
-| NET-015 | Deny certificates for unapproved domains and private CAs.                                                            | Resource Policy | Certificate requests can affect domain control and incur cost.                                           |
-| NET-016 | Deny security-group references to unknown VPCs, accounts, and security groups.                                       | Resource Policy | Exact same-profile references can be allowed.                                                            |
-| NET-017 | Restrict egress CIDRs, ports, prefix lists, and service endpoints.                                                   | Resource Policy | The strict profile denies unrestricted egress. Other profiles can allow HTTPS or approved AWS endpoints. |
-| NET-018 | Deny flow-log and network-log delivery to unapproved destinations.                                                   | Resource Policy | Logs can contain sensitive network metadata.                                                             |
+`EXEC-003` owns unconditional type denials for Direct Connect, Network Manager, Transit Gateway, VPC peering, VPN, Client VPN, and AWS RAM resources. The `NET` rules below validate security-critical properties on resource types that remain allowed.
+
+| ID      | Proposed rule                                                                                                                         | Surface                            | Notes                                                                                                                                                                                                                                                                                                                                                    |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NET-001 | Allow public workload ingress while requiring valid, explicit protocols and port ranges.                                              | Resource Policy                    | Public ingress is an accepted sandbox capability; reject malformed and unintended all-protocol forms.                                                                                                                                                                                                                                                    |
+| NET-002 | Bound public listener protocols and port ranges.                                                                                      | Resource Policy                    | Public load balancers and workload entry points are allowed.                                                                                                                                                                                                                                                                                             |
+| NET-003 | Deny changes to protected or pre-existing default security groups.                                                                    | Resource Policy                    | Prefer dedicated security groups created for the reproduction.                                                                                                                                                                                                                                                                                           |
+| NET-004 | Allow public IP assignment for approved compute resources.                                                                            | Resource Policy                    | The account suitability requirements accept public workload networking.                                                                                                                                                                                                                                                                                  |
+| NET-005 | Allow public-facing load balancers with bounded listeners, targets, and capacity.                                                     | Resource Policy                    | Apply TLS requirements when HTTPS is configured.                                                                                                                                                                                                                                                                                                         |
+| NET-006 | Deny public administrative and data-service endpoints unless a service-specific capability allows them.                               | Resource Policy                    | Public compute entry points do not imply public databases, caches, search services, or management APIs.                                                                                                                                                                                                                                                  |
+| NET-010 | Deny PrivateLink endpoint services exposed to unknown principals.                                                                     | Resource Policy                    | Interface endpoints used as clients can be separately allowed.                                                                                                                                                                                                                                                                                           |
+| NET-011 | Deny VPC endpoint policies that grant broad or cross-account access.                                                                  | Resource Policy                    | Apply normalized IAM policy checks.                                                                                                                                                                                                                                                                                                                      |
+| NET-012 | Restrict Route 53 to records in trusted existing zones or zones created in the same stack.                                            | Resource Policy / Stack Validation | `EXEC-003` allows only individual records and new public or private hosted zones. Existing zone IDs must come from trusted configuration. Private-zone VPC associations must stay within the sandbox. Domain registration, Resolver, Profiles, recovery controls, traffic policies, DNSSEC, delegation sets, and exclusive-record management are denied. |
+| NET-013 | Allow CloudFront, Global Accelerator, API Gateway, function URLs, and other public compute entry points with service-specific bounds. | Resource Policy                    | Public entry points are accepted; public data and administrative endpoints remain separate controls.                                                                                                                                                                                                                                                     |
+| NET-014 | Require TLS for approved public listeners and endpoints.                                                                              | Resource Policy                    | Enforce current minimum protocol versions and approved certificates.                                                                                                                                                                                                                                                                                     |
+| NET-015 | Deny certificates for unapproved domains and private CAs.                                                                             | Resource Policy                    | Certificate requests can affect domain control and incur cost.                                                                                                                                                                                                                                                                                           |
+| NET-016 | Deny security-group references to unknown VPCs, accounts, and security groups.                                                        | Resource Policy                    | Exact same-stack references can be allowed.                                                                                                                                                                                                                                                                                                              |
+| NET-017 | Allow unrestricted Internet egress while denying declared routes to protected networks.                                               | Resource Policy, limited           | Existing account connectivity cannot be discovered or proven safe by Policy.                                                                                                                                                                                                                                                                             |
+| NET-018 | Deny flow-log and network-log delivery to unapproved destinations.                                                                    | Resource Policy                    | Logs can contain sensitive network metadata.                                                                                                                                                                                                                                                                                                             |
 
 # P1: data access, isolation, and durability
 
@@ -189,13 +197,13 @@ An allowed resource can delegate AWS authority to another service or provision r
 | DATA-006 | Deny use of KMS keys from unknown accounts.                                                                                               | Resource Policy               | Validate key ARN, alias, account, and partition.                                                                                                                          |
 | DATA-007 | Deny explicit KMS key policies so keys use AWS default account IAM delegation.                                                            | Resource Policy               | Implemented in `policies/data/denyExplicitKmsKeyPolicies.ts` for AWS and AWS Native KMS keys.                                                                             |
 | DATA-008 | Deny KMS key deletion, disablement, imported material, external key stores, and grants to unknown principals.                             | Resource Policy, limited      | Current Policy cannot reliably authorize a deletion caused by removal from the desired graph. The policy can check only managed resources present in the desired program. |
-| DATA-009 | Deny changes to protected log archives, audit buckets, trails, configuration recorders, and security findings.                            | Resource Policy               | Match protected resource identities from trusted profile configuration.                                                                                                   |
-| DATA-010 | Require deletion protection for approved database and stateful resource classes where suitable.                                           | Resource Policy / remediation | Sandbox cleanup profiles can choose a different rule.                                                                                                                     |
-| DATA-011 | Require backup and point-in-time recovery for approved stateful capability profiles.                                                      | Resource Policy / remediation | This is durability, not escape prevention.                                                                                                                                |
+| DATA-009 | Deny changes to protected log archives, audit buckets, trails, configuration recorders, and security findings.                            | Resource Policy               | Match protected resource identities from trusted policy configuration.                                                                                                    |
+| DATA-010 | Require deletion protection for approved database and stateful resource classes where suitable.                                           | Resource Policy / remediation | Choose one fixed sandbox deletion-protection decision per resource form.                                                                                                  |
+| DATA-011 | Require backup and point-in-time recovery for approved stateful resource types.                                                           | Resource Policy / remediation | This is durability, not escape prevention.                                                                                                                                |
 | DATA-012 | Deny snapshot and backup restore from unknown accounts or unapproved source ARNs.                                                         | Resource Policy               | Imported data can contain sensitive content or malicious images.                                                                                                          |
 | DATA-013 | Deny export of database snapshots, logs, findings, or datasets to public or unapproved destinations.                                      | Resource Policy               | Check service-specific export tasks and destination properties.                                                                                                           |
 | DATA-014 | Deny agent-selected secrets, parameters, and KMS aliases that collide with protected naming scopes.                                       | Resource Policy               | Use reserved prefixes for trusted infrastructure.                                                                                                                         |
-| DATA-015 | Deny lifecycle rules that immediately remove protected logs, versions, or recovery data.                                                  | Resource Policy               | Apply a profile-defined minimum retention period.                                                                                                                         |
+| DATA-015 | Deny lifecycle rules that immediately remove protected logs, versions, or recovery data.                                                  | Resource Policy               | Apply a configured minimum retention period.                                                                                                                              |
 | DATA-016 | Require secret marking for sensitive Pulumi inputs and outputs where the SDK can identify them.                                           | Resource Policy, limited      | Secret marking prevents accidental display. It is not access control against agent-authored code.                                                                         |
 
 # P1: destructive operations and protected resources
@@ -208,22 +216,36 @@ An allowed resource can delegate AWS authority to another service or provision r
 
 # P1: commercial commitment and high-cost containment
 
-| ID       | Proposed rule                                                                                                                      | Surface         | Notes                                                                              |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------------------------------------------------------------------------------- |
-| COST-001 | Deny Marketplace subscriptions, private offers, and product acceptance.                                                            | Resource Policy | Maintain a versioned list of managed resource types that create these commitments. |
-| COST-002 | Deny reserved instances, savings plans, reserved capacity, support-plan changes, and other long-term purchases.                    | Resource Policy | Use a versioned list of managed resource types that create these commitments.      |
-| COST-003 | Deny domain registration and other renewable commercial commitments by default.                                                    | Resource Policy | Deny managed resource types that create or configure renewable commitments.        |
-| COST-004 | Deny bare-metal, dedicated-host, GPU, accelerator, HPC, and other high-cost compute classes by default.                            | Resource Policy | Use an allowlist of instance and capacity types.                                   |
-| COST-005 | Deny or cap NAT gateways, Transit Gateways, Network Firewall, Global Accelerator, and other high fixed-cost network resources.     | Resource Policy | The strict profile denies them.                                                    |
-| COST-006 | Deny or cap EKS, OpenSearch, Redshift, EMR, SageMaker endpoints, Neptune, DocumentDB, MemoryDB, MSK, and similar managed clusters. | Resource Policy | Each allowed service needs size and count limits.                                  |
-| COST-007 | Cap EC2 instance type, tenancy, and per-resource autoscaling maximum.                                                              | Resource Policy | Validate the size and capacity properties of each managed resource.                |
-| COST-008 | Cap RDS and cache instance class, engine mode, node count, storage, IOPS, throughput, and backup retention.                        | Resource Policy | Deny unsupported or unknown classes.                                               |
-| COST-009 | Cap block, file, object, backup, and database storage allocations.                                                                 | Resource Policy | Include maximum IOPS and throughput.                                               |
-| COST-010 | Cap Lambda memory, ephemeral storage, timeout, provisioned concurrency, and reserved concurrency.                                  | Resource Policy | Validate only the configured per-resource capacity limits.                         |
-| COST-011 | Cap serverless capacity settings for databases, containers, analytics, and inference.                                              | Resource Policy | Deny no-limit or unknown maximum settings.                                         |
-| COST-012 | Cap desired, minimum, and maximum capacity for every autoscaling resource.                                                         | Resource Policy | Deny an autoscaler if the policy pack cannot understand its capacity fields.       |
-| COST-013 | Deny multi-Region and global replication by default.                                                                               | Resource Policy | It increases cost and data-movement risk.                                          |
-| COST-014 | Deny high-volume logging, tracing, metrics, and retention settings outside profile limits.                                         | Resource Policy | Also require enough logging for audit; use bounded ranges.                         |
+`EXEC-003` owns unconditional type denials for reviewed reserved-capacity, Savings Plans, dedicated-host, Shield subscription, and domain-registration resources. The `COST` rules below validate size and capacity properties on allowed resource types.
+
+| ID       | Proposed rule                                                                                                                                   | Surface         | Notes                                                                                   |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | --------------------------------------------------------------------------------------- |
+| COST-004 | Deny bare-metal, dedicated-host, GPU, accelerator, HPC, and other high-cost compute classes by default.                                         | Resource Policy | Use an allowlist of instance and capacity types.                                        |
+| COST-005 | Deny or cap NAT gateways, Network Firewall, Global Accelerator, and other high fixed-cost network resources.                                    | Resource Policy | `EXEC-003` already denies all Transit Gateway resource types.                           |
+| COST-006 | Deny or cap managed clusters, fleets, and environments, including EKS, GameLift, MSK, MWAA, OpenSearch, Redshift, EMR, and SageMaker endpoints. | Resource Policy | Each allowed service needs instance, size, count, and runtime limits.                   |
+| COST-007 | Cap EC2 instance type, tenancy, and per-resource autoscaling maximum.                                                                           | Resource Policy | Validate the size and capacity properties of each managed resource.                     |
+| COST-008 | Cap database and cache instance class, engine mode, node count, storage, IOPS, throughput, and backup retention.                                | Resource Policy | Cover DAX, DocumentDB, MemoryDB, Neptune, RDS, and Timestream for InfluxDB.             |
+| COST-009 | Cap block, file, object, backup, and database storage allocations.                                                                              | Resource Policy | Cover FSx and include maximum IOPS and throughput.                                      |
+| COST-010 | Cap Lambda memory, ephemeral storage, timeout, provisioned concurrency, and reserved concurrency.                                               | Resource Policy | Validate only the configured per-resource capacity limits.                              |
+| COST-011 | Cap serverless capacity settings for databases, containers, analytics, and inference.                                                           | Resource Policy | Cover DocumentDB Elastic, Neptune Analytics, and Redshift Serverless maximum capacity.  |
+| COST-012 | Cap desired, minimum, and maximum capacity for every autoscaling, fleet, and streaming resource.                                                | Resource Policy | Cover GameLift fleets and streams; deny resources with unknown or unsupported capacity. |
+| COST-013 | Deny multi-Region and global replication by default.                                                                                            | Resource Policy | It increases cost and data-movement risk.                                               |
+| COST-014 | Deny high-volume logging, tracing, metrics, and retention settings outside configured limits.                                                   | Resource Policy | Also require enough logging for audit; use bounded ranges.                              |
+
+The unimplemented cost rules explicitly track these currently reviewed service modules:
+
+| Service modules                       | Planned rule              |
+| ------------------------------------- | ------------------------- |
+| `globalaccelerator`                   | `COST-005`                |
+| `gamelift`, `gameliftstreams`, `msk`  | `COST-006` and `COST-012` |
+| `mwaa`, `redshift`                    | `COST-006`                |
+| `dax`, `docdb`, `memorydb`, `neptune` | `COST-008`                |
+| `timestreaminfluxdb`                  | `COST-008` and `COST-009` |
+| `fsx`                                 | `COST-009`                |
+| `docdbelastic`, `neptunegraph`        | `COST-009` and `COST-011` |
+| `redshiftserverless`                  | `COST-009` and `COST-011` |
+
+These entries record future property-level controls. Cost alone does not place a service in `deferredServiceNames.ts` or make it denied. No cost limit is currently enforced.
 
 ---
 
@@ -232,22 +254,21 @@ An allowed resource can delegate AWS authority to another service or provision r
 | ID       | Proposed rule                                                                          | Surface                       | Notes                                                           |
 | -------- | -------------------------------------------------------------------------------------- | ----------------------------- | --------------------------------------------------------------- |
 | META-001 | Require a sandbox marker tag.                                                          | Resource Policy / remediation | Example: `pulumi.com/agent-sandbox=true`.                       |
-| META-002 | Require owner, execution, stack, project, and Policy profile tags.                     | Resource Policy / remediation | Use trusted values, not agent-supplied identity claims.         |
+| META-002 | Require owner, execution, stack, project, and policy-pack tags.                        | Resource Policy / remediation | Use trusted values, not agent-supplied identity claims.         |
 | META-003 | Require a lease or expiry tag with a maximum duration.                                 | Resource Policy / remediation | Validate or remediate the tag value and maximum duration.       |
 | META-004 | Prevent the agent from changing trusted ownership and execution tags.                  | Resource Policy               | Remediate them from trusted stack tags or policy configuration. |
 | META-005 | Require tags on every AWS resource type that supports them.                            | Resource Policy / remediation | Keep a versioned exception list for resources without tags.     |
 | META-006 | Require deterministic sandbox name prefixes or paths.                                  | Resource Policy               | Reserve protected production and control-plane namespaces.      |
-| META-007 | Deny names and ARNs that match protected resource patterns.                            | Resource Policy               | The trusted profile supplies the patterns.                      |
+| META-007 | Deny names and ARNs that match protected resource patterns.                            | Resource Policy               | Trusted policy configuration supplies the patterns.             |
 | META-008 | Require a bounded retention period for logs, backups, snapshots, images, and versions. | Resource Policy / remediation | Balance audit needs and sandbox cost.                           |
 | META-009 | Require resource descriptions to include the sandbox execution ID where supported.     | Resource Policy / remediation | This improves operator investigation.                           |
 
-# P2: bounded service capabilities
+# P2: bounded service controls
 
-Each service that moves from the deny-by-default set to the allowlist needs a capability specification. The specification should contain these rules where applicable.
+`EXEC-003` contains the single source-controlled resource-type decision. Each allowed service still needs property and relationship controls where its schema exposes security-critical behavior.
 
 | ID      | Proposed rule                                                                                | Surface                  | Notes                                                                         |
 | ------- | -------------------------------------------------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------------- |
-| CAP-001 | List exact allowed Pulumi resource type tokens.                                              | Resource Policy          | Include provider major versions covered by the capability.                    |
 | CAP-002 | List required, allowed, denied, and bounded properties for each type.                        | Resource Policy          | Deny unknown enum values and unsupported modes.                               |
 | CAP-003 | List all IAM roles, actions, resources, and trust relationships that the capability can use. | Resource Policy          | No capability can grant itself more capability.                               |
 | CAP-004 | List all network paths and public exposure that the capability can create.                   | Resource Policy          | Default to private and same-VPC access.                                       |
@@ -258,13 +279,13 @@ Each service that moves from the deny-by-default set to the allowlist needs a ca
 | CAP-009 | Define which values can be unknown during resource analysis.                                 | Resource Policy, limited | Deny a security-critical value when the callback cannot validate it.          |
 | CAP-010 | Include positive, negative, bypass, unknown-value, replacement, and deletion tests.          | Test requirement         | Test both `pulumi-aws` and `aws-native` only when the capability claims both. |
 
-Suggested first capability profiles:
+Suggested first service-control groups:
 
-1. **Private object storage**: S3 buckets with block-public-access, encryption, same-account policy, versioning, and bounded lifecycle rules.
-2. **Private queueing**: SQS queues and dead-letter queues with encryption, same-account policies, and bounded retention.
-3. **Private key-value storage**: DynamoDB with encryption, bounded capacity, point-in-time recovery, and no cross-account policy.
-4. **Private serverless function**: Lambda only after IAM, code-source, invoke, network, egress, and concurrency rules exist.
-5. **Private web service**: A later profile that combines approved compute, load balancing, DNS, certificates, WAF, and strict public ingress.
+1. **Object storage**: S3 buckets with block-public-access, encryption, same-account policy, versioning, and bounded lifecycle rules.
+2. **Queueing**: SQS queues and dead-letter queues with encryption, same-account policies, and bounded retention.
+3. **Key-value storage**: DynamoDB with encryption, bounded capacity, point-in-time recovery, and no cross-account policy.
+4. **Serverless function**: Lambda with same-stack bounded roles, invocation controls, and concurrency limits.
+5. **Public web service**: Approved compute, load balancing, DNS, certificates, WAF, bounded public ingress, and capacity limits.
 
 ---
 
@@ -277,7 +298,7 @@ These rules improve quality but are not sufficient containment controls.
 | BEST-001 | Require approved encryption key classes.                                            | Resource Policy               | An organization can choose service-managed or customer-managed keys. |
 | BEST-002 | Require service access logging.                                                     | Resource Policy / remediation | Use approved destinations and bounded retention.                     |
 | BEST-003 | Require versioning for mutable object storage.                                      | Resource Policy / remediation | Apply lifecycle rules to bound cost.                                 |
-| BEST-004 | Require database backup, maintenance, deletion-protection, and upgrade settings.    | Resource Policy               | Sandbox profiles can use shorter bounded periods.                    |
+| BEST-004 | Require database backup, maintenance, deletion-protection, and upgrade settings.    | Resource Policy               | Trusted limits can use shorter bounded periods for the sandbox.      |
 | BEST-005 | Require approved runtime and engine versions.                                       | Resource Policy               | Reject end-of-life versions.                                         |
 | BEST-006 | Require multi-AZ only where availability is more important than sandbox cost.       | Resource Policy               | Do not make this a universal sandbox rule.                           |
 | BEST-007 | Require WAF and access logs for approved public HTTP endpoints.                     | Resource Policy               | This is part of a public-web capability.                             |
@@ -297,29 +318,29 @@ These rules improve quality but are not sufficient containment controls.
 5. Report one stable rule ID in every violation.
 6. Give a precise remediation message, but do not automatically remediate authority, identity, public access, or cross-account policy unless the result is unambiguous.
 7. Use remediation for trusted tags and simple secure defaults such as public-access blocks or encryption only when it cannot change the user's intended trust boundary.
-8. Fail closed for unsupported resource types and security-critical property forms in strict mode.
-9. Provide an audit mode for inventory work, but never call audit mode a sandbox boundary.
-10. Keep policy-profile exceptions narrow, typed, time-bounded where possible, and visible in violation messages and tests.
-11. Test policy behavior against real Pulumi previews and updates. A unit test of a property function is not enough.
-12. Use resource validation for mandatory pre-mutation checks. Do not replace it with final stack validation.
+8. Fail closed for unsupported resource types and security-critical property forms.
+9. Do not add runtime modes or configuration that can enable a source-denied resource type.
+10. Test policy behavior against real Pulumi previews and updates. A unit test of a property function is not enough.
+11. Use resource validation for checks on one resource. Use stack validation when a rule must prove a same-stack dependency, and keep independent per-resource checks where possible.
 
 # Proposed implementation order
 
 ## Phase 1: minimum safe managed-resource gate
 
-- EXEC-001 through EXEC-004: dynamic-resource, package, resource-type, and unknown-value checks.
+- EXEC-002 and EXEC-003: fixed package admission and one reviewed resource-type decision inventory.
+- EXEC-004: unknown security-critical value behavior.
 - TARGET-002 through TARGET-005: AWS provider and target checks visible to resource callbacks.
-- CRED-006: credential-producing resource and unsafe input-form denials.
-- IAM-001, IAM-002, IAM-012, IAM-017, and IAM-019: strict or bounded IAM controls selected by the trusted policy profile.
+- CRED-006: unsafe credential-producing input forms on allowed types.
+- IAM-002, IAM-012, and IAM-017: bounded IAM properties, trust, and resource policies.
 - DATA-007 and INTEGRATION-001 through INTEGRATION-003: default KMS delegation and narrow service-to-service grants.
-- ESCAPE-001 through ESCAPE-010: deny indirect provisioners and arbitrary compute.
+- ESCAPE-005 through ESCAPE-008 and ESCAPE-011: allowed compute and integrations with same-stack bounded roles and capacity limits.
 - LIFE-001: require protection for configured protected resources.
-- A small private S3, SQS, and DynamoDB capability set.
+- Initial S3, SQS, and DynamoDB property controls.
 
 ## Phase 2: bounded workload authority
 
 - A normalized IAM policy and trust-policy evaluator.
-- Bounded service roles.
-- Approved Lambda and container capability profiles.
-- Network isolation and egress rules.
-- Public endpoint rules where explicitly enabled.
+- Same-stack bounded workload roles.
+- Lambda, EC2, and container capacity controls.
+- Denials for protected network connectivity and unsupported cross-account sharing.
+- Public workload endpoint rules with service-specific bounds.

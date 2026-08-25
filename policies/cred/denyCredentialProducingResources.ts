@@ -3,38 +3,6 @@ import type { ResourceValidationPolicy } from "@pulumi/policy";
 import { readOptionalProperty } from "../readProperty";
 
 /**
- * Resource types that always create or expose an agent-usable credential.
- */
-export const credentialProducingResourceTypes = [
-    "aws:amplify/webhook:Webhook",
-    "aws:apigateway/apiKey:ApiKey",
-    "aws:appsync/apiKey:ApiKey",
-    "aws:codebuild/webhook:Webhook",
-    "aws:codepipeline/webhook:Webhook",
-    "aws:cognito/managedUserPoolClient:ManagedUserPoolClient",
-    "aws:ec2/vpnConnection:VpnConnection",
-    "aws:grafana/workspaceApiKey:WorkspaceApiKey",
-    "aws:grafana/workspaceServiceAccountToken:WorkspaceServiceAccountToken",
-    "aws:iam/accessKey:AccessKey",
-    "aws:iam/serviceSpecificCredential:ServiceSpecificCredential",
-    "aws:iam/userLoginProfile:UserLoginProfile",
-    "aws:iot/certificate:Certificate",
-    "aws:lightsail/bucketAccessKey:BucketAccessKey",
-    "aws:lightsail/keyPair:KeyPair",
-    "aws:wafv2/apiKey:ApiKey",
-    "aws-native:apigateway:ApiKey",
-    "aws-native:codepipeline:Webhook",
-    "aws-native:ivs:StreamKey",
-    "aws-native:location:ApiKey",
-    "aws-native:route53globalresolver:AccessToken",
-] as const;
-
-/**
- * Set form of the unconditional credential-producing resource inventory.
- */
-const credentialProducingResourceTypeSet: ReadonlySet<string> = new Set(credentialProducingResourceTypes);
-
-/**
  * Conditional resource forms keyed by the Boolean input that enables secret generation.
  */
 const secretGeneratingFlagByResourceType: Readonly<Record<string, string>> = {
@@ -75,24 +43,19 @@ function validateNativeEc2KeyPair(props: Record<string, unknown>, reportViolatio
 }
 
 /**
- * `CRED-006` denies unconditional and conditional credential-producing resources.
+ * `CRED-006` denies credential-producing forms of otherwise allowed resource types.
+ *
+ * `EXEC-003` owns unconditional credential-producing resource-type denials.
  */
 export const denyCredentialProducingResources: ResourceValidationPolicy = {
     name: "cred-006-deny-credential-producing-resources",
-    description: "Managed resources must not create or expose agent-usable credentials.",
+    description: "Allowed resource types must not enable credential-producing input forms.",
     enforcementLevel: "mandatory",
     severity: "critical",
     /**
-     * Reports unconditional credential producers and unsafe conditional forms.
+     * Reports unsafe conditional credential-producing forms.
      */
     validateResource: (args, reportViolation) => {
-        if (credentialProducingResourceTypeSet.has(args.type)) {
-            reportViolation(
-                `CRED-006: Resource type '${args.type}' can create or expose agent-usable credentials and is not permitted.`,
-            );
-            return;
-        }
-
         const secretGeneratingProperty = secretGeneratingFlagByResourceType[args.type];
         if (secretGeneratingProperty) {
             validateSecretGeneratingFlag(args.type, args.props, secretGeneratingProperty, reportViolation);

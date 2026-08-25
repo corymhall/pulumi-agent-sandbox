@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import type { ResourceValidationArgs } from "@pulumi/policy";
 
-import { credentialProducingResourceTypes, denyCredentialProducingResources } from "./denyCredentialProducingResources";
+import { denyCredentialProducingResources } from "./denyCredentialProducingResources";
 
 /**
  * Runs `CRED-006` with test resource inputs and returns its messages.
@@ -26,14 +26,6 @@ async function getViolations(type: string, props: Record<string, unknown> = {}):
     );
     return violations;
 }
-
-void test("CRED-006 blocks each credential-producing resource type", async () => {
-    for (const resourceType of credentialProducingResourceTypes) {
-        assert.deepEqual(await getViolations(resourceType), [
-            `CRED-006: Resource type '${resourceType}' can create or expose agent-usable credentials and is not permitted.`,
-        ]);
-    }
-});
 
 void test("CRED-006 blocks secret-generating Cognito clients", async () => {
     for (const resourceType of ["aws:cognito/userPoolClient:UserPoolClient", "aws-native:cognito:UserPoolClient"]) {

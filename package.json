@@ -8,6 +8,7 @@
         "clean": "node -e \"require('node:fs').rmSync('bin', { recursive: true, force: true })\"",
         "format": "oxfmt .",
         "format:check": "oxfmt --check .",
+        "generate:resource-modules": "npm run build --silent && node scripts/generateResourceModuleReview.mjs",
         "lint": "oxlint .",
         "lint:fix": "oxlint --fix .",
         "test": "npm run check && npm run test:unit",

@@ -2,7 +2,10 @@
 
 This repository is a TypeScript Pulumi policy pack for an AWS agent sandbox.
 
-`RULES.md` contains the rule inventory. Implemented policies are exported from `policies/index.ts`.
+Read `SECURITY_MODEL.md` before using or changing the policy pack. It defines the required runner isolation, account suitability requirements, accepted public networking model, and known limits. `RULES.md` contains the rule inventory. Implemented policies are exported from `policies/index.ts`.
+
+> [!WARNING]
+> Use this policy pack only with a dedicated sandbox account that contains no sensitive data and has no connectivity to production or other protected networks. Agent-authored workloads can have public ingress and unrestricted Internet egress. Assume that workload data and bounded workload credentials can leave the account. Do not use this policy pack with a production or sensitive account.
 
 ## Development
 
@@ -34,29 +37,44 @@ Oxlint type checking is experimental. The build continues to use TypeScript beca
 npm run build
 ```
 
+### Resource-type inventory
+
+`EXEC-003` uses the checked-in exact provider inventory in `policies/resource/reviewedResourceTypes.ts`. Regenerate it after a provider schema upgrade, then review the allow and deny classifiers in `policies/resource/resourceTypeDecisions.ts`:
+
+```sh
+node scripts/generateResourceTypeInventory.mjs \
+  /path/to/pulumi-aws/schema.json \
+  /path/to/pulumi-aws-native/schema.json \
+  /path/to/pulumi-awsx/schema.json
+npm run format
+npm test
+```
+
+A new resource type remains denied until the inventory and decision logic are checked in. Services listed in `policies/resource/deferredServiceNames.ts` also remain denied until their service-specific controls are implemented and tested.
+
 ## Implemented policies
 
 | Rule              | Behavior                                                                                                                                                       |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `EXEC-001`        | Blocks Node.js and Python dynamic resources.                                                                                                                   |
 | `EXEC-002`        | Allows only the `aws`, `awsx`, and `aws-native` resource packages.                                                                                             |
+| `EXEC-003`        | Applies one source-controlled allow or deny decision to every reviewed resource type and denies unknown types.                                                 |
 | `TARGET-002`      | Requires `aws` and `aws-native` providers to use `us-east-2`, with narrow `us-east-1` resource exceptions. `awsx` is checked through its managed AWS children. |
-| `TARGET-003`      | Rejects provider authentication inputs so credentials can come from ESC-projected environment variables.                                                       |
+| `TARGET-003`      | Rejects provider authentication inputs so credentials come from the trusted runner environment.                                                                |
 | `TARGET-004`      | Rejects custom service endpoints configured on `aws` and `aws-native` providers.                                                                               |
-| `CRED-006`        | Rejects resources and input forms that create or expose agent-usable credentials.                                                                              |
-| `IAM-001`         | Optionally rejects all IAM resources; disabled by default.                                                                                                     |
+| `CRED-006`        | Rejects credential-producing input forms on otherwise allowed resource types.                                                                                  |
 | `IAM-002`         | Remediates bounded roles with the trusted permissions boundary and restricts IAM identities to configured prefixes.                                            |
 | `IAM-012`         | Restricts role trust policies to configured AWS service principals and `sts:AssumeRole`.                                                                       |
 | `IAM-017`         | Rejects resource-policy grants that are not owned by a supported integration rule.                                                                             |
-| `IAM-019`         | Rejects AWS Organizations and account-management resources.                                                                                                    |
 | `DATA-007`        | Rejects explicit KMS key policies so keys use AWS default IAM delegation.                                                                                      |
 | `INTEGRATION-001` | Allows bounded same-account S3-to-Lambda invocation permissions.                                                                                               |
 | `INTEGRATION-002` | Allows bounded same-account EventBridge-to-Lambda invocation permissions.                                                                                      |
 | `INTEGRATION-003` | Allows bounded same-account SNS-to-SQS resource policies.                                                                                                      |
 
-`TARGET-003` cannot inspect the process environment or prove that ESC supplied the credentials. The runtime environment must remove other AWS credential sources and prevent fallback to workload metadata credentials.
+`TARGET-003` cannot inspect the provider process environment or prove that the trusted runner isolated credentials correctly. Pulumi ESC is one possible credential source; it is not required. The runner must keep credentials out of the agent and generated program processes, remove other AWS credential sources, and prevent fallback to workload metadata credentials.
 
-`IAM-002` requires trusted policy configuration for `permissionsBoundaryArn`, `iamNamePrefix`, and `iamPathPrefix`. `IAM-012` accepts an exact allowlist of AWS service principals. Each integration policy requires `sandboxAccountId` and `sandboxNamePrefix`. The sandbox AWS identity must enforce the same boundary and naming controls for direct AWS API calls.
+`IAM-002` requires trusted policy configuration for `permissionsBoundaryArn`, `iamNamePrefix`, and `iamPathPrefix`. `IAM-012` applies one exact allowlist of AWS service principals to every role; workload types do not need separate trust-principal lists. Each integration policy requires `sandboxAccountId` and `sandboxNamePrefix`.
+
+Future workload stack policies must require every workload role property to depend on a bounded IAM role declared in the same stack. The trusted permissions boundary must remain safe if arbitrary workload code extracts and discloses its temporary role credentials.
 
 ## Local use
 
