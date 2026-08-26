@@ -12,7 +12,7 @@ interface BoundedIamConfig {
      */
     readonly iamNamePrefix: string;
     /**
-     * Required IAM path prefix for roles, policies, and instance profiles.
+     * Required IAM path prefix for roles, policies, and Batch instance profiles.
      */
     readonly iamPathPrefix: string;
     /**
@@ -123,7 +123,7 @@ function validateOneConfiguredPrefix(
 }
 
 /**
- * Prevents policies and instance profiles from targeting roles outside the sandbox naming scope.
+ * Prevents policies and Batch instance profiles from targeting roles outside the sandbox naming scope.
  */
 function validateRoleTargets(
     args: ResourceValidationArgs,

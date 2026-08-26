@@ -62,6 +62,8 @@ A new resource type remains denied until the inventory and decision logic are ch
 | `TARGET-003`      | Rejects provider authentication inputs so credentials come from the trusted runner environment.                                                                |
 | `TARGET-004`      | Rejects custom service endpoints configured on `aws` and `aws-native` providers.                                                                               |
 | `CRED-006`        | Rejects credential-producing input forms on otherwise allowed resource types.                                                                                  |
+| `ESCAPE-006`      | Rejects direct EC2 instance-profile inputs; bounded profiles remain available for Batch.                                                                       |
+| `ESCAPE-011`      | Requires Lambda, ECS, EKS, Batch, and App Runner roles to reference exact bounded IAM resources declared in the same stack.                                    |
 | `IAM-002`         | Remediates bounded roles with the trusted permissions boundary and restricts IAM identities to configured prefixes.                                            |
 | `IAM-012`         | Restricts role trust policies to configured AWS service principals and `sts:AssumeRole`.                                                                       |
 | `IAM-017`         | Rejects resource-policy grants that are not owned by a supported integration rule.                                                                             |
@@ -74,7 +76,7 @@ A new resource type remains denied until the inventory and decision logic are ch
 
 `IAM-002` requires trusted policy configuration for `permissionsBoundaryArn`, `iamNamePrefix`, and `iamPathPrefix`. `IAM-012` applies one exact allowlist of AWS service principals to every role; workload types do not need separate trust-principal lists. Each integration policy requires `sandboxAccountId` and `sandboxNamePrefix`.
 
-Future workload stack policies must require every workload role property to depend on a bounded IAM role declared in the same stack. The trusted permissions boundary must remain safe if arbitrary workload code extracts and discloses its temporary role credentials.
+`ESCAPE-011` requires each supported workload role property to match a bounded IAM role declared in the same stack. Batch EC2 compute can use a bounded same-stack instance profile; `ESCAPE-006` denies instance profiles on direct EC2 workload forms. The trusted permissions boundary must remain safe if arbitrary workload code extracts and discloses its temporary role credentials.
 
 ## Local use
 

@@ -1,0 +1,251 @@
+import type { PolicyResource, StackValidationPolicy } from "@pulumi/policy";
+
+/**
+ * One role-bearing property and the same-stack resource type that it must reference.
+ */
+interface RoleReference {
+    /**
+     * Top-level property that owns the Pulumi dependency information.
+     */
+    readonly dependencyProperty: string;
+    /**
+     * Path from the top-level property to each role value; `*` traverses an array.
+     */
+    readonly path: readonly string[];
+    /**
+     * Same-stack resource types permitted as the reference target.
+     */
+    readonly targetTypes: readonly string[];
+    /**
+     * Output properties that identify the reference target.
+     */
+    readonly targetValueProperties: readonly string[];
+}
+
+/**
+ * IAM role resource types supported by the bounded IAM policies.
+ */
+const roleTypes = ["aws:iam/role:Role", "aws-native:iam:Role"] as const;
+
+/**
+ * IAM instance-profile resource types supported only for Batch compute.
+ */
+const instanceProfileTypes = ["aws:iam/instanceProfile:InstanceProfile", "aws-native:iam:InstanceProfile"] as const;
+
+/**
+ * Provider adapters for direct and nested workload role properties.
+ */
+const roleReferencesByResourceType: Readonly<Record<string, readonly RoleReference[]>> = {
+    "aws:lambda/function:Function": [role("role")],
+    "aws-native:lambda:Function": [role("role")],
+    "aws:ecs/taskDefinition:TaskDefinition": [role("executionRoleArn"), role("taskRoleArn")],
+    "aws:ecs/daemonTaskDefinition:DaemonTaskDefinition": [role("executionRoleArn"), role("taskRoleArn")],
+    "aws:ecs/expressGatewayService:ExpressGatewayService": [
+        role("executionRoleArn"),
+        role("infrastructureRoleArn"),
+        role("taskRoleArn"),
+    ],
+    "aws-native:ecs:TaskDefinition": [role("executionRoleArn"), role("taskRoleArn")],
+    "aws:eks/addon:Addon": [role("serviceAccountRoleArn")],
+    "aws:eks/cluster:Cluster": [role("roleArn")],
+    "aws:eks/fargateProfile:FargateProfile": [role("podExecutionRoleArn")],
+    "aws:eks/nodeGroup:NodeGroup": [role("nodeRoleArn")],
+    "aws:eks/podIdentityAssociation:PodIdentityAssociation": [role("roleArn"), role("targetRoleArn")],
+    "aws-native:eks:Addon": [role("serviceAccountRoleArn")],
+    "aws-native:eks:Cluster": [role("roleArn")],
+    "aws-native:eks:FargateProfile": [role("podExecutionRoleArn")],
+    "aws-native:eks:Nodegroup": [role("nodeRole")],
+    "aws-native:eks:PodIdentityAssociation": [role("roleArn"), role("targetRoleArn")],
+    "aws:batch/computeEnvironment:ComputeEnvironment": [
+        role("serviceRole"),
+        nestedProfile("computeResources", ["instanceRole"]),
+    ],
+    "aws-native:batch:ComputeEnvironment": [role("serviceRole"), nestedProfile("computeResources", ["instanceRole"])],
+    "aws:batch/jobDefinition:JobDefinition": batchJobRoleReferences(),
+    "aws-native:batch:JobDefinition": batchJobRoleReferences(),
+    "aws:apprunner/service:Service": appRunnerRoleReferences(),
+    "aws-native:apprunner:Service": appRunnerRoleReferences(),
+    "aws:iam/instanceProfile:InstanceProfile": [namedRole("role")],
+    "aws-native:iam:InstanceProfile": [namedRoles("roles")],
+};
+
+/**
+ * Creates an adapter for a direct role ARN property.
+ */
+function role(propertyName: string): RoleReference {
+    return {
+        dependencyProperty: propertyName,
+        path: [],
+        targetTypes: roleTypes,
+        targetValueProperties: ["arn"],
+    };
+}
+
+/**
+ * Creates an adapter for one role name on an instance profile.
+ */
+function namedRole(propertyName: string): RoleReference {
+    return {
+        dependencyProperty: propertyName,
+        path: [],
+        targetTypes: roleTypes,
+        targetValueProperties: ["name", "roleName"],
+    };
+}
+
+/**
+ * Creates an adapter for a list of role names on an AWS Native instance profile.
+ */
+function namedRoles(propertyName: string): RoleReference {
+    return {
+        dependencyProperty: propertyName,
+        path: ["*"],
+        targetTypes: roleTypes,
+        targetValueProperties: ["name", "roleName"],
+    };
+}
+
+/**
+ * Creates an adapter for a nested Batch instance-profile ARN.
+ */
+function nestedProfile(propertyName: string, path: readonly string[]): RoleReference {
+    return {
+        dependencyProperty: propertyName,
+        path,
+        targetTypes: instanceProfileTypes,
+        targetValueProperties: ["arn"],
+    };
+}
+
+/**
+ * Returns role adapters for Batch job-definition container forms.
+ */
+function batchJobRoleReferences(): readonly RoleReference[] {
+    return [
+        nestedRole("containerProperties", ["executionRoleArn"]),
+        nestedRole("containerProperties", ["jobRoleArn"]),
+        nestedRole("ecsProperties", ["taskProperties", "*", "executionRoleArn"]),
+        nestedRole("ecsProperties", ["taskProperties", "*", "taskRoleArn"]),
+    ];
+}
+
+/**
+ * Returns role adapters for App Runner service configuration.
+ */
+function appRunnerRoleReferences(): readonly RoleReference[] {
+    return [
+        nestedRole("instanceConfiguration", ["instanceRoleArn"]),
+        nestedRole("sourceConfiguration", ["authenticationConfiguration", "accessRoleArn"]),
+    ];
+}
+
+/**
+ * Creates an adapter for a nested role ARN.
+ */
+function nestedRole(propertyName: string, path: readonly string[]): RoleReference {
+    return {
+        dependencyProperty: propertyName,
+        path,
+        targetTypes: roleTypes,
+        targetValueProperties: ["arn"],
+    };
+}
+
+/**
+ * Parses provider properties that encode a nested object as JSON.
+ */
+function parseJsonObject(value: unknown): unknown {
+    if (typeof value !== "string") {
+        return value;
+    }
+    const trimmed = value.trimStart();
+    if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+        return value;
+    }
+    return JSON.parse(value) as unknown;
+}
+
+/**
+ * Reads all configured values at one adapter path.
+ */
+function readPathValues(value: unknown, path: readonly string[]): unknown[] {
+    if (path.length === 0) {
+        return value === undefined ? [] : [value];
+    }
+    const [segment, ...remaining] = path;
+    if (segment === "*") {
+        if (!Array.isArray(value)) {
+            return value === undefined ? [] : [value];
+        }
+        return value.flatMap((item) => readPathValues(item, remaining));
+    }
+    if (typeof value !== "object" || value === null || Array.isArray(value) || !segment) {
+        return value === undefined ? [] : [value];
+    }
+    return readPathValues((value as Readonly<Record<string, unknown>>)[segment], remaining);
+}
+
+/**
+ * Returns whether a dependency is an exact supported target for a role value.
+ */
+function matchesDependency(value: unknown, dependency: PolicyResource, reference: RoleReference): boolean {
+    if (typeof value !== "string" || !reference.targetTypes.includes(dependency.type)) {
+        return false;
+    }
+    return reference.targetValueProperties.some((propertyName) => dependency.props[propertyName] === value);
+}
+
+/**
+ * Validates one role-bearing property on one stack resource.
+ */
+function validateReference(
+    resource: PolicyResource,
+    reference: RoleReference,
+    reportViolation: (message: string, urn?: string) => void,
+): void {
+    const rootValue = parseJsonObject(resource.props[reference.dependencyProperty]);
+    const values = readPathValues(rootValue, reference.path);
+    if (values.length === 0) {
+        return;
+    }
+    const dependencies = resource.propertyDependencies[reference.dependencyProperty] ?? [];
+    for (const value of values) {
+        if (!matchesAnyDependency(value, dependencies, reference)) {
+            reportViolation(
+                `ESCAPE-011: Resource type '${resource.type}' property '${reference.dependencyProperty}' must reference an exact bounded IAM resource declared in the same stack.`,
+                resource.urn,
+            );
+        }
+    }
+}
+
+/**
+ * Returns whether any property dependency exactly matches a role value.
+ */
+function matchesAnyDependency(
+    value: unknown,
+    dependencies: readonly PolicyResource[],
+    reference: RoleReference,
+): boolean {
+    return dependencies.some((dependency) => matchesDependency(value, dependency, reference));
+}
+
+/**
+ * `ESCAPE-011` requires workload roles to be bounded IAM resources in the same stack.
+ */
+export const requireSameStackWorkloadRoles: StackValidationPolicy = {
+    name: "escape-011-require-same-stack-workload-roles",
+    description: "Workload service roles must be bounded IAM resources declared in the same stack.",
+    enforcementLevel: "mandatory",
+    severity: "critical",
+    /**
+     * Validates each supported workload role and Batch instance-profile relationship.
+     */
+    validateStack: (args, reportViolation) => {
+        for (const resource of args.resources) {
+            for (const reference of roleReferencesByResourceType[resource.type] ?? []) {
+                validateReference(resource, reference, reportViolation);
+            }
+        }
+    },
+};
