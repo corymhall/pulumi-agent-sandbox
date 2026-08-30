@@ -263,12 +263,19 @@ function isDeniedNetworkResource(resourceType: string): boolean {
         return true;
     }
     if (resourceType.startsWith("aws:ec2/")) {
-        return /\/(customerGateway|vpcPeeringConnection|vpcPeeringConnectionAccepter|vpn)/.test(resourceType);
+        return /\/(customerGateway|localGateway|vpcEndpointConnectionAccepter|vpcEndpointService|vpcPeeringConnection|vpcPeeringConnectionAccepter|vpn)/.test(
+            resourceType,
+        );
     }
     if (resourceType.startsWith("aws-native:ec2:")) {
-        return /(CustomerGateway|RouteServer|TransitGateway|VpcPeering|Vpn)/i.test(resourceType);
+        return /(CustomerGateway|LocalGateway|RouteServer|TransitGateway|VpcEndpointService|VpcPeering|Vpn)/i.test(
+            resourceType,
+        );
     }
-    return false;
+    return (
+        resourceType === "aws:globalaccelerator/crossAccountAttachment:CrossAccountAttachment" ||
+        resourceType === "aws-native:globalaccelerator:CrossAccountAttachment"
+    );
 }
 
 /**

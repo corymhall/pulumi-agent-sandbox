@@ -2,7 +2,7 @@
 
 This repository is a TypeScript Pulumi policy pack for an AWS agent sandbox.
 
-Read `SECURITY_MODEL.md` before using or changing the policy pack. It defines the required runner isolation, account suitability requirements, accepted public networking model, and known limits. `RULES.md` contains the rule inventory. Implemented policies are exported from `policies/index.ts`.
+Read `SECURITY_MODEL.md` before using or changing the policy pack. It defines the required system controls, accepted risks, policy goals, and known limits. `RULES.md` contains the rule inventory. Implemented policies are exported from `policies/index.ts`.
 
 > [!WARNING]
 > Use this policy pack only with a dedicated sandbox account that contains no sensitive data and has no connectivity to production or other protected networks. Agent-authored workloads can have public ingress and unrestricted Internet egress. Assume that workload data and bounded workload credentials can leave the account. Do not use this policy pack with a production or sensitive account.
@@ -46,9 +46,12 @@ node scripts/generateResourceTypeInventory.mjs \
   /path/to/pulumi-aws/schema.json \
   /path/to/pulumi-aws-native/schema.json \
   /path/to/pulumi-awsx/schema.json
+npm run generate:resource-modules
 npm run format
 npm test
 ```
+
+`policies/resource/resourceTypeReviews.json` records the resource-level review status, reason, and required policies for every allowed type. `policies/resource/reviewedResourceModules.md` renders those records under foldable service-module headings. Review metadata documents the decision but does not change authorization. `policies/resource/RESOURCE_REVIEW.md` defines the review dimensions and explains why each dimension matters.
 
 A new resource type remains denied until the inventory and decision logic are checked in. Services listed in `policies/resource/deferredServiceNames.ts` also remain denied until their service-specific controls are implemented and tested.
 
@@ -62,12 +65,10 @@ A new resource type remains denied until the inventory and decision logic are ch
 | `TARGET-003`      | Rejects provider authentication inputs so credentials come from the trusted runner environment.                                                                |
 | `TARGET-004`      | Rejects custom service endpoints configured on `aws` and `aws-native` providers.                                                                               |
 | `CRED-006`        | Rejects credential-producing input forms on otherwise allowed resource types.                                                                                  |
-| `ESCAPE-006`      | Rejects direct EC2 instance-profile inputs; bounded profiles remain available for Batch.                                                                       |
 | `ESCAPE-011`      | Requires Lambda, ECS, EKS, Batch, and App Runner roles to reference exact bounded IAM resources declared in the same stack.                                    |
 | `IAM-002`         | Remediates bounded roles with the trusted permissions boundary and restricts IAM identities to configured prefixes.                                            |
 | `IAM-012`         | Restricts role trust policies to configured AWS service principals and `sts:AssumeRole`.                                                                       |
 | `IAM-017`         | Rejects resource-policy grants that are not owned by a supported integration rule.                                                                             |
-| `DATA-007`        | Rejects explicit KMS key policies so keys use AWS default IAM delegation.                                                                                      |
 | `INTEGRATION-001` | Allows bounded same-account S3-to-Lambda invocation permissions.                                                                                               |
 | `INTEGRATION-002` | Allows bounded same-account EventBridge-to-Lambda invocation permissions.                                                                                      |
 | `INTEGRATION-003` | Allows bounded same-account SNS-to-SQS resource policies.                                                                                                      |
@@ -76,7 +77,7 @@ A new resource type remains denied until the inventory and decision logic are ch
 
 `IAM-002` requires trusted policy configuration for `permissionsBoundaryArn`, `iamNamePrefix`, and `iamPathPrefix`. `IAM-012` applies one exact allowlist of AWS service principals to every role; workload types do not need separate trust-principal lists. Each integration policy requires `sandboxAccountId` and `sandboxNamePrefix`.
 
-`ESCAPE-011` requires each supported workload role property to match a bounded IAM role declared in the same stack. Batch EC2 compute can use a bounded same-stack instance profile; `ESCAPE-006` denies instance profiles on direct EC2 workload forms. The trusted permissions boundary must remain safe if arbitrary workload code extracts and discloses its temporary role credentials.
+`ESCAPE-011` requires each supported workload role or instance-profile property to resolve through exact same-stack IAM resources to a bounded role. The trusted permissions boundary must remain safe if arbitrary workload code extracts and discloses its temporary role credentials.
 
 ## Local use
 

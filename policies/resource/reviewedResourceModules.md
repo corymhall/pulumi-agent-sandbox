@@ -1,0 +1,5156 @@
+# Allowed resource modules
+
+This generated review view excludes modules for which every known resource type is denied.
+Each module lists only resource types that pass the resource-type gate. Review metadata does not change authorization decisions.
+Edit `resourceTypeReviews.json`, then run `npm run generate:resource-modules` to update this file.
+
+## Common application development services
+
+### acm
+
+- [ ] `aws:acm/certificate:Certificate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:acm/certificateValidation:CertificateValidation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### alb
+
+- [ ] `aws:alb/listener:Listener`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:alb/listenerCertificate:ListenerCertificate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:alb/listenerRule:ListenerRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:alb/loadBalancer:LoadBalancer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:alb/targetGroup:TargetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:alb/targetGroupAttachment:TargetGroupAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### amplify
+
+- [ ] `aws-native:amplify:App`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:amplify:Branch`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:amplify:Domain`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:amplify/app:App`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:amplify/backendEnvironment:BackendEnvironment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:amplify/branch:Branch`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:amplify/domainAssociation:DomainAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### apigateway
+
+- [ ] `aws-native:apigateway:Account`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:Authorizer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:BasePathMapping`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:BasePathMappingV2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:ClientCertificate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:Deployment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:DocumentationPart`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:DocumentationVersion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:DomainName`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:DomainNameAccessAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:DomainNameV2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:GatewayResponse`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:Method`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:Model`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:RequestValidator`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:Resource`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:RestApi`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:Stage`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:UsagePlan`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:UsagePlanKey`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigateway:VpcLink`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/account:Account`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/authorizer:Authorizer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/basePathMapping:BasePathMapping`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/clientCertificate:ClientCertificate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/deployment:Deployment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/documentationPart:DocumentationPart`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/documentationVersion:DocumentationVersion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/domainName:DomainName`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/domainNameAccessAssociation:DomainNameAccessAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/integration:Integration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/integrationResponse:IntegrationResponse`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/method:Method`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/methodResponse:MethodResponse`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/methodSettings:MethodSettings`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/model:Model`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/requestValidator:RequestValidator`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/resource:Resource`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/response:Response`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/restApi:RestApi`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/restApiPolicy:RestApiPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/restApiPut:RestApiPut`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/stage:Stage`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/usagePlan:UsagePlan`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/usagePlanKey:UsagePlanKey`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigateway/vpcLink:VpcLink`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### apigatewayv2
+
+- [ ] `aws-native:apigatewayv2:Api`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigatewayv2:ApiMapping`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigatewayv2:Authorizer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigatewayv2:Deployment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigatewayv2:DomainName`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigatewayv2:Integration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigatewayv2:IntegrationResponse`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigatewayv2:Model`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigatewayv2:Route`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigatewayv2:RouteResponse`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigatewayv2:RoutingRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigatewayv2:Stage`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apigatewayv2:VpcLink`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigatewayv2/api:Api`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigatewayv2/apiMapping:ApiMapping`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigatewayv2/authorizer:Authorizer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigatewayv2/deployment:Deployment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigatewayv2/domainName:DomainName`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigatewayv2/integration:Integration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigatewayv2/integrationResponse:IntegrationResponse`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigatewayv2/model:Model`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigatewayv2/route:Route`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigatewayv2/routeResponse:RouteResponse`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigatewayv2/routingRule:RoutingRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigatewayv2/stage:Stage`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apigatewayv2/vpcLink:VpcLink`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### appconfig
+
+- [ ] `aws-native:appconfig:Application`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appconfig:ConfigurationProfile`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appconfig:Deployment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appconfig:DeploymentStrategy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appconfig:Environment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appconfig:Extension`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appconfig:ExtensionAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appconfig:HostedConfigurationVersion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appconfig/application:Application`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appconfig/configurationProfile:ConfigurationProfile`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appconfig/deployment:Deployment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appconfig/deploymentStrategy:DeploymentStrategy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appconfig/environment:Environment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appconfig/eventIntegration:EventIntegration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appconfig/extension:Extension`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appconfig/extensionAssociation:ExtensionAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appconfig/hostedConfigurationVersion:HostedConfigurationVersion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### applicationautoscaling
+
+- [ ] `aws-native:applicationautoscaling:ScalableTarget`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:applicationautoscaling:ScalingPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### apprunner
+
+- [ ] `aws-native:apprunner:AutoScalingConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apprunner:ObservabilityConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apprunner:Service`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apprunner:VpcConnector`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:apprunner:VpcIngressConnection`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apprunner/autoScalingConfigurationVersion:AutoScalingConfigurationVersion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apprunner/connection:Connection`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apprunner/customDomainAssociation:CustomDomainAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apprunner/defaultAutoScalingConfigurationVersion:DefaultAutoScalingConfigurationVersion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apprunner/deployment:Deployment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apprunner/observabilityConfiguration:ObservabilityConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apprunner/service:Service`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apprunner/vpcConnector:VpcConnector`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:apprunner/vpcIngressConnection:VpcIngressConnection`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### appsync
+
+- [ ] `aws-native:appsync:Api`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appsync:ChannelNamespace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appsync:DataSource`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appsync:DomainName`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appsync:DomainNameApiAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appsync:FunctionConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appsync:GraphQlApi`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appsync:Resolver`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:appsync:SourceApiAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appsync/api:Api`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appsync/apiCache:ApiCache`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appsync/channelNamespace:ChannelNamespace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appsync/dataSource:DataSource`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appsync/domainName:DomainName`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appsync/domainNameApiAssociation:DomainNameApiAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appsync/function:Function`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appsync/graphQLApi:GraphQLApi`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appsync/resolver:Resolver`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appsync/sourceApiAssociation:SourceApiAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appsync/type:Type`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### autoscaling
+
+- [ ] `aws-native:autoscaling:AutoScalingGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [x] `aws-native:autoscaling:LaunchConfiguration`
+    - **Status:** allow-with-controls
+    - **Reason:** EC2 instance-profile inputs can give workload code AWS credentials. ESCAPE-011 validates the complete same-stack instance-profile and bounded-role chain.
+    - **Required policies:** `ESCAPE-011`
+- [ ] `aws-native:autoscaling:LifecycleHook`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:autoscaling:ScalingPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:autoscaling:ScheduledAction`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:autoscaling:WarmPool`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:autoscaling/attachment:Attachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:autoscaling/group:Group`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:autoscaling/lifecycleHook:LifecycleHook`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:autoscaling/notification:Notification`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:autoscaling/policy:Policy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:autoscaling/schedule:Schedule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:autoscaling/tag:Tag`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:autoscaling/trafficSourceAttachment:TrafficSourceAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### certificatemanager
+
+- [ ] `aws-native:certificatemanager:Account`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:certificatemanager:AcmeDomainValidation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:certificatemanager:AcmeEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:certificatemanager:AcmeExternalAccountBinding`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:certificatemanager:Certificate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### cloudfront
+
+- [ ] `aws-native:cloudfront:CachePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:CloudFrontOriginAccessIdentity`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:ConnectionFunction`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:ConnectionGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:ContinuousDeploymentPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:Distribution`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:DistributionTenant`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:Function`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:KeyGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:KeyValueStore`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:MonitoringSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:OriginAccessControl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:OriginRequestPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:PublicKey`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:RealtimeLogConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:ResponseHeadersPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:TrustStore`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudfront:VpcOrigin`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/anycastIpList:AnycastIpList`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/cachePolicy:CachePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/connectionFunction:ConnectionFunction`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/connectionGroup:ConnectionGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/continuousDeploymentPolicy:ContinuousDeploymentPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/distribution:Distribution`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/distributionTenant:DistributionTenant`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/fieldLevelEncryptionConfig:FieldLevelEncryptionConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/fieldLevelEncryptionProfile:FieldLevelEncryptionProfile`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/function:Function`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/keyGroup:KeyGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/keyValueStore:KeyValueStore`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/keyvaluestoreKey:KeyvaluestoreKey`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/keyvaluestoreKeysExclusive:KeyvaluestoreKeysExclusive`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/monitoringSubscription:MonitoringSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/multitenantDistribution:MultitenantDistribution`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/originAccessControl:OriginAccessControl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/originAccessIdentity:OriginAccessIdentity`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/originRequestPolicy:OriginRequestPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/publicKey:PublicKey`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/realtimeLogConfig:RealtimeLogConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/responseHeadersPolicy:ResponseHeadersPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/trustStore:TrustStore`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudfront/vpcOrigin:VpcOrigin`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### cloudwatch
+
+- [ ] `aws-native:cloudwatch:Alarm`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudwatch:AlarmMuteRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudwatch:CompositeAlarm`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudwatch:Dashboard`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudwatch:InsightRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudwatch:LogAlarm`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudwatch:MetricStream`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cloudwatch:OTelEnrichment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/alarmMuteRule:AlarmMuteRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/compositeAlarm:CompositeAlarm`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/contributorInsightRule:ContributorInsightRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/contributorManagedInsightRule:ContributorManagedInsightRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/dashboard:Dashboard`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/eventApiDestination:EventApiDestination`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/eventArchive:EventArchive`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/eventBus:EventBus`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/eventBusPolicy:EventBusPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/eventConnection:EventConnection`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/eventEndpoint:EventEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/eventPermission:EventPermission`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/eventRule:EventRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/eventTarget:EventTarget`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/internetMonitor:InternetMonitor`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logAccountPolicy:LogAccountPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logAnomalyDetector:LogAnomalyDetector`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logDataProtectionPolicy:LogDataProtectionPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logDelivery:LogDelivery`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logDeliveryDestination:LogDeliveryDestination`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logDeliveryDestinationPolicy:LogDeliveryDestinationPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logDeliverySource:LogDeliverySource`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logDestination:LogDestination`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logDestinationPolicy:LogDestinationPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logGroup:LogGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logIndexPolicy:LogIndexPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logMetricFilter:LogMetricFilter`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logResourcePolicy:LogResourcePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logS3TableIntegrationSource:LogS3TableIntegrationSource`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logStorageTierPolicy:LogStorageTierPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logStream:LogStream`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logSubscriptionFilter:LogSubscriptionFilter`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/logTransformer:LogTransformer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/metricAlarm:MetricAlarm`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/metricStream:MetricStream`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/otelEnrichment:OtelEnrichment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cloudwatch/queryDefinition:QueryDefinition`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### cognito
+
+- [ ] `aws-native:cognito:IdentityPool`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:IdentityPoolPrincipalTag`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:IdentityPoolRoleAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:LogDeliveryConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:ManagedLoginBranding`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:Terms`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:UserPool`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:UserPoolClient`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:UserPoolDomain`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:UserPoolGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:UserPoolIdentityProvider`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:UserPoolRegionalConfigurationAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:UserPoolReplica`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:UserPoolResourceServer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:UserPoolRiskConfigurationAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:UserPoolUiCustomizationAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:UserPoolUser`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cognito:UserPoolUserToGroupAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/identityPool:IdentityPool`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/identityPoolProviderPrincipalTag:IdentityPoolProviderPrincipalTag`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/identityPoolRoleAttachment:IdentityPoolRoleAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/identityProvider:IdentityProvider`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/logDeliveryConfiguration:LogDeliveryConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/managedLoginBranding:ManagedLoginBranding`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/resourceServer:ResourceServer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/riskConfiguration:RiskConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/user:User`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/userGroup:UserGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/userInGroup:UserInGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/userPool:UserPool`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/userPoolClient:UserPoolClient`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/userPoolDomain:UserPoolDomain`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:cognito/userPoolUICustomization:UserPoolUICustomization`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### dynamodb
+
+- [ ] `aws-native:dynamodb:GlobalTable`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:dynamodb:Table`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dynamodb/contributorInsights:ContributorInsights`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dynamodb/globalSecondaryIndex:GlobalSecondaryIndex`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dynamodb/globalTable:GlobalTable`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dynamodb/kinesisStreamingDestination:KinesisStreamingDestination`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dynamodb/resourcePolicy:ResourcePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dynamodb/table:Table`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dynamodb/tableExport:TableExport`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dynamodb/tableItem:TableItem`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dynamodb/tableReplica:TableReplica`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dynamodb/tag:Tag`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### ec2
+
+- [ ] `aws-native:ec2:CapacityManagerDataExport`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:CapacityReservation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:CapacityReservationFleet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:CarrierGateway`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:DhcpOptions`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:Ec2Fleet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:EgressOnlyInternetGateway`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:Eip`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:EipAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:EnclaveCertificateIamRoleAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:FlowLog`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:GatewayRouteTableAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:Host`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [x] `aws-native:ec2:Instance`
+    - **Status:** allow-with-controls
+    - **Reason:** EC2 instance-profile inputs can give workload code AWS credentials. ESCAPE-011 validates the complete same-stack instance-profile and bounded-role chain.
+    - **Required policies:** `ESCAPE-011`
+- [ ] `aws-native:ec2:InstanceConnectEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:InternetGateway`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:Ipam`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:IpamAllocation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:IpamPool`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:IpamPoolCidr`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:IpamPrefixListResolver`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:IpamPrefixListResolverTarget`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:IpamResourceDiscovery`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:IpamResourceDiscoveryAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:IpamScope`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:IpPoolRouteTableAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:KeyPair`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [x] `aws-native:ec2:LaunchTemplate`
+    - **Status:** allow-with-controls
+    - **Reason:** EC2 instance-profile inputs can give workload code AWS credentials. ESCAPE-011 validates the complete same-stack instance-profile and bounded-role chain.
+    - **Required policies:** `ESCAPE-011`
+- [ ] `aws-native:ec2:NatGateway`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:NetworkAcl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:NetworkInsightsAccessScope`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:NetworkInsightsAccessScopeAnalysis`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:NetworkInsightsAnalysis`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:NetworkInsightsPath`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:NetworkInterface`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:NetworkInterfaceAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:NetworkPerformanceMetricSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:PlacementGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:PrefixList`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:Route`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:RouteTable`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:SecurityGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:SecurityGroupEgress`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:SecurityGroupIngress`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:SecurityGroupVpcAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:SnapshotBlockPublicAccess`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [x] `aws-native:ec2:SpotFleet`
+    - **Status:** allow-with-controls
+    - **Reason:** EC2 instance-profile inputs can give workload code AWS credentials. ESCAPE-011 validates the complete same-stack instance-profile and bounded-role chain.
+    - **Required policies:** `ESCAPE-011`
+- [ ] `aws-native:ec2:SqlHaStandbyDetectedInstance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:Subnet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:SubnetCidrBlock`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:SubnetNetworkAclAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:SubnetRouteTableAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:TrafficMirrorFilter`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:TrafficMirrorFilterRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:TrafficMirrorSession`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:TrafficMirrorTarget`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:VerifiedAccessEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:VerifiedAccessGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:VerifiedAccessInstance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:VerifiedAccessTrustProvider`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:Volume`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:VolumeAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:Vpc`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:VpcBlockPublicAccessExclusion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:VpcBlockPublicAccessOptions`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:VpcCidrBlock`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:VpcdhcpOptionsAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:VpcEncryptionControl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:VpcEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:VpcEndpointConnectionNotification`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ec2:VpcGatewayAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/allowedImagesSettings:AllowedImagesSettings`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/ami:Ami`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/amiCopy:AmiCopy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/amiFromInstance:AmiFromInstance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/amiLaunchPermission:AmiLaunchPermission`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/availabilityZoneGroup:AvailabilityZoneGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/carrierGateway:CarrierGateway`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/defaultCreditSpecification:DefaultCreditSpecification`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/defaultNetworkAcl:DefaultNetworkAcl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/defaultRouteTable:DefaultRouteTable`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/defaultSecurityGroup:DefaultSecurityGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/defaultSubnet:DefaultSubnet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/defaultVpc:DefaultVpc`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/defaultVpcDhcpOptions:DefaultVpcDhcpOptions`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/egressOnlyInternetGateway:EgressOnlyInternetGateway`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/eip:Eip`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/eipAssociation:EipAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/eipDomainName:EipDomainName`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/encryptionControl:EncryptionControl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/fleet:Fleet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/flowLog:FlowLog`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/imageBlockPublicAccess:ImageBlockPublicAccess`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [x] `aws:ec2/instance:Instance`
+    - **Status:** allow-with-controls
+    - **Reason:** EC2 instance-profile inputs can give workload code AWS credentials. ESCAPE-011 validates the complete same-stack instance-profile and bounded-role chain.
+    - **Required policies:** `ESCAPE-011`
+- [ ] `aws:ec2/instanceMetadataDefaults:InstanceMetadataDefaults`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/internetGateway:InternetGateway`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/internetGatewayAttachment:InternetGatewayAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/keyPair:KeyPair`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [x] `aws:ec2/launchConfiguration:LaunchConfiguration`
+    - **Status:** allow-with-controls
+    - **Reason:** EC2 instance-profile inputs can give workload code AWS credentials. ESCAPE-011 validates the complete same-stack instance-profile and bounded-role chain.
+    - **Required policies:** `ESCAPE-011`
+- [x] `aws:ec2/launchTemplate:LaunchTemplate`
+    - **Status:** allow-with-controls
+    - **Reason:** EC2 instance-profile inputs can give workload code AWS credentials. ESCAPE-011 validates the complete same-stack instance-profile and bounded-role chain.
+    - **Required policies:** `ESCAPE-011`
+- [ ] `aws:ec2/mainRouteTableAssociation:MainRouteTableAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/managedPrefixList:ManagedPrefixList`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/managedPrefixListEntry:ManagedPrefixListEntry`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/natGateway:NatGateway`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/natGatewayEipAssociation:NatGatewayEipAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/networkAcl:NetworkAcl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/networkAclAssociation:NetworkAclAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/networkAclRule:NetworkAclRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/networkInsightsAccessScope:NetworkInsightsAccessScope`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/networkInsightsAnalysis:NetworkInsightsAnalysis`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/networkInsightsPath:NetworkInsightsPath`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/networkInterface:NetworkInterface`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/networkInterfaceAttachment:NetworkInterfaceAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/networkInterfacePermission:NetworkInterfacePermission`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/networkInterfaceSecurityGroupAttachment:NetworkInterfaceSecurityGroupAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/peeringConnectionOptions:PeeringConnectionOptions`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/placementGroup:PlacementGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/proxyProtocolPolicy:ProxyProtocolPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/route:Route`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/routeTable:RouteTable`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/routeTableAssociation:RouteTableAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/secondaryNetwork:SecondaryNetwork`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/secondarySubnet:SecondarySubnet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/securityGroup:SecurityGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/securityGroupAssociation:SecurityGroupAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/securityGroupRule:SecurityGroupRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/serialConsoleAccess:SerialConsoleAccess`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/snapshotCreateVolumePermission:SnapshotCreateVolumePermission`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/spotDatafeedSubscription:SpotDatafeedSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [x] `aws:ec2/spotFleetRequest:SpotFleetRequest`
+    - **Status:** allow-with-controls
+    - **Reason:** EC2 instance-profile inputs can give workload code AWS credentials. ESCAPE-011 validates the complete same-stack instance-profile and bounded-role chain.
+    - **Required policies:** `ESCAPE-011`
+- [x] `aws:ec2/spotInstanceRequest:SpotInstanceRequest`
+    - **Status:** allow-with-controls
+    - **Reason:** EC2 instance-profile inputs can give workload code AWS credentials. ESCAPE-011 validates the complete same-stack instance-profile and bounded-role chain.
+    - **Required policies:** `ESCAPE-011`
+- [ ] `aws:ec2/subnet:Subnet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/subnetCidrReservation:SubnetCidrReservation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/tag:Tag`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/trafficMirrorFilter:TrafficMirrorFilter`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/trafficMirrorFilterRule:TrafficMirrorFilterRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/trafficMirrorSession:TrafficMirrorSession`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/trafficMirrorTarget:TrafficMirrorTarget`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/volumeAttachment:VolumeAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpc:Vpc`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcBlockPublicAccessExclusion:VpcBlockPublicAccessExclusion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcBlockPublicAccessOptions:VpcBlockPublicAccessOptions`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcDhcpOptions:VpcDhcpOptions`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcDhcpOptionsAssociation:VpcDhcpOptionsAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcEncryptionControl:VpcEncryptionControl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcEndpoint:VpcEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcEndpointConnectionNotification:VpcEndpointConnectionNotification`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcEndpointPolicy:VpcEndpointPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcEndpointRouteTableAssociation:VpcEndpointRouteTableAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcEndpointSubnetAssociation:VpcEndpointSubnetAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcIpam:VpcIpam`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcIpamOrganizationAdminAccount:VpcIpamOrganizationAdminAccount`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcIpamPool:VpcIpamPool`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcIpamPoolCidr:VpcIpamPoolCidr`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcIpamPoolCidrAllocation:VpcIpamPoolCidrAllocation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcIpamPreviewNextCidr:VpcIpamPreviewNextCidr`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcIpamResourceDiscovery:VpcIpamResourceDiscovery`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcIpamResourceDiscoveryAssociation:VpcIpamResourceDiscoveryAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcIpamScope:VpcIpamScope`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcIpv4CidrBlockAssociation:VpcIpv4CidrBlockAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcIpv6CidrBlockAssociation:VpcIpv6CidrBlockAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcNetworkPerformanceMetricSubscription:VpcNetworkPerformanceMetricSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ec2/vpcSecurityGroupRulesExclusive:VpcSecurityGroupRulesExclusive`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `awsx:ec2:DefaultVpc`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `awsx:ec2:Vpc`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### ecr
+
+- [ ] `aws-native:ecr:PullThroughCacheRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecr:PullTimeUpdateExclusion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecr:RegistryPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecr:RegistryScanningConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecr:ReplicationConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecr:Repository`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecr:RepositoryCreationTemplate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecr:SigningConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecr/accountSetting:AccountSetting`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecr/lifecyclePolicy:LifecyclePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecr/pullThroughCacheRule:PullThroughCacheRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecr/pullTimeUpdateExclusion:PullTimeUpdateExclusion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecr/registryPolicy:RegistryPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecr/registryScanningConfiguration:RegistryScanningConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecr/replicationConfiguration:ReplicationConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecr/repository:Repository`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecr/repositoryCreationTemplate:RepositoryCreationTemplate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecr/repositoryPolicy:RepositoryPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `awsx:ecr:Image`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `awsx:ecr:RegistryImage`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `awsx:ecr:Repository`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### ecs
+
+- [ ] `aws-native:ecs:CapacityProvider`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecs:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecs:ClusterCapacityProviderAssociations`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecs:Daemon`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecs:DaemonTaskDefinition`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecs:ExpressGatewayService`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecs:PrimaryTaskSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecs:Service`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecs:TaskDefinition`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ecs:TaskSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecs/accountSettingDefault:AccountSettingDefault`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecs/capacityProvider:CapacityProvider`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecs/cluster:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecs/clusterCapacityProviders:ClusterCapacityProviders`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecs/daemon:Daemon`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecs/daemonTaskDefinition:DaemonTaskDefinition`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecs/expressGatewayService:ExpressGatewayService`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecs/service:Service`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecs/tag:Tag`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecs/taskDefinition:TaskDefinition`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ecs/taskSet:TaskSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `awsx:ecs:EC2Service`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `awsx:ecs:EC2TaskDefinition`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `awsx:ecs:FargateService`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `awsx:ecs:FargateTaskDefinition`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### efs
+
+- [ ] `aws-native:efs:AccessPoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:efs:FileSystem`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:efs:MountTarget`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:efs/accessPoint:AccessPoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:efs/backupPolicy:BackupPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:efs/fileSystem:FileSystem`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:efs/fileSystemPolicy:FileSystemPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:efs/mountTarget:MountTarget`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:efs/replicationConfiguration:ReplicationConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### eks
+
+- [ ] `aws-native:eks:AccessEntry`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:eks:Addon`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:eks:Capability`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:eks:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:eks:FargateProfile`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:eks:IdentityProviderConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:eks:Nodegroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:eks:PodIdentityAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:eks/accessEntry:AccessEntry`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:eks/accessPolicyAssociation:AccessPolicyAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:eks/addon:Addon`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:eks/capability:Capability`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:eks/cluster:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:eks/fargateProfile:FargateProfile`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:eks/identityProviderConfig:IdentityProviderConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:eks/nodeGroup:NodeGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:eks/podIdentityAssociation:PodIdentityAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### elasticache
+
+- [ ] `aws-native:elasticache:CacheCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticache:GlobalReplicationGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticache:ParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticache:ReplicationGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticache:ServerlessCache`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticache:SubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticache:User`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticache:UserGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticache/cluster:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticache/globalReplicationGroup:GlobalReplicationGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticache/parameterGroup:ParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticache/replicationGroup:ReplicationGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticache/serverlessCache:ServerlessCache`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticache/subnetGroup:SubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticache/user:User`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticache/userGroup:UserGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticache/userGroupAssociation:UserGroupAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### elasticloadbalancing
+
+- [ ] `aws-native:elasticloadbalancing:LoadBalancer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### elasticloadbalancingv2
+
+- [ ] `aws-native:elasticloadbalancingv2:Listener`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticloadbalancingv2:ListenerRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticloadbalancingv2:LoadBalancer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticloadbalancingv2:TargetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticloadbalancingv2:TrustStore`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticloadbalancingv2:TrustStoreRevocation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### events
+
+- [ ] `aws-native:events:ApiDestination`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:events:Archive`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:events:Connection`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:events:Endpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:events:EventBus`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:events:EventBusPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:events:Rule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### iam
+
+- [ ] `aws-native:iam:InstanceProfile`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:iam:ManagedPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:iam:Role`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:iam:RolePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:iam/instanceProfile:InstanceProfile`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:iam/policy:Policy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:iam/role:Role`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:iam/rolePoliciesExclusive:RolePoliciesExclusive`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:iam/rolePolicy:RolePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:iam/rolePolicyAttachment:RolePolicyAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:iam/rolePolicyAttachmentsExclusive:RolePolicyAttachmentsExclusive`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### kinesis
+
+- [ ] `aws-native:kinesis:ResourcePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:kinesis:Stream`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:kinesis:StreamConsumer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kinesis/accountSettings:AccountSettings`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kinesis/analyticsApplication:AnalyticsApplication`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kinesis/firehoseDeliveryStream:FirehoseDeliveryStream`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kinesis/resourcePolicy:ResourcePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kinesis/stream:Stream`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kinesis/streamConsumer:StreamConsumer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kinesis/videoStream:VideoStream`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### kinesisfirehose
+
+- [ ] `aws-native:kinesisfirehose:DeliveryStream`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### kms
+
+- [ ] `aws-native:kms:Alias`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:kms:Key`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:kms:ReplicaKey`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kms/alias:Alias`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kms/ciphertext:Ciphertext`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kms/customKeyStore:CustomKeyStore`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kms/externalKey:ExternalKey`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kms/grant:Grant`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kms/key:Key`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kms/keyPolicy:KeyPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kms/replicaExternalKey:ReplicaExternalKey`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kms/replicaKey:ReplicaKey`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### lambda
+
+- [ ] `aws-native:lambda:Alias`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:lambda:CapacityProvider`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:lambda:CodeSigningConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:lambda:EventInvokeConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:lambda:EventSourceMapping`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:lambda:Function`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:lambda:LayerVersion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:lambda:LayerVersionPermission`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:lambda:MicrovmImage`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:lambda:NetworkConnector`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:lambda:Permission`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:lambda:Url`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:lambda:Version`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/alias:Alias`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/callbackFunction:CallbackFunction`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/capacityProvider:CapacityProvider`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/codeSigningConfig:CodeSigningConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/coreNetworkConnector:CoreNetworkConnector`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/eventSourceMapping:EventSourceMapping`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/function:Function`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/functionEventInvokeConfig:FunctionEventInvokeConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/functionRecursionConfig:FunctionRecursionConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/functionScalingConfig:FunctionScalingConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/functionUrl:FunctionUrl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/invocation:Invocation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/layerVersion:LayerVersion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/layerVersionPermission:LayerVersionPermission`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/microvmsImage:MicrovmsImage`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/permission:Permission`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/provisionedConcurrencyConfig:ProvisionedConcurrencyConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lambda/runtimeManagementConfig:RuntimeManagementConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### lb
+
+- [ ] `aws:lb/listener:Listener`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lb/listenerCertificate:ListenerCertificate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lb/listenerRule:ListenerRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lb/loadBalancer:LoadBalancer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lb/targetGroup:TargetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lb/targetGroupAttachment:TargetGroupAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lb/trustStore:TrustStore`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:lb/trustStoreRevocation:TrustStoreRevocation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `awsx:lb:ApplicationLoadBalancer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `awsx:lb:NetworkLoadBalancer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `awsx:lb:TargetGroupAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### logs
+
+- [ ] `aws-native:logs:AccountPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:Delivery`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:DeliveryDestination`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:DeliverySource`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:Destination`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:Integration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:LogAnomalyDetector`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:LogGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:LogStream`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:MetricFilter`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:QueryDefinition`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:ResourcePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:ScheduledQuery`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:SubscriptionFilter`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:logs:Transformer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### opensearch
+
+- [ ] `aws:opensearch/application:Application`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/authorizeVpcEndpointAccess:AuthorizeVpcEndpointAccess`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/domain:Domain`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/domainPolicy:DomainPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/domainSamlOptions:DomainSamlOptions`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/inboundConnectionAccepter:InboundConnectionAccepter`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/outboundConnection:OutboundConnection`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/package:Package`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/packageAssociation:PackageAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/serverlessAccessPolicy:ServerlessAccessPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/serverlessCollection:ServerlessCollection`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/serverlessCollectionGroup:ServerlessCollectionGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/serverlessLifecyclePolicy:ServerlessLifecyclePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/serverlessSecurityConfig:ServerlessSecurityConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/serverlessSecurityPolicy:ServerlessSecurityPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/serverlessVpcEndpoint:ServerlessVpcEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:opensearch/vpcEndpoint:VpcEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### opensearchserverless
+
+- [ ] `aws-native:opensearchserverless:AccessPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:opensearchserverless:Collection`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:opensearchserverless:CollectionGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:opensearchserverless:CollectionIndex`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:opensearchserverless:Index`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:opensearchserverless:LifecyclePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:opensearchserverless:SecurityConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:opensearchserverless:SecurityPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:opensearchserverless:VpcEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### opensearchservice
+
+- [ ] `aws-native:opensearchservice:Application`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:opensearchservice:Domain`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### rds
+
+- [ ] `aws-native:rds:CustomDbEngineVersion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:rds:DbCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:rds:DbClusterParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:rds:DbInstance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:rds:DbParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:rds:DbProxy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:rds:DbProxyEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:rds:DbProxyTargetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:rds:DbShardGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:rds:DbSubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:rds:EventSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:rds:GlobalCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:rds:Integration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:rds:OptionGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/certificate:Certificate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/cluster:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/clusterActivityStream:ClusterActivityStream`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/clusterEndpoint:ClusterEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/clusterInstance:ClusterInstance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/clusterParameterGroup:ClusterParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/clusterRoleAssociation:ClusterRoleAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/clusterSnapshot:ClusterSnapshot`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/clusterSnapshotCopy:ClusterSnapshotCopy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/customDbEngineVersion:CustomDbEngineVersion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/eventSubscription:EventSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/exportTask:ExportTask`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/globalCluster:GlobalCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/instance:Instance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/instanceAutomatedBackupsReplication:InstanceAutomatedBackupsReplication`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/instanceDesiredState:InstanceDesiredState`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/integration:Integration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/optionGroup:OptionGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/parameterGroup:ParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/proxy:Proxy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/proxyDefaultTargetGroup:ProxyDefaultTargetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/proxyEndpoint:ProxyEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/proxyTarget:ProxyTarget`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/roleAssociation:RoleAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/shardGroup:ShardGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/snapshot:Snapshot`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/snapshotCopy:SnapshotCopy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rds/subnetGroup:SubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### route53
+
+- [ ] `aws-native:route53:HostedZone`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:route53/record:Record`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:route53/zone:Zone`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### s3
+
+- [ ] `aws-native:s3:AccessGrant`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3:AccessGrantsInstance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3:AccessGrantsLocation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3:AccessPoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3:Bucket`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3:BucketPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3:MultiRegionAccessPoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3:MultiRegionAccessPointPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3:StorageLens`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3:StorageLensGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/accessPoint:AccessPoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/accountPublicAccessBlock:AccountPublicAccessBlock`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/analyticsConfiguration:AnalyticsConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucket:Bucket`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketAbac:BucketAbac`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketAccelerateConfiguration:BucketAccelerateConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketAccelerateConfigurationV2:BucketAccelerateConfigurationV2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketAcl:BucketAcl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketAclV2:BucketAclV2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketCorsConfiguration:BucketCorsConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketCorsConfigurationV2:BucketCorsConfigurationV2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketIntelligentTieringConfiguration:BucketIntelligentTieringConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketLifecycleConfiguration:BucketLifecycleConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketLifecycleConfigurationV2:BucketLifecycleConfigurationV2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketLogging:BucketLogging`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketLoggingV2:BucketLoggingV2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketMetadataConfiguration:BucketMetadataConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketMetric:BucketMetric`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketNotification:BucketNotification`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketObject:BucketObject`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketObjectLockConfiguration:BucketObjectLockConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketObjectLockConfigurationV2:BucketObjectLockConfigurationV2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketObjectv2:BucketObjectv2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketOwnershipControls:BucketOwnershipControls`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketPolicy:BucketPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketPublicAccessBlock:BucketPublicAccessBlock`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketReplicationConfig:BucketReplicationConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketRequestPaymentConfiguration:BucketRequestPaymentConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketRequestPaymentConfigurationV2:BucketRequestPaymentConfigurationV2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketServerSideEncryptionConfiguration:BucketServerSideEncryptionConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketServerSideEncryptionConfigurationV2:BucketServerSideEncryptionConfigurationV2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketV2:BucketV2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketVersioning:BucketVersioning`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketVersioningV2:BucketVersioningV2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketWebsiteConfiguration:BucketWebsiteConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/bucketWebsiteConfigurationV2:BucketWebsiteConfigurationV2`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/directoryBucket:DirectoryBucket`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/filesAccessPoint:FilesAccessPoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/filesFileSystem:FilesFileSystem`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/filesFileSystemPolicy:FilesFileSystemPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/filesMountTarget:FilesMountTarget`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/filesSynchronizationConfiguration:FilesSynchronizationConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/inventory:Inventory`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/objectCopy:ObjectCopy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/vectorsIndex:VectorsIndex`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/vectorsVectorBucket:VectorsVectorBucket`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3/vectorsVectorBucketPolicy:VectorsVectorBucketPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### secretsmanager
+
+- [ ] `aws-native:secretsmanager:ResourcePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:secretsmanager:RotationSchedule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:secretsmanager:Secret`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:secretsmanager:SecretTargetAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:secretsmanager/secret:Secret`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:secretsmanager/secretPolicy:SecretPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:secretsmanager/secretRotation:SecretRotation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:secretsmanager/secretVersion:SecretVersion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:secretsmanager/tag:Tag`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### sns
+
+- [ ] `aws-native:sns:Subscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:sns:Topic`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:sns:TopicInlinePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:sns:TopicPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:sns/dataProtectionPolicy:DataProtectionPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:sns/platformApplication:PlatformApplication`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:sns/smsPreferences:SmsPreferences`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:sns/topic:Topic`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:sns/topicPolicy:TopicPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:sns/topicSubscription:TopicSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### sqs
+
+- [ ] `aws-native:sqs:Queue`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:sqs:QueueInlinePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:sqs/queue:Queue`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:sqs/queuePolicy:QueuePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:sqs/redriveAllowPolicy:RedriveAllowPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:sqs/redrivePolicy:RedrivePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### ssm
+
+- [ ] `aws-native:ssm:OpsItem`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ssm:Parameter`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ssm:PatchBaseline`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ssm:ResourceDataSync`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ssm:ResourcePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:ssm:ServiceSetting`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ssm/contactsRotation:ContactsRotation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ssm/defaultPatchBaseline:DefaultPatchBaseline`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ssm/parameter:Parameter`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ssm/patchBaseline:PatchBaseline`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ssm/patchGroup:PatchGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ssm/resourceDataSync:ResourceDataSync`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ssm/serviceSetting:ServiceSetting`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### waf
+
+- [ ] `aws:waf/byteMatchSet:ByteMatchSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:waf/geoMatchSet:GeoMatchSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:waf/ipSet:IpSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:waf/rateBasedRule:RateBasedRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:waf/regexMatchSet:RegexMatchSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:waf/regexPatternSet:RegexPatternSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:waf/rule:Rule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:waf/ruleGroup:RuleGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:waf/sizeConstraintSet:SizeConstraintSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:waf/sqlInjectionMatchSet:SqlInjectionMatchSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:waf/webAcl:WebAcl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:waf/xssMatchSet:XssMatchSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### wafregional
+
+- [ ] `aws:wafregional/byteMatchSet:ByteMatchSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafregional/geoMatchSet:GeoMatchSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafregional/ipSet:IpSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafregional/rateBasedRule:RateBasedRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafregional/regexMatchSet:RegexMatchSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafregional/regexPatternSet:RegexPatternSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafregional/rule:Rule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafregional/ruleGroup:RuleGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafregional/sizeConstraintSet:SizeConstraintSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafregional/sqlInjectionMatchSet:SqlInjectionMatchSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafregional/webAcl:WebAcl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafregional/webAclAssociation:WebAclAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafregional/xssMatchSet:XssMatchSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### wafv2
+
+- [ ] `aws-native:wafv2:IpSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:wafv2:LoggingConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:wafv2:RegexPatternSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:wafv2:RuleGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:wafv2:WebAcl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:wafv2:WebAclAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafv2/ipSet:IpSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafv2/regexPatternSet:RegexPatternSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafv2/ruleGroup:RuleGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafv2/webAcl:WebAcl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafv2/webAclAssociation:WebAclAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafv2/webAclLoggingConfiguration:WebAclLoggingConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafv2/webAclRule:WebAclRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:wafv2/webAclRuleGroupAssociation:WebAclRuleGroupAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### xray
+
+- [ ] `aws-native:xray:Group`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:xray:ResourcePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:xray:SamplingRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:xray:TransactionSearchConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:xray/encryptionConfig:EncryptionConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:xray/group:Group`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:xray/indexingRule:IndexingRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:xray/resourcePolicy:ResourcePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:xray/samplingRule:SamplingRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:xray/traceSegmentDestination:TraceSegmentDestination`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+## Niche or specialized services
+
+### amazonmq
+
+- [ ] `aws-native:amazonmq:Broker`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:amazonmq:Configuration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### amp
+
+- [ ] `aws:amp/alertManagerDefinition:AlertManagerDefinition`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:amp/anomalyDetector:AnomalyDetector`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:amp/queryLoggingConfiguration:QueryLoggingConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:amp/resourcePolicy:ResourcePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:amp/ruleGroupNamespace:RuleGroupNamespace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:amp/scraper:Scraper`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:amp/scraperLoggingConfiguration:ScraperLoggingConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:amp/workspace:Workspace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:amp/workspaceConfiguration:WorkspaceConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### amplifyuibuilder
+
+- [ ] `aws-native:amplifyuibuilder:Component`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:amplifyuibuilder:Form`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:amplifyuibuilder:Theme`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### appautoscaling
+
+- [ ] `aws:appautoscaling/policy:Policy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appautoscaling/scheduledAction:ScheduledAction`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:appautoscaling/target:Target`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### applicationinsights
+
+- [ ] `aws-native:applicationinsights:Application`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:applicationinsights/application:Application`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### applicationsignals
+
+- [ ] `aws-native:applicationsignals:Discovery`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:applicationsignals:GroupingConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:applicationsignals:ServiceLevelObjective`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### aps
+
+- [ ] `aws-native:aps:AnomalyDetector`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:aps:ResourcePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:aps:RuleGroupsNamespace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:aps:Scraper`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:aps:Workspace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### athena
+
+- [ ] `aws-native:athena:CapacityReservation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:athena:DataCatalog`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:athena:NamedQuery`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:athena:PreparedStatement`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:athena:WorkGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:athena/database:Database`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:athena/dataCatalog:DataCatalog`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:athena/namedQuery:NamedQuery`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:athena/preparedStatement:PreparedStatement`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:athena/workgroup:Workgroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### autoscalingplans
+
+- [ ] `aws:autoscalingplans/scalingPlan:ScalingPlan`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### batch
+
+- [ ] `aws-native:batch:ComputeEnvironment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:batch:ConsumableResource`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:batch:JobDefinition`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:batch:JobQueue`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:batch:QuotaShare`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:batch:SchedulingPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:batch:ServiceEnvironment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:batch/computeEnvironment:ComputeEnvironment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:batch/jobDefinition:JobDefinition`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:batch/jobQueue:JobQueue`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:batch/schedulingPolicy:SchedulingPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### cassandra
+
+- [ ] `aws-native:cassandra:Keyspace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cassandra:Table`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:cassandra:Type`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### databrew
+
+- [ ] `aws-native:databrew:Dataset`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:databrew:Job`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:databrew:Project`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:databrew:Recipe`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:databrew:Ruleset`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:databrew:Schedule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### dax
+
+- [ ] `aws-native:dax:SubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dax/cluster:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dax/parameterGroup:ParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dax/subnetGroup:SubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### dms
+
+- [ ] `aws-native:dms:Certificate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:dms:DataMigration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:dms:DataProvider`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:dms:Endpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:dms:InstanceProfile`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:dms:MigrationProject`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:dms:ReplicationConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dms/certificate:Certificate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dms/endpoint:Endpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dms/eventSubscription:EventSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dms/replicationConfig:ReplicationConfig`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dms/replicationInstance:ReplicationInstance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dms/replicationSubnetGroup:ReplicationSubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dms/replicationTask:ReplicationTask`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dms/s3Endpoint:S3Endpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### docdb
+
+- [ ] `aws-native:docdb:EventSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:docdb:GlobalCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:docdb/cluster:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:docdb/clusterInstance:ClusterInstance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:docdb/clusterParameterGroup:ClusterParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:docdb/clusterSnapshot:ClusterSnapshot`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:docdb/elasticCluster:ElasticCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:docdb/eventSubscription:EventSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:docdb/globalCluster:GlobalCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:docdb/subnetGroup:SubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### docdbelastic
+
+- [ ] `aws-native:docdbelastic:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### dsql
+
+- [ ] `aws-native:dsql:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dsql/cluster:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dsql/clusterPeering:ClusterPeering`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:dsql/clusterPolicy:ClusterPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### ebs
+
+- [ ] `aws:ebs/defaultKmsKey:DefaultKmsKey`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ebs/encryptionByDefault:EncryptionByDefault`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ebs/fastSnapshotRestore:FastSnapshotRestore`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ebs/snapshot:Snapshot`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ebs/snapshotBlockPublicAccess:SnapshotBlockPublicAccess`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ebs/snapshotCopy:SnapshotCopy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ebs/snapshotImport:SnapshotImport`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ebs/volume:Volume`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:ebs/volumeCopy:VolumeCopy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### elasticbeanstalk
+
+- [ ] `aws-native:elasticbeanstalk:Application`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticbeanstalk:ApplicationVersion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticbeanstalk:ConfigurationTemplate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:elasticbeanstalk:Environment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticbeanstalk/application:Application`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticbeanstalk/applicationVersion:ApplicationVersion`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticbeanstalk/configurationTemplate:ConfigurationTemplate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticbeanstalk/environment:Environment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### elasticsearch
+
+- [ ] `aws:elasticsearch/domain:Domain`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticsearch/domainPolicy:DomainPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticsearch/domainSamlOptions:DomainSamlOptions`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elasticsearch/vpcEndpoint:VpcEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### elb
+
+- [ ] `aws:elb/appCookieStickinessPolicy:AppCookieStickinessPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elb/attachment:Attachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elb/listenerPolicy:ListenerPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elb/loadBalancer:LoadBalancer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elb/loadBalancerBackendServerPolicy:LoadBalancerBackendServerPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elb/loadBalancerCookieStickinessPolicy:LoadBalancerCookieStickinessPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elb/loadBalancerPolicy:LoadBalancerPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:elb/sslNegotiationPolicy:SslNegotiationPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### entityresolution
+
+- [ ] `aws-native:entityresolution:IdMappingWorkflow`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:entityresolution:IdNamespace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:entityresolution:MatchingWorkflow`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:entityresolution:PolicyStatement`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:entityresolution:SchemaMapping`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### fis
+
+- [ ] `aws-native:fis:ExperimentTemplate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:fis:TargetAccountConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fis/experimentTemplate:ExperimentTemplate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fis/targetAccountConfiguration:TargetAccountConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### fsx
+
+- [ ] `aws-native:fsx:DataRepositoryAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:fsx:S3AccessPointAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fsx/backup:Backup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fsx/dataRepositoryAssociation:DataRepositoryAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fsx/fileCache:FileCache`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fsx/lustreFileSystem:LustreFileSystem`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fsx/ontapFileSystem:OntapFileSystem`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fsx/ontapStorageVirtualMachine:OntapStorageVirtualMachine`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fsx/ontapVolume:OntapVolume`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fsx/openZfsFileSystem:OpenZfsFileSystem`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fsx/openZfsSnapshot:OpenZfsSnapshot`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fsx/openZfsVolume:OpenZfsVolume`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fsx/s3AccessPointAttachment:S3AccessPointAttachment`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:fsx/windowsFileSystem:WindowsFileSystem`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### gamelift
+
+- [ ] `aws-native:gamelift:Alias`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:gamelift:Build`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:gamelift:ContainerFleet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:gamelift:ContainerGroupDefinition`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:gamelift:Fleet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:gamelift:GameServerGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:gamelift:GameSessionQueue`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:gamelift:Location`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:gamelift:MatchmakingConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:gamelift:MatchmakingRuleSet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:gamelift:Script`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:gamelift/alias:Alias`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:gamelift/build:Build`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:gamelift/fleet:Fleet`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:gamelift/gameServerGroup:GameServerGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:gamelift/gameSessionQueue:GameSessionQueue`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:gamelift/script:Script`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### gameliftstreams
+
+- [ ] `aws-native:gameliftstreams:Application`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:gameliftstreams:StreamGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### globalaccelerator
+
+- [ ] `aws-native:globalaccelerator:Accelerator`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:globalaccelerator:EndpointGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:globalaccelerator:Listener`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:globalaccelerator/accelerator:Accelerator`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:globalaccelerator/customRoutingAccelerator:CustomRoutingAccelerator`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:globalaccelerator/customRoutingEndpointGroup:CustomRoutingEndpointGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:globalaccelerator/customRoutingListener:CustomRoutingListener`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:globalaccelerator/endpointGroup:EndpointGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:globalaccelerator/listener:Listener`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### internetmonitor
+
+- [ ] `aws-native:internetmonitor:Monitor`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### keyspaces
+
+- [ ] `aws:keyspaces/keyspace:Keyspace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:keyspaces/table:Table`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### kinesisanalyticsv2
+
+- [ ] `aws-native:kinesisanalyticsv2:Application`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kinesisanalyticsv2/application:Application`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:kinesisanalyticsv2/applicationSnapshot:ApplicationSnapshot`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### location
+
+- [ ] `aws-native:location:GeofenceCollection`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:location:Map`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:location:PlaceIndex`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:location:RouteCalculator`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:location:Tracker`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:location:TrackerConsumer`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:location/geofenceCollection:GeofenceCollection`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:location/map:Map`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:location/placeIndex:PlaceIndex`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:location/routeCalculation:RouteCalculation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:location/tracker:Tracker`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:location/trackerAssociation:TrackerAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### memorydb
+
+- [ ] `aws-native:memorydb:Acl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:memorydb:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:memorydb:MultiRegionCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:memorydb:ParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:memorydb:SubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:memorydb:User`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:memorydb/acl:Acl`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:memorydb/cluster:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:memorydb/multiRegionCluster:MultiRegionCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:memorydb/parameterGroup:ParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:memorydb/snapshot:Snapshot`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:memorydb/subnetGroup:SubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:memorydb/user:User`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### mq
+
+- [ ] `aws:mq/broker:Broker`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:mq/configuration:Configuration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### neptune
+
+- [ ] `aws-native:neptune:DbCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:neptune:DbClusterParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:neptune:DbInstance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:neptune:DbParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:neptune:DbSubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:neptune:EventSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:neptune:GlobalCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:neptune/cluster:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:neptune/clusterEndpoint:ClusterEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:neptune/clusterInstance:ClusterInstance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:neptune/clusterParameterGroup:ClusterParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:neptune/clusterSnapshot:ClusterSnapshot`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:neptune/eventSubscription:EventSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:neptune/globalCluster:GlobalCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:neptune/parameterGroup:ParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:neptune/subnetGroup:SubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### neptunegraph
+
+- [ ] `aws-native:neptunegraph:Graph`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:neptunegraph:GraphSnapshot`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:neptunegraph:PrivateGraphEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:neptunegraph/graph:Graph`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:neptunegraph/privateGraphEndpoint:PrivateGraphEndpoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### networkflowmonitor
+
+- [ ] `aws-native:networkflowmonitor:Monitor`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:networkflowmonitor/monitor:Monitor`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:networkflowmonitor/scope:Scope`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### networkmonitor
+
+- [ ] `aws:networkmonitor/monitor:Monitor`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:networkmonitor/probe:Probe`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### proton
+
+- [ ] `aws-native:proton:EnvironmentAccountConnection`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:proton:EnvironmentTemplate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:proton:ServiceTemplate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### redshift
+
+- [ ] `aws-native:redshift:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:redshift:ClusterParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:redshift:ClusterSubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:redshift:EndpointAccess`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:redshift:EndpointAuthorization`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:redshift:EventSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:redshift:Integration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:redshift:ScheduledAction`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/authenticationProfile:AuthenticationProfile`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/cluster:Cluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/clusterIamRoles:ClusterIamRoles`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/clusterSnapshot:ClusterSnapshot`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/dataShareAuthorization:DataShareAuthorization`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/dataShareConsumerAssociation:DataShareConsumerAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/endpointAccess:EndpointAccess`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/endpointAuthorization:EndpointAuthorization`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/eventSubscription:EventSubscription`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/hsmClientCertificate:HsmClientCertificate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/hsmConfiguration:HsmConfiguration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/idcApplication:IdcApplication`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/integration:Integration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/logging:Logging`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/namespaceRegistration:NamespaceRegistration`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/parameterGroup:ParameterGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/partner:Partner`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/resourcePolicy:ResourcePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/scheduledAction:ScheduledAction`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/snapshotCopy:SnapshotCopy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/snapshotCopyGrant:SnapshotCopyGrant`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/snapshotSchedule:SnapshotSchedule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/snapshotScheduleAssociation:SnapshotScheduleAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/subnetGroup:SubnetGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshift/usageLimit:UsageLimit`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### redshiftdata
+
+- [ ] `aws:redshiftdata/statement:Statement`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### redshiftserverless
+
+- [ ] `aws-native:redshiftserverless:Namespace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:redshiftserverless:Snapshot`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:redshiftserverless:Workgroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshiftserverless/customDomainAssociation:CustomDomainAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshiftserverless/endpointAccess:EndpointAccess`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshiftserverless/namespace:Namespace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshiftserverless/resourcePolicy:ResourcePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshiftserverless/snapshot:Snapshot`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshiftserverless/usageLimit:UsageLimit`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:redshiftserverless/workgroup:Workgroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### resourcegroups
+
+- [ ] `aws-native:resourcegroups:Group`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:resourcegroups:TagSyncTask`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:resourcegroups/group:Group`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:resourcegroups/resource:Resource`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### rum
+
+- [ ] `aws-native:rum:AppMonitor`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rum/appMonitor:AppMonitor`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:rum/metricsDestination:MetricsDestination`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### s3express
+
+- [ ] `aws-native:s3express:AccessPoint`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3express:BucketPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3express:DirectoryBucket`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### s3tables
+
+- [ ] `aws-native:s3tables:Namespace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3tables:Table`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3tables:TableBucket`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3tables:TableBucketPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3tables:TablePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3tables/namespace:Namespace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3tables/table:Table`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3tables/tableBucket:TableBucket`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3tables/tableBucketPolicy:TableBucketPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3tables/tableBucketReplication:TableBucketReplication`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3tables/tablePolicy:TablePolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:s3tables/tableReplication:TableReplication`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### s3vectors
+
+- [ ] `aws-native:s3vectors:Index`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3vectors:VectorBucket`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:s3vectors:VectorBucketPolicy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### servicecatalogappregistry
+
+- [ ] `aws-native:servicecatalogappregistry:Application`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:servicecatalogappregistry:AttributeGroup`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:servicecatalogappregistry:AttributeGroupAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:servicecatalogappregistry:ResourceAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### servicediscovery
+
+- [ ] `aws-native:servicediscovery:Service`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:servicediscovery/httpNamespace:HttpNamespace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:servicediscovery/instance:Instance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:servicediscovery/privateDnsNamespace:PrivateDnsNamespace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:servicediscovery/publicDnsNamespace:PublicDnsNamespace`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:servicediscovery/service:Service`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### synthetics
+
+- [ ] `aws-native:synthetics:Canary`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:synthetics:Group`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:synthetics/canary:Canary`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:synthetics/group:Group`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:synthetics/groupAssociation:GroupAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### systemsmanagersap
+
+- [ ] `aws-native:systemsmanagersap:Application`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### timestream
+
+- [ ] `aws-native:timestream:Database`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:timestream:InfluxDbCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:timestream:InfluxDbInstance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:timestream:ScheduledQuery`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:timestream:Table`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### timestreaminfluxdb
+
+- [ ] `aws:timestreaminfluxdb/dbCluster:DbCluster`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:timestreaminfluxdb/dbInstance:DbInstance`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### timestreamquery
+
+- [ ] `aws:timestreamquery/scheduledQuery:ScheduledQuery`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### timestreamwrite
+
+- [ ] `aws:timestreamwrite/database:Database`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:timestreamwrite/table:Table`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### verifiedpermissions
+
+- [ ] `aws-native:verifiedpermissions:IdentitySource`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:verifiedpermissions:Policy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:verifiedpermissions:PolicyStore`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:verifiedpermissions:PolicyStoreAlias`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws-native:verifiedpermissions:PolicyTemplate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:verifiedpermissions/identitySource:IdentitySource`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:verifiedpermissions/policy:Policy`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:verifiedpermissions/policyStore:PolicyStore`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:verifiedpermissions/policyTemplate:PolicyTemplate`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:verifiedpermissions/schema:Schema`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+
+### vpc
+
+- [ ] `aws:vpc/endpointPrivateDns:EndpointPrivateDns`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:vpc/endpointServicePrivateDnsVerification:EndpointServicePrivateDnsVerification`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:vpc/securityGroupEgressRule:SecurityGroupEgressRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:vpc/securityGroupIngressRule:SecurityGroupIngressRule`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.
+- [ ] `aws:vpc/securityGroupVpcAssociation:SecurityGroupVpcAssociation`
+    - **Status:** pending
+    - **Reason:** Pending resource-level review.
+    - **Required policies:** None recorded.

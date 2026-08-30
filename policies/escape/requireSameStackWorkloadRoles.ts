@@ -65,6 +65,20 @@ const roleReferencesByResourceType: Readonly<Record<string, readonly RoleReferen
     "aws-native:batch:JobDefinition": batchJobRoleReferences(),
     "aws:apprunner/service:Service": appRunnerRoleReferences(),
     "aws-native:apprunner:Service": appRunnerRoleReferences(),
+    "aws:ec2/instance:Instance": [profile("iamInstanceProfile")],
+    "aws:ec2/launchConfiguration:LaunchConfiguration": [profile("iamInstanceProfile")],
+    "aws:ec2/launchTemplate:LaunchTemplate": nestedProfileValues("iamInstanceProfile", []),
+    "aws:ec2/spotInstanceRequest:SpotInstanceRequest": [profile("iamInstanceProfile")],
+    "aws:ec2/spotFleetRequest:SpotFleetRequest": [
+        nestedProfile("launchSpecifications", ["*", "iamInstanceProfileArn"]),
+    ],
+    "aws-native:autoscaling:LaunchConfiguration": [profile("iamInstanceProfile")],
+    "aws-native:ec2:Instance": [profile("iamInstanceProfile")],
+    "aws-native:ec2:LaunchTemplate": nestedProfileValues("launchTemplateData", ["iamInstanceProfile"]),
+    "aws-native:ec2:SpotFleet": [
+        nestedProfile("spotFleetRequestConfigData", ["launchSpecifications", "*", "iamInstanceProfile", "arn"]),
+        nestedNamedProfile("spotFleetRequestConfigData", ["launchSpecifications", "*", "iamInstanceProfile", "name"]),
+    ],
     "aws:iam/instanceProfile:InstanceProfile": [namedRole("role")],
     "aws-native:iam:InstanceProfile": [namedRoles("roles")],
 };
@@ -106,7 +120,26 @@ function namedRoles(propertyName: string): RoleReference {
 }
 
 /**
- * Creates an adapter for a nested Batch instance-profile ARN.
+ * Creates an adapter for a direct instance-profile name or ARN.
+ */
+function profile(propertyName: string): RoleReference {
+    return {
+        dependencyProperty: propertyName,
+        path: [],
+        targetTypes: instanceProfileTypes,
+        targetValueProperties: ["arn", "instanceProfileName", "name"],
+    };
+}
+
+/**
+ * Creates adapters for provider objects that select an instance profile by ARN or name.
+ */
+function nestedProfileValues(propertyName: string, path: readonly string[]): readonly RoleReference[] {
+    return [nestedProfile(propertyName, [...path, "arn"]), nestedNamedProfile(propertyName, [...path, "name"])];
+}
+
+/**
+ * Creates an adapter for a nested instance-profile ARN.
  */
 function nestedProfile(propertyName: string, path: readonly string[]): RoleReference {
     return {
@@ -114,6 +147,18 @@ function nestedProfile(propertyName: string, path: readonly string[]): RoleRefer
         path,
         targetTypes: instanceProfileTypes,
         targetValueProperties: ["arn"],
+    };
+}
+
+/**
+ * Creates an adapter for a nested instance-profile name.
+ */
+function nestedNamedProfile(propertyName: string, path: readonly string[]): RoleReference {
+    return {
+        dependencyProperty: propertyName,
+        path,
+        targetTypes: instanceProfileTypes,
+        targetValueProperties: ["instanceProfileName", "name"],
     };
 }
 

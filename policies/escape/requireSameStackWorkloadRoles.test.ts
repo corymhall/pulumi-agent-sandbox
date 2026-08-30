@@ -94,6 +94,101 @@ void test("ESCAPE-011 follows the Batch instance-profile chain", async () => {
     assert.deepEqual(await violations([role, profile, environment]), []);
 });
 
+void test("ESCAPE-011 follows direct EC2 instance-profile chains", async () => {
+    const role = resource("aws:iam/role:Role", "role", {
+        arn: "arn:aws:iam::123456789012:role/sandbox-ec2",
+        name: "sandbox-ec2",
+    });
+    const profile = resource(
+        "aws:iam/instanceProfile:InstanceProfile",
+        "profile",
+        {
+            arn: "arn:aws:iam::123456789012:instance-profile/sandbox-ec2",
+            name: "sandbox-ec2",
+            role: role.props.name,
+        },
+        { role: [role] },
+    );
+    const workloads = [
+        "aws:ec2/instance:Instance",
+        "aws:ec2/launchConfiguration:LaunchConfiguration",
+        "aws:ec2/spotInstanceRequest:SpotInstanceRequest",
+        "aws-native:autoscaling:LaunchConfiguration",
+        "aws-native:ec2:Instance",
+    ].map((type, index) =>
+        resource(
+            type,
+            `workload-${index}`,
+            { iamInstanceProfile: profile.props.name },
+            { iamInstanceProfile: [profile] },
+        ),
+    );
+    assert.deepEqual(await violations([role, profile, ...workloads]), []);
+});
+
+void test("ESCAPE-011 follows launch-template and Spot Fleet instance-profile chains", async () => {
+    const role = resource("aws-native:iam:Role", "role", {
+        arn: "arn:aws:iam::123456789012:role/sandbox-fleet",
+        roleName: "sandbox-fleet",
+    });
+    const profile = resource(
+        "aws-native:iam:InstanceProfile",
+        "profile",
+        {
+            arn: "arn:aws:iam::123456789012:instance-profile/sandbox-fleet",
+            name: "sandbox-fleet",
+            roles: [role.props.roleName],
+        },
+        { roles: [role] },
+    );
+    const resources = [
+        resource(
+            "aws:ec2/launchTemplate:LaunchTemplate",
+            "launch-template",
+            { iamInstanceProfile: { arn: profile.props.arn } },
+            { iamInstanceProfile: [profile] },
+        ),
+        resource(
+            "aws-native:ec2:LaunchTemplate",
+            "native-launch-template",
+            { launchTemplateData: { iamInstanceProfile: { name: profile.props.name } } },
+            { launchTemplateData: [profile] },
+        ),
+        resource(
+            "aws:ec2/spotFleetRequest:SpotFleetRequest",
+            "spot-fleet",
+            { launchSpecifications: [{ iamInstanceProfileArn: profile.props.arn }] },
+            { launchSpecifications: [profile] },
+        ),
+        resource(
+            "aws-native:ec2:SpotFleet",
+            "native-spot-fleet",
+            {
+                spotFleetRequestConfigData: {
+                    launchSpecifications: [{ iamInstanceProfile: { arn: profile.props.arn } }],
+                },
+            },
+            { spotFleetRequestConfigData: [profile] },
+        ),
+    ];
+    assert.deepEqual(await violations([role, profile, ...resources]), []);
+});
+
+void test("ESCAPE-011 rejects literal EC2 instance-profile values", async () => {
+    const resources = [
+        resource("aws:ec2/instance:Instance", "instance", { iamInstanceProfile: "external-profile" }),
+        resource("aws:ec2/launchTemplate:LaunchTemplate", "template", {
+            iamInstanceProfile: { name: "external-profile" },
+        }),
+        resource("aws:ec2/spotFleetRequest:SpotFleetRequest", "fleet", {
+            launchSpecifications: [
+                { iamInstanceProfileArn: "arn:aws:iam::123456789012:instance-profile/external-profile" },
+            ],
+        }),
+    ];
+    assert.equal((await violations(resources)).length, resources.length);
+});
+
 void test("ESCAPE-011 validates nested Batch and App Runner roles", async () => {
     const role = resource("aws:iam/role:Role", "role", {
         arn: "arn:aws:iam::123456789012:role/sandbox-execution",

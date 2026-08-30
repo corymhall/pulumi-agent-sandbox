@@ -1,8 +1,8 @@
 /**
  * AWS service module names temporarily denied until service-specific controls are implemented.
  *
- * Moving a service out of this list requires the relevant public-access, cross-account, IAM,
- * data-source, network, and cost rules with tests.
+ * Moving a service out of this list requires the relevant credential, IAM, protected-network,
+ * and cost controls with tests.
  */
 export const deferredServiceNames = [
     "codeartifact",

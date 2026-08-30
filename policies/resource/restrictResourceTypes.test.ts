@@ -85,8 +85,17 @@ void test("EXEC-003 denies indirect provisioning and automation", async () => {
 void test("EXEC-003 denies protected network and commercial commitment resources", async () => {
     for (const resourceType of [
         "aws:directconnect/connection:Connection",
+        "aws:ec2/localGatewayRoute:LocalGatewayRoute",
+        "aws:ec2/vpcEndpointConnectionAccepter:VpcEndpointConnectionAccepter",
+        "aws:ec2/vpcEndpointService:VpcEndpointService",
+        "aws:ec2/vpcEndpointServiceAllowedPrinciple:VpcEndpointServiceAllowedPrinciple",
         "aws:ec2/vpcPeeringConnection:VpcPeeringConnection",
+        "aws:globalaccelerator/crossAccountAttachment:CrossAccountAttachment",
+        "aws-native:ec2:LocalGatewayRoute",
         "aws-native:ec2:VPNConnection",
+        "aws-native:ec2:VpcEndpointService",
+        "aws-native:ec2:VpcEndpointServicePermissions",
+        "aws-native:globalaccelerator:CrossAccountAttachment",
         "aws:ram/resourceShare:ResourceShare",
         "aws:rds/reservedInstance:ReservedInstance",
         "aws:savingsplans/savingsPlan:SavingsPlan",
@@ -197,21 +206,18 @@ void test("EXEC-003 denies every resource in each provider-independent denied se
     }
 });
 
-void test("resource module review contains exactly the modules with allowed resources", () => {
-    const expectedModules = new Set(
-        reviewedResourceTypes
-            .filter((resourceType) => getResourceTypeDecision(resourceType)?.decision === "allow")
-            .map((resourceType) => {
-                const [packageName, moduleName] = resourceType.split(":");
-                return packageName === "aws" ? moduleName.split("/")[0] : moduleName;
-            }),
+void test("resource review registry and Markdown contain exactly the allowed resource types", () => {
+    const expectedResourceTypes = reviewedResourceTypes.filter(
+        (resourceType) => getResourceTypeDecision(resourceType)?.decision === "allow",
     );
-    const reviewedModules = new Set(
-        readFileSync("policies/resource/reviewedResourceModules.txt", "utf8")
-            .split("\n")
-            .filter((line) => /^[a-z0-9]+$/.test(line)),
-    );
-    assert.deepEqual(reviewedModules, expectedModules);
+    const reviewRecords = JSON.parse(readFileSync("policies/resource/resourceTypeReviews.json", "utf8")) as Array<{
+        resourceType: string;
+    }>;
+    const reviewedResourceTypesFromMarkdown = readFileSync("policies/resource/reviewedResourceModules.md", "utf8")
+        .split("\n")
+        .flatMap((line) => /^- \[[ x]\] `([^`]+)`$/.exec(line)?.slice(1) ?? []);
+    assert.deepEqual(reviewRecords.map((review) => review.resourceType).sort(), expectedResourceTypes.sort());
+    assert.deepEqual(reviewedResourceTypesFromMarkdown.sort(), expectedResourceTypes);
 });
 
 void test("EXEC-003 classifies every checked-in provider resource type", () => {

@@ -1,6 +1,5 @@
 import type { ResourceValidationArgs, ResourceValidationPolicy } from "@pulumi/policy";
 
-import { isKmsKeyResourceType } from "../data/denyExplicitKmsKeyPolicies";
 import { isSqsPolicyResourceType } from "../integration/allowSnsSqsDelivery";
 import { isLambdaPermissionResourceType } from "../integration/lambdaPermission";
 import { readOptionalProperty } from "../readProperty";
@@ -33,6 +32,11 @@ const supportedLambdaPermissionPrincipals: ReadonlySet<string> = new Set(["event
  * Queue resource forms that can expose a separate redrive permission policy.
  */
 const sqsQueueResourceTypes: ReadonlySet<string> = new Set(["aws:sqs/queue:Queue", "aws-native:sqs:Queue"]);
+
+/**
+ * KMS key policies are outside the supported integration-grant inventory.
+ */
+const kmsKeyResourceTypes: ReadonlySet<string> = new Set(["aws:kms/key:Key", "aws-native:kms:Key"]);
 
 /**
  * Returns whether an object has a case-insensitive IAM `Statement` property.
@@ -107,7 +111,7 @@ export const denyUnsupportedResourcePolicies: ResourceValidationPolicy = {
      * Rejects unsupported Lambda principals and other explicit resource-policy grants.
      */
     validateResource: (args, reportViolation) => {
-        if (isIamResourceType(args.type) || isKmsKeyResourceType(args.type)) {
+        if (isIamResourceType(args.type) || kmsKeyResourceTypes.has(args.type)) {
             return;
         }
         if (sqsQueueResourceTypes.has(args.type)) {

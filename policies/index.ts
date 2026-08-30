@@ -1,8 +1,6 @@
 import type { Policies } from "@pulumi/policy";
 
 import { denyCredentialProducingResources } from "./cred/denyCredentialProducingResources";
-import { denyExplicitKmsKeyPolicies } from "./data/denyExplicitKmsKeyPolicies";
-import { denyEc2InstanceProfiles } from "./escape/denyEc2InstanceProfiles";
 import { requireSameStackWorkloadRoles } from "./escape/requireSameStackWorkloadRoles";
 import { restrictResourcePackages } from "./exec/restrictResourcePackages";
 import { denyUnsupportedResourcePolicies } from "./iam/denyUnsupportedResourcePolicies";
@@ -26,11 +24,9 @@ export const policies: Policies = [
     requireEnvironmentAwsCredentials,
     denyCustomAwsServiceEndpoints,
     denyCredentialProducingResources,
-    denyEc2InstanceProfiles,
     requireSameStackWorkloadRoles,
     requireBoundedIamResources,
     restrictIamRoleTrust,
-    denyExplicitKmsKeyPolicies,
     allowS3LambdaInvocation,
     allowEventBridgeLambdaInvocation,
     allowSnsSqsDelivery,

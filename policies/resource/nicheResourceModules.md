@@ -1,6 +1,6 @@
 # Niche resource module descriptions
 
-This file describes each module in the generated **Niche or specialized services** section of `reviewedResourceModules.txt`. Module categories are review aids, not authorization decisions. Some names are provider aliases for the same AWS service.
+This file describes each module in the generated **Niche or specialized services** section of `reviewedResourceModules.md`. Module categories are review aids, not authorization decisions. Some names are provider aliases for the same AWS service.
 
 | Module                      | Brief description                                                                                    |
 | --------------------------- | ---------------------------------------------------------------------------------------------------- |

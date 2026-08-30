@@ -1,220 +1,153 @@
 # Security model
 
-## Purpose
+## Introduction
 
-This project limits an untrusted coding agent that provisions resources in an existing company AWS sandbox account.
+Developers often have broad access to sandbox AWS accounts. This access helps developers experiment and provision infrastructure without a long approval process. Organizations accept this risk because they place a level of trust in their employees.
 
-The company designed the AWS account for a trusted human. The user wants to let an agent perform narrower tasks without giving the agent the same trust. The user cannot depend on changes to organization service control policies (SCPs), resource control policies (RCPs), or account governance.
+The risk changes when a developer uses an AI agent. Giving the agent the developer's AWS credentials extends that trust to the agent, its tools, its dependencies, and the code that it generates. An agent can make mistakes, follow malicious instructions, or request resources that continue to operate after the agent session ends.
 
-This policy pack is a compensating control. It applies restrictions to AWS operations expressed through approved Pulumi providers. It does not provide the same API-level enforcement as an SCP or RCP.
+The goal is not to remove the ability to provision infrastructure. The goal is to let agents create useful infrastructure while preventing two outcomes:
 
-## Account suitability
+- durable AWS access that can leave the sandbox; and
+- unexpectedly high or continuing cost.
 
-Use this policy pack only with a dedicated sandbox account that:
+This policy pack is one part of the system that provides these guarantees. It is not sufficient by itself.
 
-- contains no sensitive company, customer, production, or personal data;
-- has no peering, VPN, Transit Gateway, Direct Connect, shared VPC, or other route to protected networks;
-- has no existing workload role that the agent is allowed to pass to a service;
-- can safely host public endpoints and workloads with unrestricted Internet egress; and
-- is subject to cost monitoring and cleanup outside this policy pack.
+## Control strategy
 
-The user must assume that agent-authored workloads can send any data and bounded workload credentials available to them to an external system. This is an accepted property of the model. Do not use this policy pack with a production account or an account that contains sensitive data or protected network access.
+There are two general ways to limit an infrastructure deployment:
 
-Pulumi Policy can deny newly declared network connections to protected environments. It cannot inspect the existing account and prove that the account satisfies these requirements.
+- Create a small allowlist of AWS API permissions in advance.
+- Allow broad provisioning access, but add guardrails that prevent specific harmful outcomes and prevent bypass of those guardrails.
 
-## System model
+A small permission allowlist is difficult to maintain for a general-purpose infrastructure agent. Required permissions change by service, resource properties, current state, and whether an update must roll back. An incomplete allowlist can prevent an agent from creating ordinary infrastructure or cleaning up after a failed operation.
 
-The system has two separate execution environments.
+This system therefore uses guardrails and bypass prevention. Agents can use ordinary AWS services and create workload roles. AWS controls set the hard authorization boundary. This policy pack evaluates Pulumi resource requests earlier and gives the agent a specific explanation when a request is not permitted.
 
-### Agent sandbox
+## Deployment flow
 
-The agent sandbox:
+A deployment has the following actors:
 
-- does not receive AWS credentials;
-- cannot read credentials from the Pulumi runner;
-- cannot call AWS APIs directly;
-- can write Pulumi programs and request Pulumi operations; and
-- can read the result returned by the Pulumi tool.
+1. A developer starts an agent inside an agent sandbox.
+2. A trusted runner obtains temporary credentials for a fixed agent IAM role. Pulumi ESC can provide these credentials.
+3. The runner gives the credentials only to approved Pulumi provider processes.
+4. The provider creates the resources requested by the Pulumi program.
+5. Deployed workloads use separate workload IAM roles.
 
-The agent, its generated program, its dependencies, and all resource inputs are untrusted.
+The agent and the generated Pulumi program must not receive the provider credentials. If they receive the credentials, they can call AWS directly and bypass this policy pack.
 
-### Pulumi runner
+Developers use a separate administrator role. This lets a trusted developer inspect, repair, and delete sandbox resources without giving the same access to the agent.
 
-The Pulumi runner:
+## Required controls
 
-- runs separately from the agent sandbox;
-- receives credentials for one user-selected AWS account;
-- starts approved Pulumi providers;
-- attaches this policy pack to every operation;
-- supplies trusted policy configuration; and
-- prevents the agent from changing credentials, policy configuration, policy-pack arguments, or runner controls.
+### Separate sandbox accounts
 
-The runner must ensure that generated program code cannot use its credentials or network access to call AWS directly. AWS access must be available only through approved Pulumi provider processes.
+Agents must operate only in dedicated sandbox AWS accounts. These accounts must not contain sensitive resources or private connectivity to production, corporate, or other protected networks.
 
-If any runner guarantee fails, this policy pack is not a sufficient security boundary.
+This separation is necessary because agents can create arbitrary workloads. Workload code, workload data, and temporary workload credentials can become public or leave the account. The system accepts this behavior. Account isolation prevents it from exposing protected resources or networks.
 
-## Trust boundaries
+### Separate developer and agent roles
 
-### Trusted
+Developers and agents must use different IAM roles. The agent sandbox must not have access to developer credentials or the ability to assume the developer role.
 
-The model trusts:
+This separation lets AWS guardrails restrict all sandbox identities except explicitly approved developer roles. It also prevents an agent from bypassing its restrictions by using the developer's trusted access.
 
-- the user who selects the AWS account and trusted policy configuration;
-- the runner sandbox and its AWS-access isolation;
-- the policy pack source and installed dependencies;
-- trusted policy configuration;
-- the Pulumi CLI policy enforcement path; and
-- the selected Pulumi provider binaries, subject to the limitations below.
+### Service control policies
 
-### Untrusted
+The sandbox account should have service control policies that deny restricted actions for every principal except approved developer roles. The SCP is attached to the account or one of its parent organizational units. Principal conditions identify the developer roles that are exempt from a deny statement.
 
-The model does not trust:
+This design restricts the agent provisioner role, agent-created workload roles, and unexpected new roles by default. Restricting only the provisioner role is insufficient because a deployed Lambda function, container, or virtual machine uses its own workload role.
 
-- agent-generated Pulumi code;
-- resource names, policies, ARNs, account IDs, or other inputs selected by the agent;
-- dependencies selected by the generated program;
-- code or commands placed in managed compute resources;
-- credentials or secret material produced by managed resources; or
-- cloud resources created by an earlier agent operation.
+SCPs do not restrict external principals, service-linked roles, or identities in the AWS Organizations management account. Other controls must cover these cases when they can cause one of the outcomes in this model.
 
-An agent-created workload remains untrusted after the Pulumi operation finishes.
+### Resource control policies
 
-## Security objectives
+An external principal can use a resource policy without using an IAM identity from the sandbox account. An SCP on the sandbox account does not restrict that external principal.
 
-The controls should prevent the agent from using Pulumi to:
+Where AWS supports them, resource control policies can prevent external principals from using sandbox resources in ways that create continuing cost. RCP support is not available for every resource type, so this policy pack can also deny unsupported external grants when they create material cost.
 
-1. Target an AWS account, partition, Region, endpoint, or credential source outside trusted configuration.
-2. Create or recover credentials, passwords, tokens, or private keys that the agent can use.
-3. Create unbounded IAM identities, policies, role trust, `PassRole` targets, or resource-policy grants.
-4. Create an indirect AWS control path that is not visible to Pulumi Policy.
-5. Give arbitrary workload code AWS authority above the trusted permissions boundary.
-6. Grant public or cross-account access to protected data or unsupported resource-policy surfaces.
-7. Create connections from the sandbox to protected company networks or resources.
-8. Modify protected identities, audit resources, DNS, data, or other company infrastructure.
-9. Create unbounded commercial commitments, capacity, or cost.
-10. Use malformed or unknown security-critical values to avoid validation.
+### Permissions boundaries
 
-The policy pack should still support provider issue reproductions. Every resource type has one source-controlled allow or deny decision. A denied type cannot be enabled through policy configuration.
+Agents need to create IAM roles for ordinary workloads such as Lambda functions, ECS tasks, and EC2 instances. Prohibiting role creation would make many normal AWS architectures unavailable. The system instead permits workload roles while limiting their maximum authority with a trusted permissions boundary.
 
-## Enforcement model
+A permissions boundary is effective only when the system also prevents bypass. The agent must not be able to:
 
-### Mandatory base policies
+- create a workload role without the boundary;
+- remove the boundary from a role;
+- change or delete the boundary policy;
+- create or modify a role that is exempt from the boundary; or
+- assume a trusted developer or control-plane role.
 
-Base policies apply to every operation. They restrict:
+SCPs and IAM permissions provide the AWS authorization controls. This policy pack checks that declared workload roles use the trusted boundary and that workloads refer to those bounded roles.
 
-- provider packages and provider configuration;
-- target account and Region signals visible to Policy;
-- credential-producing resources;
-- IAM identity scope and permissions boundaries;
-- role trust and resource-policy grants; and
-- unsupported resource and execution paths.
+### Mandatory Pulumi policy
 
-### Resource-type gate and service policies
+The trusted runner must apply this mandatory policy pack to every Pulumi preview and update. Policy configuration must come from outside the agent-controlled workspace.
 
-The mandatory resource-type gate contains the exact reviewed provider inventory and one source-controlled allow or deny decision for each type. Unknown types fail closed. Policy configuration cannot override a deny decision.
+The agent must not be able to change providers, credentials, policy configuration, or runner controls. Otherwise, it could move the AWS operation outside the policy evaluation path.
 
-Allowed types remain subject to service and category policies that define:
+The policy pack denies unknown resource types. A new provider resource remains unavailable until its authority and cost behavior are reviewed.
 
-- required and forbidden properties;
-- IAM roles, actions, and resource targets;
-- network paths and public exposure that require service-specific validation;
-- cross-account data sources and destinations;
-- credential-producing forms;
-- cost and capacity limits; and
-- behavior for unknown values.
+### Automated cleanup
 
-An allowed resource type is not sufficient by itself. Its security-critical properties and same-stack relationships must also pass these policies.
+Sandbox accounts need automated cleanup that does not depend on the agent. Even an approved resource has a cost while it continues to exist. An agent session can fail or end before it deletes its resources.
 
-### Trusted configuration
+Preview-time cost limits reduce the maximum expected cost of one resource. Cleanup limits how long that cost continues. Both controls are necessary.
 
-Trusted configuration can contain:
+## Preventing durable AWS access
 
-- the sandbox account ID;
-- approved Regions;
-- IAM name and path prefixes;
-- the exact permissions-boundary ARN;
-- approved AWS service principals; and
-- resource, network, and cost limits.
+The direct example of credential escape is an IAM access key:
 
-The runner supplies this configuration outside the agent-controlled workspace. Policy configuration is not a Pulumi stack input and must not be writable by the agent.
+1. The agent creates an access key.
+2. The key leaves the sandbox.
+3. An external actor uses the key after the agent session ends.
+4. The external actor creates resources and cost in the account.
 
-## Indirect provisioning and compute
+Denying access-key resources is not sufficient. A workload can create the credential on behalf of the agent:
 
-Indirect provisioning resources can create child resources or perform AWS control-plane actions that Pulumi Policy cannot inspect. CloudFormation, Service Catalog, SSM automation, deployment systems, Step Functions AWS SDK integrations, and similar orchestration paths are denied by default.
+1. The agent creates a Lambda function with an administrator role.
+2. The function creates an access key or another durable credential.
+3. The function sends the credential to an external actor.
+4. The external actor continues to use the account.
 
-Compute workloads are allowed. Lambda, EC2, ECS, EKS, Batch, App Runner, and similar services can run arbitrary agent-authored code. This code is untrusted by design. The policy pack does not inspect or approve its behavior.
+For this reason, the policy must control both credential-producing resources and the authority of deployed workloads. Every workload role must stay within the trusted permissions boundary. The boundary must deny actions that create durable credentials or another path to unbounded AWS authority.
 
-An allowed workload must use no AWS role or a bounded role created in the same stack. Stack validation must follow the workload role property's Pulumi dependency to the IAM role and validate its name, path, trust policy, and exact permissions boundary. An unknown role value alone is not proof of a same-stack role.
+Temporary workload credentials can leave the account. This is accepted because their effective permissions remain inside the trusted boundary and they expire. The boundary must remain safe if an agent intentionally discloses every temporary credential available to its workloads.
 
-Public workload ingress and unrestricted Internet egress are allowed. Capacity policies limit traffic-driven and workload-driven cost. Network policies still deny connections to protected networks and unsupported cross-account sharing.
+## Preventing high cost
 
-## IAM model
+Agents should be able to create infrastructure, but they do not need resource sizes or commercial products that can create a large bill.
 
-Provider reproductions can require IAM resources. The resource-type gate therefore allows the narrow IAM inventory supported by the bounded IAM policies and denies all other IAM types.
+Cost controls focus on resource properties that Pulumi Policy can inspect before creation. Examples include:
 
-Created roles and users must use the configured sandbox naming scope. Supported identities must use the exact trusted permissions boundary. Inline policies and policy attachments can target only sandbox roles. Workload resources can reference only roles created in the same stack.
+- EC2 instance type and fleet size;
+- database class, storage, IOPS, and node count;
+- autoscaling maximums;
+- serverless memory, concurrency, and capacity;
+- expensive network appliances and gateways;
+- log volume and retention; and
+- multi-Region replication.
 
-Every role trust policy is limited to an exact, trusted allowlist of AWS service principals. The policy does not need to derive a different principal allowlist from each workload type. AWS account, role, user, federated, and public principals remain denied.
+The policy also denies commercial commitments that cannot be stopped through ordinary resource cleanup. Examples include Savings Plans, reserved capacity, dedicated hosts, domain registration, and paid subscriptions such as AWS Shield Advanced.
 
-The permissions boundary limits the authority of an agent-created role after an AWS service assumes it. Treat the full boundary as authority available to arbitrary workload code. The boundary must remain safe if a workload extracts and discloses its temporary credentials. The boundary policy and other protected control-plane identities must not be agent-manageable resources.
+Not every AWS cost can be bounded by a Pulumi resource property. Request volume, data transfer, external use of public resources, and resources created outside Pulumi need AWS authorization controls, service quotas, budgets, monitoring, and cleanup automation.
 
-Resource-policy grants are denied unless a specific integration policy owns and validates the complete grant. Current examples include bounded S3-to-Lambda, EventBridge-to-Lambda, and SNS-to-SQS integrations.
+## Accepted risks
 
-## Credential model
+This model accepts the following behavior inside the dedicated sandbox account:
 
-Only approved provider processes receive the injected AWS credentials. Provider authentication inputs are denied so the agent cannot select static keys, profiles, role assumption, web identity, credential files, or metadata endpoints.
+- public workload ingress;
+- unrestricted Internet egress;
+- public or externally shared agent-created data;
+- arbitrary agent-authored workload code; and
+- disclosure of bounded temporary workload credentials.
 
-Resources that always generate reusable credentials or private material are denied by the resource-type gate. Property policies deny credential-producing forms of otherwise allowed resource types.
+These behaviors are not reasons to deny a resource unless they create durable AWS access, protected network connectivity, a commercial commitment, or unacceptable cost.
 
-A workload with an execution role can intentionally obtain its temporary workload credentials. This is accepted only because the trusted boundary limits those credentials. Runner credentials must never reach a managed workload.
+## Limits
 
-Pulumi secret marking prevents accidental display. It is not an authorization boundary against agent-generated code.
+Pulumi Policy can evaluate only the resources, inputs, options, and relationships exposed during a Pulumi operation. It cannot inspect direct AWS API calls, prove that runner isolation is correct, control all later workload activity, or guarantee cleanup.
 
-## Known limitations
+SCPs, RCPs, IAM controls, service quotas, budgets, monitoring, and cleanup automation must enforce the parts of the system outside the Pulumi Policy surface.
 
-Pulumi Policy is not an AWS API authorization layer.
-
-1. A resource policy callback inspects desired resource inputs, not every AWS API request made by a provider.
-2. A provider bug can make calls that do not match the declared resource inputs.
-3. Some provider invokes, methods, or actions may not pass through managed-resource validation.
-4. A resource can create hidden child resources or perform later actions unless the policy denies that resource form.
-5. Removal of a resource from a program does not always provide enough information for Policy to authorize the resulting deletion.
-6. Preview values can be unknown. Security-critical unknown behavior must be tested with real previews and updates.
-7. Policy cannot provide an AWS budget, stop a running workload at a spend threshold, or recycle an account.
-8. Policy cannot prove that the selected account contains no sensitive data or existing protected network routes.
-9. Public ingress and unrestricted egress allow workloads to communicate with arbitrary external systems.
-10. Pulumi state, logs, diagnostics, and outputs can contain sensitive values and require separate handling.
-11. A compromised runner, policy dependency, Pulumi CLI, or provider is outside the protection supplied by this pack.
-
-These limits must remain visible in user documentation. A policy must not claim an API-level guarantee that it cannot enforce.
-
-## Required operational controls
-
-The system that runs this policy pack must:
-
-- keep the agent and Pulumi runner in separate sandboxes;
-- expose AWS access only to approved provider processes;
-- fix the AWS credentials and target account before agent code runs;
-- verify that the account satisfies the account suitability requirements;
-- attach the mandatory policy pack to preview and update operations;
-- keep policy configuration outside the agent workspace;
-- prevent unapproved plugins, providers, and policy packs;
-- protect Pulumi state, logs, and secret outputs;
-- apply execution time, memory, and output limits; and
-- record the program, policy configuration, preview, update result, and violations for audit.
-
-## Validation requirements
-
-Unit tests are necessary but not sufficient. Security-critical policies require real Pulumi tests that prove:
-
-- default and explicit provider behavior;
-- policy configuration loading;
-- unknown-value behavior during preview;
-- remediation behavior during preview and update;
-- AWS and AWS Native property adapters;
-- component child-resource visibility;
-- provider invoke and method behavior where relevant;
-- replacement and deletion behavior; and
-- failure when the policy pack or required configuration is absent.
-
-`RULES.md` contains the rule inventory and implementation status. `README.md` contains local development and policy configuration instructions.
+This policy pack is not a security boundary if the required controls and account assumptions in this document are false.
