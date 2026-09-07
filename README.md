@@ -37,6 +37,44 @@ Oxlint type checking is experimental. The build continues to use TypeScript beca
 npm run build
 ```
 
+### TypeScript standards
+
+Oxlint loads the vendored [anti-slop rules](tools/oxlint/anti-slop/UPSTREAM.md)
+from `.oxlintrc.json`. [AGENTS.md](AGENTS.md) defines the type and review guidance;
+the vendored plugin notes record local rule changes. The selected rules are errors.
+Runtime `typeof` checks are permitted in parsers, validators, callback checks,
+and branches over validated union types. Review whether each check establishes
+what the following operation needs; a type-predicate return annotation is not
+required. Disabled rules and the unused Effect plugin are not included in the
+local copy.
+
+The configuration also rejects explicit `any`, unsafe assignments, arguments,
+calls, member access, returns, and narrowing assertions. Non-null assertions and
+TypeScript error-suppression directives are rejected. The unsafe-value checks run with
+`npm run typecheck`. TypeScript enables `noUncheckedIndexedAccess` so that array
+and dictionary reads include the possibility of a missing entry.
+
+Use provider-derived resource types, named domain types, and documented test
+fixtures. Raw input readers, parsers, validators, and test helpers may use
+`unknown` and `Record<string, unknown>`. A validation boundary can span several
+functions. Preserve established domain types downstream and let Pulumi unknown-value
+errors propagate. `AGENTS.md` defines the type and JSDoc requirements
+for both code and tests. Explain non-obvious assertion invariants during review;
+no fixed `SAFETY:` marker is required. The type-aware unsafe-assertion rule remains
+enabled. Lint rules do not replace runtime validation or review.
+
+Keep `oxlint` and `@oxlint/plugins` at the same exact version. To update the
+vendored plugin, review the upstream changes and its recorded revision before
+replacing files. The vendored plugin is excluded from formatting and linting.
+By explicit project decision, `scripts/` is excluded from Oxlint, including
+`npm run typecheck`; formatting and suppression-comment checks still cover scripts.
+Policy code and tests remain included. Do not move them into excluded paths.
+
+`npm run test:lint` checks selected rule behavior with both rejected and valid
+examples and rejects suppression comments in owned code and tests. It runs first
+in `npm run check`. The full policy migration remains
+separate from installation of the rules.
+
 ### Resource-type inventory
 
 `EXEC-003` uses the checked-in exact provider inventory in `policies/resource/reviewedResourceTypes.ts`. Regenerate it after a provider schema upgrade, then review the allow and deny classifiers in `policies/resource/resourceTypeDecisions.ts`:

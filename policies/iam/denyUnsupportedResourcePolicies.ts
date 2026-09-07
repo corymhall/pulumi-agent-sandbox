@@ -2,7 +2,7 @@ import type { ResourceValidationArgs, ResourceValidationPolicy } from "@pulumi/p
 
 import { isSqsPolicyResourceType } from "../integration/allowSnsSqsDelivery";
 import { isLambdaPermissionResourceType } from "../integration/lambdaPermission";
-import { readOptionalProperty } from "../readProperty";
+import { isPropertyRecord, readOptionalProperty } from "../readProperty";
 import { hasAllowPrincipal, normalizePolicyDocument, PolicyDocumentError } from "./policyDocument";
 import { isIamResourceType } from "./resourceTypes";
 
@@ -55,15 +55,18 @@ function inspectPolicyProperties(
     reportViolation: (message: string) => void,
     seen: WeakSet<object>,
 ): boolean {
-    if (typeof value !== "object" || value === null || seen.has(value)) {
+    if (!isPropertyRecord(value) && !Array.isArray(value)) {
+        return false;
+    }
+    if (seen.has(value)) {
         return false;
     }
     seen.add(value);
 
     let found = false;
-    const entries = Array.isArray(value)
+    const entries: ReadonlyArray<readonly [string, unknown]> = Array.isArray(value)
         ? value.map((item, index) => [String(index), item] as const)
-        : Object.keys(value).map((key) => [key, (value as Record<string, unknown>)[key]] as const);
+        : Object.keys(value).map((key) => [key, value[key]] as const);
 
     for (const [key, child] of entries) {
         if (!resourcePolicyPropertyNames.has(key) || child === undefined) {

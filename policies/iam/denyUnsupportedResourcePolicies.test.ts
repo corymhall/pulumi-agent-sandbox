@@ -1,8 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import type { ResourceValidationArgs } from "@pulumi/policy";
-
+import { resourceValidationArgs } from "../testing/resourceValidation";
 import { denyUnsupportedResourcePolicies } from "./denyUnsupportedResourcePolicies";
 
 /**
@@ -14,9 +13,7 @@ async function violations(type: string, props: Record<string, unknown>): Promise
         throw new TypeError("IAM-017 must define one resource validation function.");
     }
     const result: string[] = [];
-    await validate({ type, name: "test", props, urn: `urn:test::${type}` } as ResourceValidationArgs, (message) =>
-        result.push(message),
-    );
+    await validate(resourceValidationArgs({ type, props }), (message) => result.push(message));
     return result;
 }
 
@@ -29,11 +26,12 @@ void test("IAM-017 denies unsupported resource-policy principal grants", async (
             Resource: "arn:aws:s3:::sandbox/*",
         },
     });
+    const policyDocument: unknown = JSON.parse(policy);
     assert.equal((await violations("aws:s3/bucketPolicy:BucketPolicy", { policy })).length, 1);
     assert.equal(
         (
             await violations("aws-native:dynamodb:Table", {
-                resourcePolicy: { policyDocument: JSON.parse(policy) as unknown },
+                resourcePolicy: { policyDocument },
             })
         ).length,
         1,
@@ -90,4 +88,22 @@ void test("IAM-017 reports malformed unsupported policy properties", async () =>
 
 void test("IAM-017 ignores ordinary properties", async () => {
     assert.deepEqual(await violations("aws:s3/bucket:Bucket", { tags: { policy: "not a policy document" } }), []);
+});
+
+void test("IAM-017 propagates an unknown nested resource ARN", async () => {
+    const unknown = new Error("unknown resource ARN");
+    const statement = Object.defineProperty(
+        { Effect: "Allow", Principal: "*", Action: "dynamodb:GetItem" },
+        "Resource",
+        {
+            enumerable: true,
+            get: () => {
+                throw unknown;
+            },
+        },
+    );
+    await assert.rejects(
+        violations("aws-native:dynamodb:Table", { resourcePolicy: { policyDocument: { Statement: statement } } }),
+        (error: unknown) => error === unknown,
+    );
 });

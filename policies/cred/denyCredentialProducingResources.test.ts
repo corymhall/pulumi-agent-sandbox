@@ -1,8 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import type { ResourceValidationArgs } from "@pulumi/policy";
-
+import { resourceValidationArgs } from "../testing/resourceValidation";
 import { denyCredentialProducingResources } from "./denyCredentialProducingResources";
 
 /**
@@ -15,14 +14,8 @@ async function getViolations(type: string, props: Record<string, unknown> = {}):
     }
 
     const violations: string[] = [];
-    await validate(
-        {
-            name: "test-resource",
-            props,
-            type,
-            urn: `urn:pulumi:dev::test::${type}::test-resource`,
-        } as ResourceValidationArgs,
-        (message: string) => violations.push(message),
+    await validate(resourceValidationArgs({ name: "test-resource", props, type }), (message: string) =>
+        violations.push(message),
     );
     return violations;
 }
@@ -80,7 +73,7 @@ void test("CRED-006 does not include credential values in violation messages", a
     });
 
     assert.equal(violations.length, 1);
-    assert.doesNotMatch(violations[0], new RegExp(credential));
+    assert.doesNotMatch(violations.join("\n"), new RegExp(credential));
 });
 
 void test("CRED-006 permits an ordinary resource", async () => {

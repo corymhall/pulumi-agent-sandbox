@@ -1,5 +1,6 @@
-import type { PolicyConfigSchema, ResourceValidationArgs } from "@pulumi/policy";
+import type { PolicyConfigSchema } from "@pulumi/policy";
 
+import type { ConfiguredValidationArgs } from "../configuredValidation";
 import { primaryAwsRegion } from "../target/requireApprovedAwsRegions";
 
 /**
@@ -37,8 +38,8 @@ function escapeRegExp(value: string): string {
 /**
  * Reads trusted integration configuration for one policy evaluation.
  */
-export function getIntegrationConfig(args: ResourceValidationArgs): IntegrationConfig {
-    return args.getConfig<IntegrationConfig>();
+export function getIntegrationConfig(args: ConfiguredValidationArgs<IntegrationConfig>): IntegrationConfig {
+    return args.getConfig();
 }
 
 /**

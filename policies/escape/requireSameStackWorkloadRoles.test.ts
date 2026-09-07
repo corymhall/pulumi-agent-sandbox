@@ -6,14 +6,33 @@ import type { PolicyResource, StackValidationArgs } from "@pulumi/policy";
 import { requireSameStackWorkloadRoles } from "./requireSameStackWorkloadRoles";
 
 /**
- * Creates a minimal policy resource for stack-policy tests.
+ * Keeps the supplied property type while providing the complete SDK resource envelope.
+ * Properties describe only the fields used by each test, not a complete provider resource.
  */
-function resource(
+type ResourceFixture<TProps extends Record<string, unknown>> = Omit<PolicyResource, "props"> & {
+    /**
+     * Original fixture properties, without the SDK's arbitrary value type.
+     */
+    props: TProps;
+};
+
+/**
+ * Fails if the policy starts using an SDK operation that these fixtures do not implement.
+ */
+function unsupportedSdkOperation(): never {
+    throw new Error("This fixture does not implement the requested SDK operation.");
+}
+
+/**
+ * Creates a complete SDK envelope without discarding the supplied property types.
+ * Raw and malformed property values remain permitted at this test input boundary.
+ */
+function resource<TProps extends Record<string, unknown>>(
     type: string,
     name: string,
-    props: Record<string, unknown>,
+    props: TProps,
     propertyDependencies: Record<string, PolicyResource[]> = {},
-): PolicyResource {
+): ResourceFixture<TProps> {
     return {
         type,
         name,
@@ -21,7 +40,16 @@ function resource(
         urn: `urn:pulumi:dev::test::${type}::${name}`,
         propertyDependencies,
         dependencies: [],
-    } as unknown as PolicyResource;
+        opts: {
+            protect: false,
+            ignoreChanges: [],
+            aliases: [],
+            customTimeouts: { createSeconds: 0, updateSeconds: 0, deleteSeconds: 0 },
+            additionalSecretOutputs: [],
+        },
+        isType: unsupportedSdkOperation,
+        asType: unsupportedSdkOperation,
+    };
 }
 
 /**
@@ -29,11 +57,198 @@ function resource(
  */
 async function violations(resources: PolicyResource[]): Promise<string[]> {
     const result: string[] = [];
-    await requireSameStackWorkloadRoles.validateStack({ resources } as StackValidationArgs, (message: string) =>
-        result.push(message),
-    );
+    const args = {
+        resources,
+        stackTags: new Map<string, string>(),
+        getConfig: unsupportedSdkOperation,
+        notApplicable: unsupportedSdkOperation,
+    } satisfies StackValidationArgs;
+    await requireSameStackWorkloadRoles.validateStack(args, (message: string) => result.push(message));
     return result;
 }
+
+/**
+ * Creates nested EKS and Batch role inputs in each provider's property format.
+ */
+function nestedRoleResources(roleArns: string[], dependencies: PolicyResource[] = []): PolicyResource[] {
+    const resources: PolicyResource[] = ["aws:eks/addon:Addon", "aws-native:eks:Addon"].map((type) =>
+        resource(
+            type,
+            "addon",
+            {
+                podIdentityAssociations: roleArns.map((roleArn, index) => ({
+                    roleArn,
+                    serviceAccount: `app-${index}`,
+                })),
+            },
+            { podIdentityAssociations: dependencies },
+        ),
+    );
+    for (const type of ["aws:batch/jobDefinition:JobDefinition", "aws-native:batch:JobDefinition"]) {
+        for (const form of ["container", "ecsProperties"]) {
+            for (const roleProperty of ["executionRoleArn", form === "container" ? "jobRoleArn" : "taskRoleArn"]) {
+                const nodeProperties = {
+                    numNodes: roleArns.length,
+                    mainNode: 0,
+                    nodeRangeProperties: roleArns.map((arn, index) => ({
+                        targetNodes: String(index),
+                        [form]:
+                            form === "container"
+                                ? { image: "example", [roleProperty]: arn }
+                                : {
+                                      taskProperties: [
+                                          { containers: [{ image: "example", name: "app" }], [roleProperty]: arn },
+                                      ],
+                                  },
+                    })),
+                };
+                resources.push(
+                    resource(
+                        type,
+                        `${form}-${roleProperty}`,
+                        { nodeProperties: type.startsWith("aws:") ? JSON.stringify(nodeProperties) : nodeProperties },
+                        { nodeProperties: dependencies },
+                    ),
+                );
+            }
+        }
+    }
+    return resources;
+}
+
+void test("ESCAPE-011 accepts exact dependencies for nested EKS and Batch roles", async () => {
+    const first = resource("aws:iam/role:Role", "first", { arn: "arn:aws:iam::123456789012:role/sandbox-first" });
+    const second = resource("aws-native:iam:Role", "second", { arn: "arn:aws:iam::123456789012:role/sandbox-second" });
+    const workloads = nestedRoleResources([first.props.arn, second.props.arn], [first, second]);
+    assert.deepEqual(await violations([first, second, ...workloads]), []);
+});
+
+void test("ESCAPE-011 rejects nested role literals even when the role is in the stack", async () => {
+    const role = resource("aws:iam/role:Role", "role", { arn: "arn:aws:iam::123456789012:role/sandbox-role" });
+    for (const workload of nestedRoleResources([role.props.arn])) {
+        assert.equal((await violations([role, workload])).length, 1, `${workload.type} ${workload.name}`);
+    }
+});
+
+void test("ESCAPE-011 checks every nested role against its property dependencies", async () => {
+    const role = resource("aws:iam/role:Role", "role", { arn: "arn:aws:iam::123456789012:role/sandbox-role" });
+    for (const workload of nestedRoleResources([role.props.arn, "arn:aws:iam::123456789012:role/protected"], [role])) {
+        assert.equal((await violations([role, workload])).length, 1, `${workload.type} ${workload.name}`);
+    }
+});
+
+void test("ESCAPE-011 rejects incomplete object paths even when the value matches a dependency", async () => {
+    const role = resource("aws:iam/role:Role", "role", { arn: "arn:aws:iam::123456789012:role/sandbox-role" });
+    for (const type of ["aws:batch/jobDefinition:JobDefinition", "aws-native:batch:JobDefinition"]) {
+        for (const containerProperties of [role.props.arn, 42, null, []]) {
+            const job = resource(type, "malformed-container", { containerProperties }, { containerProperties: [role] });
+            const message = `ESCAPE-011: Resource type '${type}' property 'containerProperties' must reference an exact bounded IAM resource declared in the same stack.`;
+            // Both executionRoleArn and jobRoleArn paths encounter the invalid container.
+            assert.deepEqual(await violations([role, job]), [message, message]);
+        }
+        const validJob = resource(
+            type,
+            "valid-container",
+            {
+                containerProperties:
+                    type === "aws:batch/jobDefinition:JobDefinition"
+                        ? JSON.stringify({ executionRoleArn: role.props.arn })
+                        : { executionRoleArn: role.props.arn },
+            },
+            { containerProperties: [role] },
+        );
+        assert.deepEqual(await violations([role, validJob]), []);
+    }
+});
+
+void test("ESCAPE-011 rejects incomplete array paths and malformed array elements", async () => {
+    const role = resource("aws:iam/role:Role", "role", { arn: "arn:aws:iam::123456789012:role/sandbox-role" });
+    for (const type of ["aws:eks/addon:Addon", "aws-native:eks:Addon"]) {
+        for (const podIdentityAssociations of [
+            role.props.arn,
+            { roleArn: role.props.arn },
+            [role.props.arn],
+            [null],
+            [42],
+            [[{ roleArn: role.props.arn }]],
+            [{ roleArn: role.props.arn }, role.props.arn],
+        ]) {
+            const addon = resource(
+                type,
+                "malformed-associations",
+                { podIdentityAssociations },
+                { podIdentityAssociations: [role] },
+            );
+            assert.deepEqual(await violations([role, addon]), [
+                `ESCAPE-011: Resource type '${type}' property 'podIdentityAssociations' must reference an exact bounded IAM resource declared in the same stack.`,
+            ]);
+        }
+        for (const props of [{}, { podIdentityAssociations: [] }, { podIdentityAssociations: [{}] }]) {
+            assert.deepEqual(await violations([resource(type, "absent-role", props)]), []);
+        }
+    }
+});
+
+void test("ESCAPE-011 ignores absent optional nested roles", async () => {
+    for (const workload of nestedRoleResources([])) {
+        assert.deepEqual(await violations([workload]), []);
+    }
+    for (const type of ["aws:batch/jobDefinition:JobDefinition", "aws-native:batch:JobDefinition"]) {
+        const nodeProperties = {
+            numNodes: 1,
+            mainNode: 0,
+            nodeRangeProperties: [{ targetNodes: "0:", container: { image: "example" } }],
+        };
+        assert.deepEqual(
+            await violations([
+                resource(type, "job", {
+                    nodeProperties: type.startsWith("aws:") ? JSON.stringify(nodeProperties) : nodeProperties,
+                }),
+            ]),
+            [],
+        );
+    }
+});
+
+void test("ESCAPE-011 propagates unknown nested EKS and Batch role values", async () => {
+    const unknown = new Error("unknown role value");
+    const roleFields = Object.defineProperties(
+        {},
+        Object.fromEntries(
+            ["roleArn", "jobRoleArn", "executionRoleArn", "taskRoleArn"].map((key) => [
+                key,
+                {
+                    get: () => {
+                        throw unknown;
+                    },
+                },
+            ]),
+        ),
+    );
+    const workloads = [
+        ...["aws:eks/addon:Addon", "aws-native:eks:Addon"].map((type) =>
+            resource(type, "addon", { podIdentityAssociations: [roleFields] }),
+        ),
+        resource("aws-native:batch:JobDefinition", "container", {
+            nodeProperties: { nodeRangeProperties: [{ container: roleFields }] },
+        }),
+        resource("aws-native:batch:JobDefinition", "ecs", {
+            nodeProperties: { nodeRangeProperties: [{ ecsProperties: { taskProperties: [roleFields] } }] },
+        }),
+        resource(
+            "aws:batch/jobDefinition:JobDefinition",
+            "job",
+            Object.defineProperty({}, "nodeProperties", {
+                get: () => {
+                    throw unknown;
+                },
+            }),
+        ),
+    ];
+    for (const workload of workloads) {
+        await assert.rejects(violations([workload]), (error: unknown) => error === unknown);
+    }
+});
 
 void test("ESCAPE-011 accepts an exact same-stack Lambda role", async () => {
     const role = resource("aws:iam/role:Role", "role", { arn: "arn:aws:iam::123456789012:role/sandbox-lambda" });

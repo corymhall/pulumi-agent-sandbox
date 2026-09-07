@@ -10,5 +10,36 @@
         "denyWarnings": true,
         "reportUnusedDisableDirectives": "error"
     },
-    "plugins": ["eslint", "typescript", "import", "oxc", "promise", "node"]
+    "plugins": ["eslint", "typescript", "import", "oxc", "promise", "node"],
+    "ignorePatterns": ["tools/oxlint/anti-slop/**", "scripts/**"],
+    "jsPlugins": [
+        {
+            "name": "anti-slop",
+            "specifier": "./tools/oxlint/anti-slop/index.ts"
+        }
+    ],
+    "rules": {
+        "anti-slop/no-chained-type-assertions": "error",
+        "anti-slop/no-reflect-apply": "error",
+        "anti-slop/no-reflect-get": "error",
+        "anti-slop/no-unknown-type-aliases": "error",
+        "anti-slop/no-widen-then-assert": "error",
+        "typescript/no-explicit-any": "error",
+        "typescript/no-unsafe-assignment": "error",
+        "typescript/no-unsafe-argument": "error",
+        "typescript/no-unsafe-call": "error",
+        "typescript/no-unsafe-member-access": "error",
+        "typescript/no-unsafe-return": "error",
+        "typescript/no-unsafe-type-assertion": "error",
+        "typescript/no-non-null-assertion": "error",
+        "typescript/ban-ts-comment": [
+            "error",
+            {
+                "ts-ignore": true,
+                "ts-nocheck": true,
+                "ts-expect-error": true,
+                "ts-check": false
+            }
+        ]
+    }
 }

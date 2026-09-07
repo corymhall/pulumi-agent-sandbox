@@ -1,5 +1,6 @@
 import type { ResourceValidationArgs, ResourceValidationPolicy } from "@pulumi/policy";
 
+import type { ConfiguredValidationArgs, ConfiguredValidationPolicy } from "../configuredValidation";
 import { PolicyDocumentError, type PolicyStatement, normalizePolicyDocument } from "../iam/policyDocument";
 import { readOptionalProperty } from "../readProperty";
 import {
@@ -46,11 +47,13 @@ function hasSnsServicePrincipal(statement: PolicyStatement): boolean {
         return false;
     }
     const entries = Object.entries(statement.principal);
+    const [entry] = entries;
     return (
         entries.length === 1 &&
-        entries[0][0] === "service" &&
-        entries[0][1].length === 1 &&
-        entries[0][1][0] === "sns.amazonaws.com"
+        entry !== undefined &&
+        entry[0] === "service" &&
+        entry[1].length === 1 &&
+        entry[1][0] === "sns.amazonaws.com"
     );
 }
 
@@ -85,7 +88,7 @@ function isApprovedSnsStatement(statement: PolicyStatement, config: IntegrationC
         !statement.hasNotAction &&
         !statement.hasNotResource &&
         statement.actions?.length === 1 &&
-        statement.actions[0].toLowerCase() === "sqs:sendmessage" &&
+        statement.actions[0]?.toLowerCase() === "sqs:sendmessage" &&
         statement.resources?.length !== 0 &&
         statement.resources?.every((resource) => isSandboxSqsQueueArn(resource, config)) === true &&
         hasSnsServicePrincipal(statement) &&
@@ -98,7 +101,7 @@ function isApprovedSnsStatement(statement: PolicyStatement, config: IntegrationC
  * Returns whether the policy resource targets only queues in the sandbox naming scope.
  */
 function hasApprovedQueueTargets(
-    args: ResourceValidationArgs,
+    args: Pick<ResourceValidationArgs, "props">,
     adapter: SqsPolicyAdapter,
     config: IntegrationConfig,
 ): boolean {
@@ -124,7 +127,7 @@ function hasApprovedQueueTargets(
 /**
  * `INTEGRATION-003` permits only same-account sandbox SNS topics to send to SQS.
  */
-export const allowSnsSqsDelivery: ResourceValidationPolicy = {
+export const allowSnsSqsDelivery: ConfiguredValidationPolicy<IntegrationConfig> = {
     name: "integration-003-allow-sns-sqs-delivery",
     description: "SQS resource policies must grant only bounded SNS delivery.",
     enforcementLevel: "mandatory",
@@ -133,7 +136,7 @@ export const allowSnsSqsDelivery: ResourceValidationPolicy = {
     /**
      * Validates each supported inline or separate SQS resource policy.
      */
-    validateResource: (args, reportViolation) => {
+    validateResource: (args: ConfiguredValidationArgs<IntegrationConfig>, reportViolation) => {
         const adapter = sqsPolicyAdapterByResourceType[args.type];
         if (!adapter) {
             return;
@@ -165,7 +168,7 @@ export const allowSnsSqsDelivery: ResourceValidationPolicy = {
             reportViolation(`INTEGRATION-003: Resource type '${args.type}' has a malformed SQS resource policy.`);
         }
     },
-};
+} satisfies ResourceValidationPolicy;
 
 /**
  * Returns whether a resource type is an SQS policy form owned by `INTEGRATION-003`.

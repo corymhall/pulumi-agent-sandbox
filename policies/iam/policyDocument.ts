@@ -1,4 +1,6 @@
-import type { PolicyConfigSchema, ResourceValidationArgs } from "@pulumi/policy";
+import type { PolicyConfigSchema } from "@pulumi/policy";
+
+import type { ConfiguredValidationArgs } from "../configuredValidation";
 
 /**
  * Trusted configuration for IAM role service principals.
@@ -186,29 +188,27 @@ function normalizeStatement(value: unknown): PolicyStatement {
 
 /**
  * Parses a JSON string or object into the normalized policy document model.
+ * Unknown-value errors from property access propagate to the Policy SDK.
  */
 export function normalizePolicyDocument(document: unknown): PolicyDocument {
-    try {
-        let value = document;
-        if (typeof value === "string") {
-            value = JSON.parse(value) as unknown;
+    let value = document;
+    if (typeof value === "string") {
+        try {
+            value = JSON.parse(value);
+        } catch (error) {
+            throw new PolicyDocumentError("Policy document could not be read", { cause: error });
         }
-        if (!isRecord(value)) {
-            throw new PolicyDocumentError("Policy document must be an object");
-        }
-
-        const statementValue = getCaseInsensitive(value, "Statement");
-        if (statementValue === undefined) {
-            throw new PolicyDocumentError("Policy document must contain Statement");
-        }
-        const statements = Array.isArray(statementValue) ? statementValue : [statementValue];
-        return { statements: statements.map(normalizeStatement) };
-    } catch (error) {
-        if (error instanceof PolicyDocumentError) {
-            throw error;
-        }
-        throw new PolicyDocumentError("Policy document could not be read", { cause: error });
     }
+    if (!isRecord(value)) {
+        throw new PolicyDocumentError("Policy document must be an object");
+    }
+
+    const statementValue = getCaseInsensitive(value, "Statement");
+    if (statementValue === undefined) {
+        throw new PolicyDocumentError("Policy document must contain Statement");
+    }
+    const statements = Array.isArray(statementValue) ? statementValue : [statementValue];
+    return { statements: statements.map(normalizeStatement) };
 }
 
 /**
@@ -224,7 +224,7 @@ export function hasAllowPrincipal(document: PolicyDocument): boolean {
  * Reports malformed role trust and principals other than approved AWS services.
  */
 export function validateServiceTrustPolicy(
-    args: ResourceValidationArgs,
+    args: ConfiguredValidationArgs<ServiceTrustConfig>,
     document: unknown,
     reportViolation: (message: string) => void,
 ): void {
@@ -239,7 +239,7 @@ export function validateServiceTrustPolicy(
         return;
     }
 
-    const config = args.getConfig<ServiceTrustConfig>();
+    const config = args.getConfig();
     for (const statement of normalized.statements) {
         if (statement.effect?.toLowerCase() !== "allow") {
             continue;
@@ -259,11 +259,13 @@ export function validateServiceTrustPolicy(
         }
 
         const entries = Object.entries(statement.principal);
+        const [entry] = entries;
         if (
             entries.length !== 1 ||
-            entries[0][0] !== "service" ||
-            entries[0][1].length === 0 ||
-            !entries[0][1].every((principal) => config.allowedServicePrincipals?.includes(principal))
+            entry === undefined ||
+            entry[0] !== "service" ||
+            entry[1].length === 0 ||
+            !entry[1].every((principal) => config.allowedServicePrincipals?.includes(principal))
         ) {
             reportViolation(
                 `IAM-012: Resource type '${args.type}' must trust only approved AWS services in its role trust policy.`,

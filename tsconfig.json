@@ -12,7 +12,8 @@
         "sourceMap": true,
         "strict": true,
         "stripInternal": true,
-        "target": "ES2022"
+        "target": "ES2022",
+        "noUncheckedIndexedAccess": true
     },
-    "include": ["index.ts", "policies/**/*.ts"]
+    "include": ["index.ts", "policies/**/*.ts", "tools/type-rules.test.mts"]
 }

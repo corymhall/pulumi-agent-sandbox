@@ -2,8 +2,7 @@ import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import type { ResourceValidationArgs } from "@pulumi/policy";
-
+import { resourceValidationArgs } from "../testing/resourceValidation";
 import { deferredServiceNames } from "./deferredServiceNames";
 import { deniedServiceNames } from "./deniedServiceNames";
 import { credentialProducingResourceTypes, getResourceTypeDecision } from "./resourceTypeDecisions";
@@ -19,15 +18,7 @@ async function violations(resourceType: string): Promise<string[]> {
         throw new TypeError("EXEC-003 must define one resource validation function.");
     }
     const result: string[] = [];
-    await validate(
-        {
-            type: resourceType,
-            name: "test",
-            props: {},
-            urn: `urn:pulumi:dev::test::${resourceType}::test`,
-        } as ResourceValidationArgs,
-        (message: string) => result.push(message),
-    );
+    await validate(resourceValidationArgs({ type: resourceType }), (message: string) => result.push(message));
     return result;
 }
 
@@ -46,7 +37,7 @@ void test("EXEC-003 permits root stack and provider resources", async () => {
 void test("EXEC-003 denies unreviewed resource types", async () => {
     const result = await violations("aws:future/newResource:NewResource");
     assert.equal(result.length, 1);
-    assert.match(result[0], /has not been reviewed/);
+    assert.match(result.join("\n"), /has not been reviewed/);
 });
 
 void test("EXEC-003 denies dynamic and credential-producing resource types", async () => {
@@ -152,6 +143,30 @@ void test("EXEC-003 denies globally disabled modules and reviewed high-risk serv
     }
 });
 
+/**
+ * Extracts the service segment used by provider inventory tests. Missing package,
+ * module, or AWS service segments fail the test instead of being silently skipped.
+ */
+function reviewedServiceName(resourceType: string): string {
+    const [packageName, moduleName] = resourceType.split(":");
+    assert.ok(packageName && moduleName, `Invalid reviewed resource token: ${resourceType}`);
+    if (packageName !== "aws") {
+        return moduleName;
+    }
+    const [serviceName] = moduleName.split("/");
+    assert.ok(serviceName, `Missing service in reviewed resource token: ${resourceType}`);
+    return serviceName;
+}
+
+void test("reviewed service extraction rejects missing token segments", () => {
+    assert.equal(reviewedServiceName("aws:route53/zone:Zone"), "route53");
+    assert.equal(reviewedServiceName("aws-native:route53:HostedZone"), "route53");
+    assert.equal(reviewedServiceName("awsx:ec2:Vpc"), "ec2");
+    for (const token of ["", "aws", "aws::Role", ":iam:Role", "aws:/role:Role"]) {
+        assert.throws(() => reviewedServiceName(token), { name: "AssertionError" });
+    }
+});
+
 void test("EXEC-003 permits only basic Route 53 hosted zones and records", async () => {
     for (const resourceType of [
         "aws:route53/record:Record",
@@ -161,8 +176,7 @@ void test("EXEC-003 permits only basic Route 53 hosted zones and records", async
         assert.deepEqual(await violations(resourceType), [], resourceType);
     }
     for (const resourceType of reviewedResourceTypes.filter((candidate) => {
-        const [packageName, moduleName] = candidate.split(":");
-        const serviceName = packageName === "aws" ? moduleName.split("/")[0] : moduleName;
+        const serviceName = reviewedServiceName(candidate);
         return serviceName.startsWith("route53") && !serviceName.startsWith("route53domains");
     })) {
         if (
@@ -177,11 +191,9 @@ void test("EXEC-003 permits only basic Route 53 hosted zones and records", async
 
 void test("EXEC-003 denies every resource in each deferred service", async () => {
     for (const serviceName of deferredServiceNames) {
-        const resourceTypes = reviewedResourceTypes.filter((resourceType) => {
-            const [packageName, moduleName] = resourceType.split(":");
-            const resourceServiceName = packageName === "aws" ? moduleName.split("/")[0] : moduleName;
-            return resourceServiceName === serviceName;
-        });
+        const resourceTypes = reviewedResourceTypes.filter(
+            (resourceType) => reviewedServiceName(resourceType) === serviceName,
+        );
         assert.ok(resourceTypes.length > 0, serviceName);
         for (const resourceType of resourceTypes) {
             const decision = getResourceTypeDecision(resourceType);
@@ -194,11 +206,9 @@ void test("EXEC-003 denies every resource in each deferred service", async () =>
 
 void test("EXEC-003 denies every resource in each provider-independent denied service", async () => {
     for (const serviceName of deniedServiceNames) {
-        const resourceTypes = reviewedResourceTypes.filter((resourceType) => {
-            const [packageName, moduleName] = resourceType.split(":");
-            const resourceServiceName = packageName === "aws" ? moduleName.split("/")[0] : moduleName;
-            return resourceServiceName === serviceName;
-        });
+        const resourceTypes = reviewedResourceTypes.filter(
+            (resourceType) => reviewedServiceName(resourceType) === serviceName,
+        );
         assert.ok(resourceTypes.length > 0, serviceName);
         for (const resourceType of resourceTypes) {
             assert.equal((await violations(resourceType)).length, 1, resourceType);
@@ -206,13 +216,80 @@ void test("EXEC-003 denies every resource in each provider-independent denied se
     }
 });
 
+/**
+ * The registry field used by the inventory test. Other review metadata remains
+ * outside this projection and is not claimed to have been validated here.
+ */
+interface ReviewRecord {
+    /**
+     * Exact resource token recorded in the registry.
+     */
+    resourceType: string;
+}
+
+/**
+ * Checks the resource token without reading unrelated registry metadata.
+ * Errors from getters are allowed to propagate.
+ */
+function isReviewRecord(value: unknown): value is ReviewRecord {
+    return (
+        typeof value === "object" &&
+        value !== null &&
+        !Array.isArray(value) &&
+        "resourceType" in value &&
+        typeof value.resourceType === "string"
+    );
+}
+
+/**
+ * Checks every registry entry before exposing its resource token to the test.
+ */
+function isReviewRecords(value: unknown): value is ReviewRecord[] {
+    return Array.isArray(value) && value.every(isReviewRecord);
+}
+
+/**
+ * Validates the registry projection needed for inventory comparison. Rejects
+ * missing or incorrectly typed tokens instead of asserting a JSON result type.
+ */
+function readReviewRecords(value: unknown): readonly ReviewRecord[] {
+    if (!isReviewRecords(value)) {
+        throw new TypeError("Review registry must be an array of objects with string resourceType fields.");
+    }
+    return value;
+}
+
+void test("review registry input requires an array of string resource tokens", () => {
+    assert.deepEqual(readReviewRecords([{ resourceType: "aws:s3/bucket:Bucket" }]), [
+        { resourceType: "aws:s3/bucket:Bucket" },
+    ]);
+    for (const value of [null, {}, [null], [{}], [{ resourceType: 42 }], [{ resourceType: { token: "invalid" } }]]) {
+        assert.throws(() => readReviewRecords(value), {
+            name: "TypeError",
+            message: "Review registry must be an array of objects with string resourceType fields.",
+        });
+    }
+    const unknown = new Error("unknown resource token");
+    const record = {
+        /**
+         * Simulates an unreadable required field without claiming a valid token.
+         */
+        get resourceType(): never {
+            throw unknown;
+        },
+    };
+    assert.throws(
+        () => readReviewRecords([record]),
+        (error: unknown) => error === unknown,
+    );
+});
+
 void test("resource review registry and Markdown contain exactly the allowed resource types", () => {
     const expectedResourceTypes = reviewedResourceTypes.filter(
         (resourceType) => getResourceTypeDecision(resourceType)?.decision === "allow",
     );
-    const reviewRecords = JSON.parse(readFileSync("policies/resource/resourceTypeReviews.json", "utf8")) as Array<{
-        resourceType: string;
-    }>;
+    const rawReviews: unknown = JSON.parse(readFileSync("policies/resource/resourceTypeReviews.json", "utf8"));
+    const reviewRecords = readReviewRecords(rawReviews);
     const reviewedResourceTypesFromMarkdown = readFileSync("policies/resource/reviewedResourceModules.md", "utf8")
         .split("\n")
         .flatMap((line) => /^- \[[ x]\] `([^`]+)`$/.exec(line)?.slice(1) ?? []);

@@ -1,8 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import type { ResourceValidationArgs } from "@pulumi/policy";
-
+import { configuredValidationArgs } from "../testing/resourceValidation";
 import { allowEventBridgeLambdaInvocation } from "./allowEventBridgeLambdaInvocation";
 
 /**
@@ -19,10 +18,7 @@ async function violations(type: string, props: Record<string, unknown>): Promise
         throw new TypeError("INTEGRATION-002 must define one resource validation function.");
     }
     const result: string[] = [];
-    await validate(
-        { type, name: "test", props, urn: `urn:test::${type}`, getConfig: () => config } as ResourceValidationArgs,
-        (message: string) => result.push(message),
-    );
+    await validate(configuredValidationArgs({ type, props }, config), (message: string) => result.push(message));
     return result;
 }
 

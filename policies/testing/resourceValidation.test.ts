@@ -1,0 +1,49 @@
+import { strict as assert } from "node:assert";
+import { test } from "node:test";
+
+import { configuredValidationArgs, resourceValidationArgs } from "./resourceValidation";
+
+void test("resource validation fixtures supply SDK fields without reading raw properties", () => {
+    const unknown = new Error("unknown preview value");
+    const props = {
+        /**
+         * Throws only when the policy reads this security-critical property.
+         */
+        get role(): never {
+            throw unknown;
+        },
+    };
+    const args = resourceValidationArgs({ type: "aws:lambda/function:Function", name: "function", props });
+    assert.equal(args.props, props);
+    assert.equal(args.name, "function");
+    assert.equal(args.urn, "urn:pulumi:dev::test::aws:lambda/function:Function::function");
+    assert.deepEqual(args.opts, {
+        protect: false,
+        ignoreChanges: [],
+        aliases: [],
+        customTimeouts: { createSeconds: 0, updateSeconds: 0, deleteSeconds: 0 },
+        additionalSecretOutputs: [],
+    });
+    assert.deepEqual(args.stackTags, new Map());
+    assert.throws(
+        () => args.props.role,
+        (error: unknown) => error === unknown,
+    );
+    assert.throws(() => args.getConfig(), /does not implement this SDK operation/);
+    assert.throws(() => args.notApplicable(), /does not implement this SDK operation/);
+});
+
+void test("configured validation fixtures preserve the supplied configuration contract", () => {
+    const config = { sandboxAccountId: "123456789012", sandboxNamePrefix: "sandbox-" };
+    const provider = {
+        type: "pulumi:providers:aws",
+        name: "aws",
+        urn: "urn:test:provider",
+        props: { region: "us-east-2" },
+    };
+    const args = configuredValidationArgs({ type: "aws:sqs/queue:Queue", provider }, config);
+    assert.equal(args.getConfig(), config);
+    assert.equal(args.getConfig().sandboxAccountId, "123456789012");
+    assert.equal(args.provider, provider);
+    assert.deepEqual(args.props, {});
+});

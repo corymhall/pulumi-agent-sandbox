@@ -1,8 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import type { ResourceValidationArgs } from "@pulumi/policy";
-
+import { resourceValidationArgs } from "../testing/resourceValidation";
 import {
     prohibitedProviderAuthenticationProperties,
     requireEnvironmentAwsCredentials,
@@ -18,14 +17,8 @@ async function getViolations(type: string, props: Record<string, unknown>): Prom
     }
 
     const violations: string[] = [];
-    await validate(
-        {
-            name: "test-provider",
-            props,
-            type,
-            urn: `urn:pulumi:dev::test::${type}::test-provider`,
-        } as ResourceValidationArgs,
-        (message: string) => violations.push(message),
+    await validate(resourceValidationArgs({ name: "test-provider", props, type }), (message: string) =>
+        violations.push(message),
     );
     return violations;
 }
@@ -41,22 +34,26 @@ void test("TARGET-003 permits AWS providers with no authentication properties", 
 });
 
 void test("TARGET-003 blocks every AWS authentication property", async () => {
-    for (const propertyName of prohibitedProviderAuthenticationProperties.aws) {
+    const properties = prohibitedProviderAuthenticationProperties.aws;
+    assert.ok(properties, "AWS authentication properties must be defined.");
+    for (const propertyName of properties) {
         const violations = await getViolations("pulumi:providers:aws", { [propertyName]: "configured" });
         assert.equal(violations.length, 1, propertyName);
-        assert.match(violations[0], new RegExp(`'${propertyName}'`));
-        assert.doesNotMatch(violations[0], /configured/);
+        assert.match(violations.join("\n"), new RegExp(`'${propertyName}'`));
+        assert.doesNotMatch(violations.join("\n"), /configured/);
     }
 });
 
 void test("TARGET-003 blocks every AWS Native authentication property", async () => {
-    for (const propertyName of prohibitedProviderAuthenticationProperties["aws-native"]) {
+    const properties = prohibitedProviderAuthenticationProperties["aws-native"];
+    assert.ok(properties, "AWS Native authentication properties must be defined.");
+    for (const propertyName of properties) {
         const violations = await getViolations("pulumi:providers:aws-native", {
             [propertyName]: "configured",
         });
         assert.equal(violations.length, 1, propertyName);
-        assert.match(violations[0], new RegExp(`'${propertyName}'`));
-        assert.doesNotMatch(violations[0], /configured/);
+        assert.match(violations.join("\n"), new RegExp(`'${propertyName}'`));
+        assert.doesNotMatch(violations.join("\n"), /configured/);
     }
 });
 

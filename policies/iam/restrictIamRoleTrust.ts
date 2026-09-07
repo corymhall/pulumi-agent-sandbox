@@ -1,7 +1,12 @@
 import type { ResourceValidationPolicy } from "@pulumi/policy";
 
+import type { ConfiguredValidationArgs, ConfiguredValidationPolicy } from "../configuredValidation";
 import { readOptionalProperty } from "../readProperty";
-import { serviceTrustConfigSchemaProperties, validateServiceTrustPolicy } from "./policyDocument";
+import {
+    serviceTrustConfigSchemaProperties,
+    validateServiceTrustPolicy,
+    type ServiceTrustConfig,
+} from "./policyDocument";
 
 /**
  * Trust-policy input property for each supported IAM role resource type.
@@ -14,7 +19,7 @@ const trustPolicyPropertyByResourceType: Readonly<Record<string, string>> = {
 /**
  * `IAM-012` restricts role trust to configured principals and sources.
  */
-export const restrictIamRoleTrust: ResourceValidationPolicy = {
+export const restrictIamRoleTrust: ConfiguredValidationPolicy<ServiceTrustConfig> = {
     name: "iam-012-restrict-role-trust",
     description: "IAM role trust policies must use approved principals and source conditions.",
     enforcementLevel: "mandatory",
@@ -23,7 +28,7 @@ export const restrictIamRoleTrust: ResourceValidationPolicy = {
     /**
      * Locates each supported role trust policy and validates its principals.
      */
-    validateResource: (args, reportViolation) => {
+    validateResource: (args: ConfiguredValidationArgs<ServiceTrustConfig>, reportViolation) => {
         const propertyName = trustPolicyPropertyByResourceType[args.type];
         if (!propertyName) {
             return;
@@ -36,4 +41,4 @@ export const restrictIamRoleTrust: ResourceValidationPolicy = {
         }
         validateServiceTrustPolicy(args, policy, reportViolation);
     },
-};
+} satisfies ResourceValidationPolicy;

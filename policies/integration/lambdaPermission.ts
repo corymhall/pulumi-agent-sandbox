@@ -1,5 +1,6 @@
 import type { ResourceValidationPolicy } from "@pulumi/policy";
 
+import type { ConfiguredValidationPolicy } from "../configuredValidation";
 import { readOptionalProperty } from "../readProperty";
 import {
     getIntegrationConfig,
@@ -45,7 +46,9 @@ export interface LambdaInvocationPolicySpec {
 /**
  * Creates a policy for one exact AWS service-to-Lambda permission form.
  */
-export function createLambdaInvocationPolicy(spec: LambdaInvocationPolicySpec): ResourceValidationPolicy {
+export function createLambdaInvocationPolicy(
+    spec: LambdaInvocationPolicySpec,
+): ConfiguredValidationPolicy<IntegrationConfig> {
     return {
         name: spec.name,
         description: spec.description,
@@ -88,7 +91,7 @@ export function createLambdaInvocationPolicy(spec: LambdaInvocationPolicySpec): 
                 );
             }
         },
-    };
+    } satisfies ConfiguredValidationPolicy<IntegrationConfig> satisfies ResourceValidationPolicy;
 }
 
 /**

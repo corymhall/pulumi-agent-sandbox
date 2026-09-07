@@ -1,5 +1,7 @@
 import type { PolicyResource, StackValidationPolicy } from "@pulumi/policy";
 
+import { isPropertyRecord } from "../readProperty";
+
 /**
  * One role-bearing property and the same-stack resource type that it must reference.
  */
@@ -46,12 +48,12 @@ const roleReferencesByResourceType: Readonly<Record<string, readonly RoleReferen
         role("taskRoleArn"),
     ],
     "aws-native:ecs:TaskDefinition": [role("executionRoleArn"), role("taskRoleArn")],
-    "aws:eks/addon:Addon": [role("serviceAccountRoleArn")],
+    "aws:eks/addon:Addon": [role("serviceAccountRoleArn"), nestedRole("podIdentityAssociations", ["*", "roleArn"])],
     "aws:eks/cluster:Cluster": [role("roleArn")],
     "aws:eks/fargateProfile:FargateProfile": [role("podExecutionRoleArn")],
     "aws:eks/nodeGroup:NodeGroup": [role("nodeRoleArn")],
     "aws:eks/podIdentityAssociation:PodIdentityAssociation": [role("roleArn"), role("targetRoleArn")],
-    "aws-native:eks:Addon": [role("serviceAccountRoleArn")],
+    "aws-native:eks:Addon": [role("serviceAccountRoleArn"), nestedRole("podIdentityAssociations", ["*", "roleArn"])],
     "aws-native:eks:Cluster": [role("roleArn")],
     "aws-native:eks:FargateProfile": [role("podExecutionRoleArn")],
     "aws-native:eks:Nodegroup": [role("nodeRole")],
@@ -171,6 +173,24 @@ function batchJobRoleReferences(): readonly RoleReference[] {
         nestedRole("containerProperties", ["jobRoleArn"]),
         nestedRole("ecsProperties", ["taskProperties", "*", "executionRoleArn"]),
         nestedRole("ecsProperties", ["taskProperties", "*", "taskRoleArn"]),
+        nestedRole("nodeProperties", ["nodeRangeProperties", "*", "container", "executionRoleArn"]),
+        nestedRole("nodeProperties", ["nodeRangeProperties", "*", "container", "jobRoleArn"]),
+        nestedRole("nodeProperties", [
+            "nodeRangeProperties",
+            "*",
+            "ecsProperties",
+            "taskProperties",
+            "*",
+            "executionRoleArn",
+        ]),
+        nestedRole("nodeProperties", [
+            "nodeRangeProperties",
+            "*",
+            "ecsProperties",
+            "taskProperties",
+            "*",
+            "taskRoleArn",
+        ]),
     ];
 }
 
@@ -207,27 +227,56 @@ function parseJsonObject(value: unknown): unknown {
     if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
         return value;
     }
-    return JSON.parse(value) as unknown;
+    const parsed: unknown = JSON.parse(value);
+    return parsed;
 }
 
 /**
- * Reads all configured values at one adapter path.
+ * A reached property value or an invalid intermediate structure. Invalid traversal
+ * must not be compared with dependency outputs as if it were a completed path.
  */
-function readPathValues(value: unknown, path: readonly string[]): unknown[] {
+type PathResult =
+    | {
+          /**
+           * The complete adapter path was traversed.
+           */
+          kind: "value";
+          /**
+           * Unchecked leaf value, still subject to role-reference validation.
+           */
+          value: unknown;
+      }
+    | {
+          /**
+           * A configured intermediate value did not support the next path segment.
+           */
+          kind: "invalid";
+      };
+
+/**
+ * Reads one adapter path without treating malformed intermediate values as leaves.
+ * Absent optional properties and empty arrays at wildcard segments produce no
+ * results. Property access errors, including unknown preview values, propagate
+ * without being caught.
+ */
+function readPathValues(value: unknown, path: readonly string[]): PathResult[] {
+    if (value === undefined) {
+        return [];
+    }
     if (path.length === 0) {
-        return value === undefined ? [] : [value];
+        return [{ kind: "value", value }];
     }
     const [segment, ...remaining] = path;
     if (segment === "*") {
         if (!Array.isArray(value)) {
-            return value === undefined ? [] : [value];
+            return [{ kind: "invalid" }];
         }
         return value.flatMap((item) => readPathValues(item, remaining));
     }
-    if (typeof value !== "object" || value === null || Array.isArray(value) || !segment) {
-        return value === undefined ? [] : [value];
+    if (!isPropertyRecord(value) || !segment) {
+        return [{ kind: "invalid" }];
     }
-    return readPathValues((value as Readonly<Record<string, unknown>>)[segment], remaining);
+    return readPathValues(value[segment], remaining);
 }
 
 /**
@@ -254,8 +303,8 @@ function validateReference(
         return;
     }
     const dependencies = resource.propertyDependencies[reference.dependencyProperty] ?? [];
-    for (const value of values) {
-        if (!matchesAnyDependency(value, dependencies, reference)) {
+    for (const result of values) {
+        if (result.kind === "invalid" || !matchesAnyDependency(result.value, dependencies, reference)) {
             reportViolation(
                 `ESCAPE-011: Resource type '${resource.type}' property '${reference.dependencyProperty}' must reference an exact bounded IAM resource declared in the same stack.`,
                 resource.urn,

@@ -1,8 +1,8 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import type { ResourceValidationArgs } from "@pulumi/policy";
-
+import type { ConfiguredValidationArgs } from "../configuredValidation";
+import { configuredValidationArgs } from "../testing/resourceValidation";
 import { requireBoundedIamResources } from "./requireBoundedIamResources";
 
 /**
@@ -17,14 +17,8 @@ const config = {
 /**
  * Creates resource validation arguments with trusted bounded-IAM test configuration.
  */
-function args(type: string, props: Record<string, unknown>): ResourceValidationArgs {
-    return {
-        type,
-        name: "test",
-        props,
-        urn: `urn:test::${type}`,
-        getConfig: () => config,
-    } as ResourceValidationArgs;
+function args(type: string, props: Record<string, unknown>): ConfiguredValidationArgs<typeof config> {
+    return configuredValidationArgs({ type, props }, config);
 }
 
 /**
@@ -44,8 +38,7 @@ async function violations(type: string, props: Record<string, unknown>): Promise
  * Runs `IAM-002` remediation and returns changed resource properties.
  */
 async function remediate(type: string, props: Record<string, unknown>): Promise<Record<string, unknown> | undefined> {
-    const result = await requireBoundedIamResources.remediateResource!(args(type, props));
-    return result as Record<string, unknown> | undefined;
+    return requireBoundedIamResources.remediateResource(args(type, props));
 }
 
 void test("IAM-002 attaches and replaces the trusted permissions boundary", async () => {

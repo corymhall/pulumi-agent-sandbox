@@ -1,8 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import type { ResourceValidationArgs } from "@pulumi/policy";
-
+import { resourceValidationArgs } from "../testing/resourceValidation";
 import { allowedResourcePackages, getResourcePackage, restrictResourcePackages } from "./restrictResourcePackages";
 
 /**
@@ -15,7 +14,7 @@ async function getViolations(resourceType: string): Promise<string[]> {
     }
 
     const violations: string[] = [];
-    await validate({ type: resourceType } as ResourceValidationArgs, (message: string) => violations.push(message));
+    await validate(resourceValidationArgs({ type: resourceType }), (message: string) => violations.push(message));
     return violations;
 }
 

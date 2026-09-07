@@ -1,8 +1,9 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import type { PolicyProviderResource, ResourceValidationArgs } from "@pulumi/policy";
+import type { PolicyProviderResource } from "@pulumi/policy";
 
+import { resourceValidationArgs } from "../testing/resourceValidation";
 import { globalAwsRegion, primaryAwsRegion, requireApprovedAwsRegions } from "./requireApprovedAwsRegions";
 
 /**
@@ -32,13 +33,7 @@ async function getViolations(
 
     const violations: string[] = [];
     await validate(
-        {
-            name: "test-resource",
-            props,
-            provider: resourceProvider,
-            type,
-            urn: `urn:pulumi:dev::test::${type}::test-resource`,
-        } as ResourceValidationArgs,
+        resourceValidationArgs({ name: "test-resource", props, provider: resourceProvider, type }),
         (message: string) => violations.push(message),
     );
     return violations;

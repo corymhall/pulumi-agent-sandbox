@@ -1,5 +1,6 @@
 import type { ResourceValidationArgs, ResourceValidationPolicy } from "@pulumi/policy";
 
+import type { ConfiguredRemediationPolicy, ConfiguredValidationArgs } from "../configuredValidation";
 import { readOptionalProperty } from "../readProperty";
 import { boundedIamResourceTypes, isIamResourceType } from "./resourceTypes";
 
@@ -90,15 +91,15 @@ const identityFieldsByResourceType: Readonly<Record<string, IdentityFields>> = {
 /**
  * Reads trusted bounded-IAM configuration for the current policy evaluation.
  */
-function getConfig(args: ResourceValidationArgs): BoundedIamConfig {
-    return args.getConfig<BoundedIamConfig>();
+function getConfig(args: ConfiguredValidationArgs<BoundedIamConfig>): BoundedIamConfig {
+    return args.getConfig();
 }
 
 /**
  * Requires at least one configured property and validates each value against a trusted prefix.
  */
 function validateOneConfiguredPrefix(
-    args: ResourceValidationArgs,
+    args: Pick<ResourceValidationArgs, "type" | "props">,
     propertyNames: readonly string[],
     expectedPrefix: string,
     description: string,
@@ -126,7 +127,7 @@ function validateOneConfiguredPrefix(
  * Prevents policies and Batch instance profiles from targeting roles outside the sandbox naming scope.
  */
 function validateRoleTargets(
-    args: ResourceValidationArgs,
+    args: Pick<ResourceValidationArgs, "type" | "props">,
     fields: IdentityFields,
     namePrefix: string,
     reportViolation: (message: string) => void,
@@ -163,7 +164,7 @@ function validateRoleTargets(
 /**
  * `IAM-002` remediates role boundaries and validates bounded IAM identities and targets.
  */
-export const requireBoundedIamResources: ResourceValidationPolicy = {
+export const requireBoundedIamResources: ConfiguredRemediationPolicy<BoundedIamConfig> = {
     name: "iam-002-require-bounded-iam-resources",
     description: "IAM resources must use sandbox identities and the trusted permissions boundary.",
     enforcementLevel: "remediate",
@@ -179,7 +180,7 @@ export const requireBoundedIamResources: ResourceValidationPolicy = {
     /**
      * Attaches the configured boundary to each identity type that supports one.
      */
-    remediateResource: (args) => {
+    remediateResource: (args: ConfiguredValidationArgs<BoundedIamConfig>) => {
         if (!boundaryResourceTypes.has(args.type)) {
             return;
         }
@@ -193,7 +194,7 @@ export const requireBoundedIamResources: ResourceValidationPolicy = {
     /**
      * Validates naming scope, boundary, and attachment targets for gate-approved IAM types.
      */
-    validateResource: (args, reportViolation) => {
+    validateResource: (args: ConfiguredValidationArgs<BoundedIamConfig>, reportViolation) => {
         if (!isIamResourceType(args.type)) {
             return;
         }
@@ -222,4 +223,4 @@ export const requireBoundedIamResources: ResourceValidationPolicy = {
         }
         validateRoleTargets(args, fields, config.iamNamePrefix, reportViolation);
     },
-};
+} satisfies ResourceValidationPolicy;

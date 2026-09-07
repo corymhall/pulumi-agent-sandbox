@@ -1,8 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import type { ResourceValidationArgs } from "@pulumi/policy";
-
+import { configuredValidationArgs } from "../testing/resourceValidation";
 import { restrictIamRoleTrust } from "./restrictIamRoleTrust";
 
 /**
@@ -21,16 +20,7 @@ async function violations(type: string, props: Record<string, unknown>): Promise
         throw new TypeError("IAM-012 must define one resource validation function.");
     }
     const result: string[] = [];
-    await validate(
-        {
-            type,
-            name: "test",
-            props,
-            urn: `urn:test::${type}`,
-            getConfig: () => config,
-        } as ResourceValidationArgs,
-        (message) => result.push(message),
-    );
+    await validate(configuredValidationArgs({ type, props }, config), (message) => result.push(message));
     return result;
 }
 
@@ -107,6 +97,39 @@ void test("IAM-012 fails closed for missing and malformed trust policies", async
     );
 });
 
+void test("IAM-012 rejects empty or multiple principal entries", async () => {
+    for (const Principal of [{}, { Service: [] }, { Service: "lambda.amazonaws.com", AWS: "*" }]) {
+        assert.deepEqual(
+            await violations("aws-native:iam:Role", {
+                assumeRolePolicyDocument: {
+                    Statement: { Effect: "Allow", Action: "sts:AssumeRole", Principal },
+                },
+            }),
+            [
+                "IAM-012: Resource type 'aws-native:iam:Role' must trust only approved AWS services in its role trust policy.",
+            ],
+        );
+    }
+});
+
 void test("IAM-012 ignores resources without role trust policies", async () => {
     assert.deepEqual(await violations("aws:s3/bucket:Bucket", {}), []);
+});
+
+void test("IAM-012 propagates an unknown nested service principal", async () => {
+    const unknown = new Error("unknown service principal");
+    const principal = Object.defineProperty({}, "Service", {
+        enumerable: true,
+        get: () => {
+            throw unknown;
+        },
+    });
+    await assert.rejects(
+        violations("aws-native:iam:Role", {
+            assumeRolePolicyDocument: {
+                Statement: { Effect: "Allow", Action: "sts:AssumeRole", Principal: principal },
+            },
+        }),
+        (error: unknown) => error === unknown,
+    );
 });

@@ -1,8 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import type { ResourceValidationArgs } from "@pulumi/policy";
-
+import { resourceValidationArgs } from "../testing/resourceValidation";
 import { denyCustomAwsServiceEndpoints } from "./denyCustomAwsServiceEndpoints";
 
 /**
@@ -15,14 +14,8 @@ async function getViolations(type: string, props: Record<string, unknown>): Prom
     }
 
     const violations: string[] = [];
-    await validate(
-        {
-            name: "test-provider",
-            props,
-            type,
-            urn: `urn:pulumi:dev::test::${type}::test-provider`,
-        } as ResourceValidationArgs,
-        (message: string) => violations.push(message),
+    await validate(resourceValidationArgs({ name: "test-provider", props, type }), (message: string) =>
+        violations.push(message),
     );
     return violations;
 }
@@ -47,7 +40,7 @@ void test("TARGET-004 blocks custom endpoints for each AWS provider", async () =
         assert.deepEqual(violations, [
             "TARGET-004: Provider 'test-provider' must not configure custom endpoint property 'endpoints'.",
         ]);
-        assert.doesNotMatch(violations[0], /localhost|4566/);
+        assert.doesNotMatch(violations.join("\n"), /localhost|4566/);
     }
 });
 
