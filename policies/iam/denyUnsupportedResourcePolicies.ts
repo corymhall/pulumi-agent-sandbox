@@ -140,6 +140,8 @@ export const denyUnsupportedResourcePolicies: ResourceValidationPolicy = {
     description: "Resource-policy grants must use a supported service integration.",
     enforcementLevel: "mandatory",
     severity: "critical",
+    remediationSteps:
+        "Remove unsupported resource-policy principal grants and redrive policies, or replace them with a supported bounded integration (`INTEGRATION-001` S3-to-Lambda, `INTEGRATION-002` EventBridge-to-Lambda, or `INTEGRATION-003` SNS-to-SQS).",
     /**
      * Rejects unsupported Lambda principals and other explicit resource-policy grants.
      */

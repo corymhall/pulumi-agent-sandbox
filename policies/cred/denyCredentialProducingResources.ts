@@ -52,6 +52,8 @@ export const denyCredentialProducingResources: ResourceValidationPolicy = {
     description: "Allowed resource types must not enable credential-producing input forms.",
     enforcementLevel: "mandatory",
     severity: "critical",
+    remediationSteps:
+        "Disable `generateSecret` on Cognito user pool clients, disable `getPasswordData` on EC2 instances, and provide `publicKeyMaterial` on AWS Native EC2 key pairs instead of generating private key material.",
     /**
      * Reports unsafe conditional credential-producing forms.
      */

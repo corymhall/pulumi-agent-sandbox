@@ -33,6 +33,8 @@ export const requireEnvironmentAwsCredentials: ResourceValidationPolicy = {
     description: "AWS providers must use credentials supplied through the process environment.",
     enforcementLevel: "mandatory",
     severity: "critical",
+    remediationSteps:
+        "Remove static keys, tokens, profiles, shared credential/config files, assume-role, and metadata endpoint properties from AWS provider inputs so credentials come exclusively from the trusted runner environment.",
     /**
      * Reports configured authentication inputs on supported provider resources.
      */

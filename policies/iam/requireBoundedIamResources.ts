@@ -258,6 +258,8 @@ export const requireBoundedIamResources: ConfiguredRemediationPolicy<BoundedIamC
     description: "IAM resources must use the trusted permissions boundary and allowed identity targets.",
     enforcementLevel: "remediate",
     severity: "critical",
+    remediationSteps:
+        "Attach the configured `permissionsBoundaryArn`, keep IAM names and paths within any configured `iamNamePrefix`/`iamPathPrefix`, avoid colliding with the boundary policy name, and target only allowed same-stack sandbox roles.",
     configSchema: {
         properties: {
             iamNamePrefix: { type: "string", minLength: 1 },

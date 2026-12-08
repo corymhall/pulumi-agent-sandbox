@@ -17,6 +17,8 @@ export const restrictResourceTypes: ResourceValidationPolicy = {
     description: "Every managed resource type must be explicitly reviewed and allowlisted.",
     enforcementLevel: "mandatory",
     severity: "critical",
+    remediationSteps:
+        "Use a resource type from `policies/resource/approvedResourceTypes.ts`. If an unreviewed type is needed, stop and ask a human reviewer to review and allowlist it; do not request allowlisting for permanently denied resource types.",
     /**
      * Denies unreviewed resource types and permanently denied resource types.
      */

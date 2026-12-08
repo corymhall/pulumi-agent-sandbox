@@ -214,6 +214,9 @@ Record reviewed allowlist entries and required policies in `policies/resource/ap
 8. Do not add runtime modes or configuration that can enable a source-denied resource type.
 9. For a security-critical property that can be unknown during preview, let the Policy SDK unknown-value error propagate. Do not report a mandatory violation solely because the preview value is unknown. Unit tests must verify that policy code does not catch the error or treat the value as absent or invalid.
 10. Use resource validation for checks on one resource. Use stack validation when a rule must prove a same-stack dependency, and keep independent per-resource checks where possible.
+11. Keep mandatory runner-supplied settings in `configSchema.required` without defaults so missing configuration fails closed. Never list an optional setting that has a `default` in `required`, because `pulumi policy validate-config` and `enable --config` reject config files that omit required keys before applying defaults. Treat published policy names and config keys as breaking contracts because the engine silently ignores unknown keys.
+12. Evaluate property-limit rules (such as `COST-*`) using AWS's effective provider default rather than bare property omission (for example, Lambda `timeout` defaults to 3s while omitted CloudWatch `retentionInDays` means never expire), and normalize stringified booleans or single-element lists that non-TypeScript Pulumi SDKs or bridged schemas can deliver.
+13. If configuration introduces wildcard exemptions or allowlists, escape regex metacharacters, anchor the full value, collapse repeated wildcards, and fail closed on invalid patterns or non-array config values.
 
 # Proposed implementation order
 

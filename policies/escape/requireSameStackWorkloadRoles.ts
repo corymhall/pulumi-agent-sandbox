@@ -488,6 +488,8 @@ export const requireSameStackWorkloadRoles: StackValidationPolicy = {
     description: "Workload service roles must be bounded IAM resources declared in the same stack.",
     enforcementLevel: "mandatory",
     severity: "critical",
+    remediationSteps:
+        "Declare the IAM role or instance profile in the same Pulumi stack and reference its Pulumi output (`role.arn`, `role.name`, `instanceProfile.arn`, or `instanceProfile.name`) directly instead of passing a literal ARN/name or an external role.",
     /**
      * Validates each supported workload, service, instance-profile, and IAM attachment relationship.
      * Unknown preview values defer cleanly after reporting all known violations in the stack.

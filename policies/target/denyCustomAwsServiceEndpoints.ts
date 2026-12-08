@@ -18,6 +18,8 @@ export const denyCustomAwsServiceEndpoints: ResourceValidationPolicy = {
     description: "AWS providers must use standard AWS service endpoints.",
     enforcementLevel: "mandatory",
     severity: "critical",
+    remediationSteps:
+        "Remove custom `endpoints`, proxy (`httpProxy`, `httpsProxy`, `noProxy`), `customCaBundle`, and `insecure` overrides from `aws` and `aws-native` provider configurations.",
     /**
      * Reports configured endpoint override inputs on supported provider resources.
      */

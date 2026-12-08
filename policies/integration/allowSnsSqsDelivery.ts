@@ -132,6 +132,8 @@ export const allowSnsSqsDelivery: ConfiguredValidationPolicy<IntegrationConfig> 
     description: "SQS resource policies must grant only bounded SNS delivery.",
     enforcementLevel: "mandatory",
     severity: "critical",
+    remediationSteps:
+        'Ensure each `Allow` statement in the SQS queue policy grants only `Principal: { Service: "sns.amazonaws.com" }`, `Action: "sqs:SendMessage"`, the sandbox queue ARN, and `ArnEquals`/`StringEquals` conditions scoping `aws:SourceArn` (sandbox topic ARN) and `aws:SourceAccount` (`sandboxAccountId`).',
     configSchema: integrationConfigSchema,
     /**
      * Validates each supported inline or separate SQS resource policy.

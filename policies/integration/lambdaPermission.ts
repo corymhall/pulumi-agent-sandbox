@@ -34,6 +34,10 @@ export interface LambdaInvocationPolicySpec {
      */
     readonly principal: string;
     /**
+     * Actionable guidance displayed when this policy reports a violation.
+     */
+    readonly remediationSteps: string;
+    /**
      * Stable rule identifier used in violations.
      */
     readonly ruleId: string;
@@ -54,6 +58,7 @@ export function createLambdaInvocationPolicy(
         description: spec.description,
         enforcementLevel: "mandatory",
         severity: "critical",
+        remediationSteps: spec.remediationSteps,
         configSchema: integrationConfigSchema,
         /**
          * Validates one Lambda permission when its principal selects this integration.

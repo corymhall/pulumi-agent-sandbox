@@ -50,6 +50,8 @@ export const restrictResourcePackages: ResourceValidationPolicy = {
     description: "Resources must use an approved Pulumi package.",
     enforcementLevel: "mandatory",
     severity: "critical",
+    remediationSteps:
+        "Use only approved Pulumi AWS packages (`aws`, `awsx`, or `aws-native`). Remove resources from unapproved or dynamic provider packages.",
     /**
      * Reports malformed tokens and resources outside the package allowlist.
      */

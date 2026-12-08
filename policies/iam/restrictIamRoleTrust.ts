@@ -24,6 +24,8 @@ export const restrictIamRoleTrust: ConfiguredValidationPolicy<ServiceTrustConfig
     description: "IAM role trust policies must use approved AWS service principals.",
     enforcementLevel: "mandatory",
     severity: "critical",
+    remediationSteps:
+        'For each `Allow` statement in the IAM role trust policy, use `Action: "sts:AssumeRole"` and one or more configured AWS service principals without negated fields (`NotAction`, `NotPrincipal`, `NotResource`) or AWS/federated principals; explicit `Deny` statements may remain.',
     configSchema: { properties: { ...serviceTrustConfigSchemaProperties } },
     /**
      * Locates each supported role trust policy and validates its principals.

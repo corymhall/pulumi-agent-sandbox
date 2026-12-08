@@ -31,11 +31,15 @@ npm run format
 npm run lint:fix
 ```
 
-Oxlint type checking is experimental. The build continues to use TypeScript because it must emit JavaScript and declarations in `bin/`:
+Oxlint type checking is experimental. The build continues to use TypeScript because it must emit JavaScript and declarations in `bin/`, and `build:pack` bundles a zero-runtime-dependency self-contained policy pack in `dist/`:
 
 ```sh
-npm run build
+npm run build        # Compile TypeScript to bin/.
+npm run build:pack   # Bundle dist/index.js, THIRD_PARTY_NOTICES.md, and launcher.
+npm run test:smoke   # Offline-install dist/ and exercise Analyzer RPCs over gRPC.
 ```
+
+`npm test` runs `check`, `test:unit`, `build:pack`, and `test:smoke`.
 
 ### TypeScript standards
 
@@ -79,11 +83,12 @@ To approve a new resource type after reviewing its IAM roles, resource policies,
 
 ## Local use
 
-From a Pulumi project, run a preview with this policy pack:
+Build the self-contained pack and run a preview from a Pulumi project (pointing `--policy-pack` at `dist/` avoids runtime `npm install` fetches and ships zero external dependencies):
 
 ```sh
+npm run build:pack
 pulumi preview \
-  --policy-pack /path/to/pulumi-agent-sandbox-policy \
+  --policy-pack /path/to/pulumi-agent-sandbox-policy/dist \
   --policy-pack-config /path/to/policy-config.json
 ```
 
@@ -115,8 +120,9 @@ Policy configuration is keyed by policy name. Integration configuration must be 
 }
 ```
 
-To publish a version to Pulumi Cloud, update `version` in `package.json`, then run:
+To publish a self-contained version to Pulumi Cloud, update `version` in `package.json`, build `dist/`, and publish from `dist/`:
 
 ```sh
-pulumi policy publish <organization>
+npm run build:pack
+(cd dist && pulumi policy publish <organization>)
 ```

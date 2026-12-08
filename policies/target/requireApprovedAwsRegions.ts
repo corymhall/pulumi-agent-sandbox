@@ -51,6 +51,7 @@ export const requireApprovedAwsRegions: ResourceValidationPolicy = {
     description: "AWS resources must use an approved provider and resource Region.",
     enforcementLevel: "mandatory",
     severity: "critical",
+    remediationSteps: `Configure AWS providers, resource \`region\` overrides, and DynamoDB replica/witness Regions to use an approved Region (${approvedAwsRegionList}).`,
     /**
      * Validates provider association, provider Region, and resource-level Region overrides.
      */
