@@ -10,6 +10,7 @@ import { isIamResourceType } from "./resourceTypes";
  * Property names that can hold a resource policy or a provider policy wrapper.
  */
 const resourcePolicyPropertyNames: ReadonlySet<string> = new Set([
+    "accessPolicies",
     "accessPolicy",
     "deliveryDestinationPolicy",
     "destinationPolicy",
@@ -19,9 +20,23 @@ const resourcePolicyPropertyNames: ReadonlySet<string> = new Set([
     "policy",
     "policyDocument",
     "repositoryPolicy",
+    "repositoryPolicyText",
     "resourcePolicy",
+    "resourcePolicyDocument",
     "s3AccessPolicy",
 ]);
+
+/**
+ * Resource types whose `policy` input is a non-IAM JSON configuration (not an IAM policy document).
+ */
+const nonIamPolicyResourceTypes: ReadonlySet<string> = new Set(["aws:ecr/lifecyclePolicy:LifecyclePolicy"]);
+
+/**
+ * Nested property containers that can hold an optional resource policy without requiring one.
+ */
+const nestedPolicyContainersByResourceType: Readonly<Record<string, readonly string[]>> = {
+    "aws-native:dynamodb:Table": ["streamSpecification"],
+};
 
 /**
  * Lambda service principals owned by specific integration policies.
@@ -64,12 +79,27 @@ function inspectPolicyProperties(
     seen.add(value);
 
     let found = false;
-    const entries: ReadonlyArray<readonly [string, unknown]> = Array.isArray(value)
-        ? value.map((item, index) => [String(index), item] as const)
-        : Object.keys(value).map((key) => [key, value[key]] as const);
+    if (Array.isArray(value)) {
+        for (let index = 0; index < value.length; index += 1) {
+            const child: unknown = value[index];
+            if (child === undefined) {
+                continue;
+            }
+            const childPath = propertyPath ? `${propertyPath}.${index}` : String(index);
+            if (inspectPolicyProperties(args, child, childPath, reportViolation, seen)) {
+                found = true;
+            }
+        }
+        return found;
+    }
 
-    for (const [key, child] of entries) {
-        if (!resourcePolicyPropertyNames.has(key) || child === undefined) {
+    for (const key of Object.keys(value)) {
+        if (!resourcePolicyPropertyNames.has(key)) {
+            continue;
+        }
+        // Filter by key before reading value[key] so unknown unrelated properties do not throw during preview.
+        const child = value[key];
+        if (child === undefined) {
             continue;
         }
         const childPath = propertyPath ? `${propertyPath}.${key}` : key;
@@ -114,7 +144,11 @@ export const denyUnsupportedResourcePolicies: ResourceValidationPolicy = {
      * Rejects unsupported Lambda principals and other explicit resource-policy grants.
      */
     validateResource: (args, reportViolation) => {
-        if (isIamResourceType(args.type) || kmsKeyResourceTypes.has(args.type)) {
+        if (
+            isIamResourceType(args.type) ||
+            kmsKeyResourceTypes.has(args.type) ||
+            nonIamPolicyResourceTypes.has(args.type)
+        ) {
             return;
         }
         if (sqsQueueResourceTypes.has(args.type)) {
@@ -138,5 +172,13 @@ export const denyUnsupportedResourcePolicies: ResourceValidationPolicy = {
             return;
         }
         inspectPolicyProperties(args, args.props, "", reportViolation, new WeakSet());
+        const nestedContainers = nestedPolicyContainersByResourceType[args.type] ?? [];
+        const seen = new WeakSet<object>();
+        for (const containerKey of nestedContainers) {
+            const container = readOptionalProperty(args.props, containerKey);
+            if (container !== undefined) {
+                inspectPolicyProperties(args, container, containerKey, reportViolation, seen);
+            }
+        }
     },
 };

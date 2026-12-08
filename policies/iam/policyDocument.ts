@@ -90,6 +90,20 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
+ * Rejects objects that define multiple keys differing only by letter case.
+ */
+function assertUniqueCaseInsensitiveKeys(record: Readonly<Record<string, unknown>>, context: string): void {
+    const seen = new Set<string>();
+    for (const key of Object.keys(record)) {
+        const lower = key.toLowerCase();
+        if (seen.has(lower)) {
+            throw new PolicyDocumentError(`${context} contains duplicate case-variant key '${key}'`);
+        }
+        seen.add(lower);
+    }
+}
+
+/**
  * Reads an IAM JSON property without requiring a specific key case.
  */
 function getCaseInsensitive(record: Readonly<Record<string, unknown>>, propertyName: string): unknown {
@@ -97,6 +111,33 @@ function getCaseInsensitive(record: Readonly<Record<string, unknown>>, propertyN
     return key === undefined ? undefined : record[key];
 }
 
+/**
+ * Normalizes an IAM condition scalar or array of scalars into strings and rejects unsupported forms.
+ */
+function normalizeConditionValues(value: unknown, description: string): readonly string[] | undefined {
+    if (value === undefined) {
+        return undefined;
+    }
+    if (
+        typeof value === "string" ||
+        typeof value === "boolean" ||
+        (typeof value === "number" && Number.isFinite(value))
+    ) {
+        return [String(value)];
+    }
+    if (
+        Array.isArray(value) &&
+        value.every(
+            (item) =>
+                typeof item === "string" ||
+                typeof item === "boolean" ||
+                (typeof item === "number" && Number.isFinite(item)),
+        )
+    ) {
+        return value.map((item) => String(item));
+    }
+    throw new PolicyDocumentError(`${description} must be a string, boolean, finite number, or array of those values`);
+}
 /**
  * Normalizes one IAM string or string array and rejects other forms.
  */
@@ -123,6 +164,7 @@ function normalizePrincipal(value: unknown): PolicyPrincipal | undefined {
     if (!isRecord(value)) {
         throw new PolicyDocumentError("Principal must be a string or an object");
     }
+    assertUniqueCaseInsensitiveKeys(value, "Principal");
 
     return Object.fromEntries(
         Object.entries(value).map(([principalType, principals]) => [
@@ -142,18 +184,20 @@ function normalizeCondition(value: unknown): PolicyCondition | undefined {
     if (!isRecord(value)) {
         throw new PolicyDocumentError("Condition must be an object");
     }
+    assertUniqueCaseInsensitiveKeys(value, "Condition");
 
     return Object.fromEntries(
         Object.entries(value).map(([operator, conditionValue]) => {
             if (!isRecord(conditionValue)) {
                 throw new PolicyDocumentError(`Condition operator '${operator}' must contain an object`);
             }
+            assertUniqueCaseInsensitiveKeys(conditionValue, `Condition operator '${operator}'`);
             return [
                 operator.toLowerCase(),
                 Object.fromEntries(
                     Object.entries(conditionValue).map(([conditionKey, values]) => [
                         conditionKey.toLowerCase(),
-                        normalizeStringArray(values, `Condition '${conditionKey}'`) ?? [],
+                        normalizeConditionValues(values, `Condition '${conditionKey}'`) ?? [],
                     ]),
                 ),
             ];
@@ -168,6 +212,7 @@ function normalizeStatement(value: unknown): PolicyStatement {
     if (!isRecord(value)) {
         throw new PolicyDocumentError("Statement must be an object");
     }
+    assertUniqueCaseInsensitiveKeys(value, "Statement");
 
     const effect = getCaseInsensitive(value, "Effect");
     if (effect !== undefined && typeof effect !== "string") {
@@ -202,6 +247,7 @@ export function normalizePolicyDocument(document: unknown): PolicyDocument {
     if (!isRecord(value)) {
         throw new PolicyDocumentError("Policy document must be an object");
     }
+    assertUniqueCaseInsensitiveKeys(value, "Policy document");
 
     const statementValue = getCaseInsensitive(value, "Statement");
     if (statementValue === undefined) {
@@ -212,11 +258,13 @@ export function normalizePolicyDocument(document: unknown): PolicyDocument {
 }
 
 /**
- * Returns whether an Allow statement contains a principal grant.
+ * Returns whether an Allow statement contains a principal or `NotPrincipal` grant.
  */
 export function hasAllowPrincipal(document: PolicyDocument): boolean {
     return document.statements.some(
-        (statement) => statement.effect?.toLowerCase() === "allow" && statement.principal !== undefined,
+        (statement) =>
+            statement.effect?.toLowerCase() === "allow" &&
+            (statement.principal !== undefined || statement.hasNotPrincipal),
     );
 }
 

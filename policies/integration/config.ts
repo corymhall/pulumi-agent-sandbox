@@ -1,7 +1,7 @@
 import type { PolicyConfigSchema } from "@pulumi/policy";
 
 import type { ConfiguredValidationArgs } from "../configuredValidation";
-import { primaryAwsRegion } from "../target/requireApprovedAwsRegions";
+import { approvedAwsRegions } from "../target/requireApprovedAwsRegions";
 
 /**
  * Trusted account and naming scope for supported service integrations.
@@ -36,6 +36,11 @@ function escapeRegExp(value: string): string {
 }
 
 /**
+ * Alternation pattern of all approved sandbox AWS Regions.
+ */
+const approvedRegionPattern = `(?:${approvedAwsRegions.map(escapeRegExp).join("|")})`;
+
+/**
  * Reads trusted integration configuration for one policy evaluation.
  */
 export function getIntegrationConfig(args: ConfiguredValidationArgs<IntegrationConfig>): IntegrationConfig {
@@ -43,32 +48,34 @@ export function getIntegrationConfig(args: ConfiguredValidationArgs<IntegrationC
 }
 
 /**
- * Returns whether a function name or ARN belongs to the sandbox naming scope.
+ * Returns whether a function name or ARN belongs to the sandbox naming scope without wildcards.
  */
 export function isSandboxLambdaFunction(value: unknown, config: IntegrationConfig): boolean {
     if (typeof value !== "string") {
         return false;
     }
-    if (value.startsWith(config.sandboxNamePrefix)) {
+    const prefix = escapeRegExp(config.sandboxNamePrefix);
+    if (new RegExp(`^${prefix}[^:*?]*(?::[^:*?]+)?$`).test(value)) {
         return true;
     }
     const account = escapeRegExp(config.sandboxAccountId);
-    const prefix = escapeRegExp(config.sandboxNamePrefix);
-    return new RegExp(`^arn:aws:lambda:${primaryAwsRegion}:${account}:function:${prefix}[^:]*(:[^:]+)?$`).test(value);
+    return new RegExp(
+        `^arn:aws:lambda:${approvedRegionPattern}:${account}:function:${prefix}[^:*?]*(?::[^:*?]+)?$`,
+    ).test(value);
 }
 
 /**
- * Returns whether an ARN identifies a sandbox S3 bucket.
+ * Returns whether an ARN identifies a concrete sandbox S3 bucket without wildcards.
  */
 export function isSandboxS3BucketArn(value: unknown, config: IntegrationConfig): boolean {
     if (typeof value !== "string") {
         return false;
     }
-    return new RegExp(`^arn:aws:s3:::${escapeRegExp(config.sandboxNamePrefix)}[^/]*$`).test(value);
+    return new RegExp(`^arn:aws:s3:::${escapeRegExp(config.sandboxNamePrefix)}[^/*?]*$`).test(value);
 }
 
 /**
- * Returns whether an ARN identifies a sandbox EventBridge rule.
+ * Returns whether an ARN identifies a concrete sandbox EventBridge rule without wildcards.
  */
 export function isSandboxEventRuleArn(value: unknown, config: IntegrationConfig): boolean {
     if (typeof value !== "string") {
@@ -76,29 +83,31 @@ export function isSandboxEventRuleArn(value: unknown, config: IntegrationConfig)
     }
     const account = escapeRegExp(config.sandboxAccountId);
     const prefix = escapeRegExp(config.sandboxNamePrefix);
-    return new RegExp(`^arn:aws:events:${primaryAwsRegion}:${account}:rule/(?:[^/]+/)?${prefix}[^/]*$`).test(value);
+    return new RegExp(`^arn:aws:events:${approvedRegionPattern}:${account}:rule/(?:[^/*?]+/)?${prefix}[^/*?]*$`).test(
+        value,
+    );
 }
 
 /**
- * Returns whether an ARN identifies a sandbox SNS topic.
+ * Returns whether an ARN identifies a concrete sandbox SNS topic without wildcards.
  */
 export function isSandboxSnsTopicArn(value: string, config: IntegrationConfig): boolean {
     const account = escapeRegExp(config.sandboxAccountId);
     const prefix = escapeRegExp(config.sandboxNamePrefix);
-    return new RegExp(`^arn:aws:sns:${primaryAwsRegion}:${account}:${prefix}[^:]*$`).test(value);
+    return new RegExp(`^arn:aws:sns:${approvedRegionPattern}:${account}:${prefix}[^:*?]*$`).test(value);
 }
 
 /**
- * Returns whether an ARN identifies a sandbox SQS queue.
+ * Returns whether an ARN identifies a concrete sandbox SQS queue without wildcards.
  */
 export function isSandboxSqsQueueArn(value: string, config: IntegrationConfig): boolean {
     const account = escapeRegExp(config.sandboxAccountId);
     const prefix = escapeRegExp(config.sandboxNamePrefix);
-    return new RegExp(`^arn:aws:sqs:${primaryAwsRegion}:${account}:${prefix}[^:]*$`).test(value);
+    return new RegExp(`^arn:aws:sqs:${approvedRegionPattern}:${account}:${prefix}[^:*?]*$`).test(value);
 }
 
 /**
- * Returns whether a queue URL identifies a sandbox SQS queue.
+ * Returns whether a queue URL identifies a concrete sandbox SQS queue without wildcards.
  */
 export function isSandboxSqsQueueUrl(value: unknown, config: IntegrationConfig): boolean {
     if (typeof value !== "string") {
@@ -106,5 +115,7 @@ export function isSandboxSqsQueueUrl(value: unknown, config: IntegrationConfig):
     }
     const account = escapeRegExp(config.sandboxAccountId);
     const prefix = escapeRegExp(config.sandboxNamePrefix);
-    return new RegExp(`^https://sqs\\.${primaryAwsRegion}\\.amazonaws\\.com/${account}/${prefix}[^/]*$`).test(value);
+    return new RegExp(`^https://sqs\\.${approvedRegionPattern}\\.amazonaws\\.com/${account}/${prefix}[^/*?]*$`).test(
+        value,
+    );
 }

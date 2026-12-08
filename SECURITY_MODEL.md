@@ -6,7 +6,7 @@ Developers often have broad access to sandbox AWS accounts. This access helps de
 
 The risk changes when a developer uses an AI agent. Giving the agent the developer's AWS credentials extends that trust to the agent, its tools, its dependencies, and the code that it generates. An agent can make mistakes, follow malicious instructions, or request resources that continue to operate after the agent session ends.
 
-The goal is not to remove the ability to provision infrastructure. The goal is to let agents create useful infrastructure while preventing two outcomes:
+The goal is to let agents create useful infrastructure while preventing two outcomes:
 
 - durable AWS access that can leave the sandbox; and
 - unexpectedly high or continuing cost.
@@ -42,9 +42,9 @@ Developers use a separate administrator role. This lets a trusted developer insp
 
 ### Separate sandbox accounts
 
-Agents must operate only in dedicated sandbox AWS accounts. These accounts must not contain sensitive resources or private connectivity to production, corporate, or other protected networks.
+Agents should operate only in dedicated or isolated sandbox AWS accounts that contain no sensitive data or private connectivity to production, corporate, or other protected networks.
 
-This separation is necessary because agents can create arbitrary workloads. Workload code, workload data, and temporary workload credentials can become public or leave the account. The system accepts this behavior. Account isolation prevents it from exposing protected resources or networks.
+This separation is necessary because agents can create arbitrary workloads. Workload code, workload data, and temporary workload credentials can become public or leave the account. The system accepts this behavior. Account isolation prevents it from exposing protected resources or networks. When a sandbox account is shared with other developers who create unbounded resources, scoping agent-managed IAM roles, managed policies, and instance profiles to a dedicated IAM path (`/sandbox-agent/*`) prevents IAM privilege escalation and `iam:PassRole` abuse against other IAM roles, and denying `sts:AssumeRole` blocks role chaining. However, broad non-IAM permissions inside the boundary (such as updating an existing Lambda function or running SSM/ECS commands) can still modify or invoke pre-existing coworker workloads under their already-attached roles without calling `iam:PassRole`. Move to a dedicated sandbox AWS account when full isolation from other workloads is required.
 
 ### Separate developer and agent roles
 
@@ -52,13 +52,20 @@ Developers and agents must use different IAM roles. The agent sandbox must not h
 
 This separation lets AWS guardrails restrict all sandbox identities except explicitly approved developer roles. It also prevents an agent from bypassing its restrictions by using the developer's trusted access.
 
-### Service control policies
+### Service control policies and self-perpetuating boundaries
 
-The sandbox account should have service control policies that deny restricted actions for every principal except approved developer roles. The SCP is attached to the account or one of its parent organizational units. Principal conditions identify the developer roles that are exempt from a deny statement.
+When AWS Organizations SCPs are available, attach SCPs to the sandbox account or parent OU to deny restricted actions for every principal except approved developer roles.
 
-This design restricts the agent provisioner role, agent-created workload roles, and unexpected new roles by default. Restricting only the provisioner role is insufficient because a deployed Lambda function, container, or virtual machine uses its own workload role.
+When SCPs cannot be created (for example, in a shared developer sandbox account), attach a **two-boundary architecture** instead:
 
-SCPs do not restrict external principals, service-linked roles, or identities in the AWS Organizations management account. Other controls must cover these cases when they can cause one of the outcomes in this model.
+- Attach a **provisioner permissions boundary** directly to the agent provisioner role. Inside that policy:
+    - Scope IAM role, managed-policy, and instance-profile creations and mutations strictly to an agent-owned IAM path (for example `arn:aws:iam::<account-id>:{role,policy,instance-profile}/sandbox-agent/*`).
+    - Require `iam:PermissionsBoundary` equal to the separate **workload permissions boundary** ARN on `iam:CreateRole`, `iam:PutRolePermissionsBoundary`, and role policy attachment/inline-policy operations.
+    - Because `iam:PassRole` does not support `iam:PermissionsBoundary` or reliable `aws:ResourceTag` conditions, scope `iam:PassRole`, `iam:UpdateAssumeRolePolicy`, and role/instance-profile mutations directly by resource ARN to `/sandbox-agent/*`. This structurally prevents passing or modifying pre-existing coworker roles outside `/sandbox-agent/`.
+    - Restrict `iam:CreateServiceLinkedRole` by `iam:AWSServiceName`, deny modifications to both boundary policies, and deny protected control-plane roles (human admin, SSO, Control Tower, bootstrap, and provisioner roles), `sts:AssumeRole`/federation, durable credentials, commercial commitments/Marketplace, irreversible locks (including S3 Object Lock Compliance retention), audit-trail/security-tool disabling, network-escape links, and unapproved Regions (`aws:RequestedRegion` + `s3:LocationConstraint`).
+- Attach a stricter **workload permissions boundary** to every agent-created role. It inherits the same service, commitment, lock, STS, and Region guardrails while denying all `iam:*` write actions so compromised workloads cannot mint or modify roles.
+
+Neither SCPs nor permissions boundaries restrict external principals or AWS service-linked roles. Note that SCPs do not apply to identities inside the AWS Organizations management account, whereas an IAM permissions boundary attached to a role still restricts that role even inside the management account. Other controls must cover those cases when they can cause one of the outcomes in this model.
 
 ### Resource control policies
 
@@ -78,7 +85,7 @@ A permissions boundary is effective only when the system also prevents bypass. T
 - create or modify a role that is exempt from the boundary; or
 - assume a trusted developer or control-plane role.
 
-SCPs and IAM permissions provide the AWS authorization controls. This policy pack checks that declared workload roles use the trusted boundary and that workloads refer to those bounded roles.
+AWS IAM controls (a two-boundary split with `/sandbox-agent/*` path-scoped `iam:PassRole`, or SCPs where available) provide the hard AWS authorization enforcement. This policy pack attaches the trusted workload boundary and optional `/sandbox-agent/` IAM path prefix to declared IAM resources during remediation, validates path/prefix and collision constraints, and checks that workloads refer to those same-stack bounded roles.
 
 ### Mandatory Pulumi policy
 

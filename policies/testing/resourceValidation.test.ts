@@ -1,7 +1,15 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import { configuredValidationArgs, resourceValidationArgs } from "./resourceValidation";
+import { isPropertyRecord } from "../readProperty";
+import {
+    configuredValidationArgs,
+    PreviewUnknownError,
+    resourceValidationArgs,
+    unknownCheckingProxy,
+    unknownPreviewValue,
+    unwrapProxyTarget,
+} from "./resourceValidation";
 
 void test("resource validation fixtures supply SDK fields without reading raw properties", () => {
     const unknown = new Error("unknown preview value");
@@ -46,4 +54,35 @@ void test("configured validation fixtures preserve the supplied configuration co
     assert.equal(args.getConfig().sandboxAccountId, "123456789012");
     assert.equal(args.provider, provider);
     assert.deepEqual(args.props, {});
+});
+
+void test("unknownCheckingProxy throws lazily, allows writes without reading siblings, and unwraps", () => {
+    const raw: Record<string, unknown> = {
+        name: "sandbox-role",
+        tags: unknownPreviewValue,
+        nested: { items: ["known", unknownPreviewValue] },
+    };
+    const proxy = unknownCheckingProxy(raw);
+
+    assert.equal(proxy.name, "sandbox-role");
+    assert.throws(() => proxy.tags, PreviewUnknownError);
+
+    proxy.permissionsBoundary = "arn:aws:iam::123456789012:policy/sandbox-boundary";
+    const unwrapped = unwrapProxyTarget(proxy);
+    assert.equal(unwrapped, raw);
+    assert.equal(unwrapped.permissionsBoundary, "arn:aws:iam::123456789012:policy/sandbox-boundary");
+    assert.equal(unwrapped.tags, unknownPreviewValue);
+
+    const nested = proxy.nested;
+    assert.ok(isPropertyRecord(nested));
+    const items = nested.items;
+    assert.ok(Array.isArray(items));
+    assert.equal(items[0], "known");
+    assert.throws(() => items[1], PreviewUnknownError);
+
+    const editable = unknownCheckingProxy({ list: ["first"] });
+    const list = editable.list;
+    assert.ok(Array.isArray(list));
+    assert.equal(list.push("second"), 2);
+    assert.deepEqual(unwrapProxyTarget(editable).list, ["first", "second"]);
 });

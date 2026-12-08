@@ -1,13 +1,13 @@
 import type { ResourceValidationPolicy } from "@pulumi/policy";
 
-import { isPropertyConfigured } from "../readProperty";
+import { isPropertyConfigured, readOptionalProperty } from "../readProperty";
 
 /**
- * Provider property names that configure custom AWS service endpoints.
+ * Provider property names that configure custom AWS service endpoints or HTTP transport overrides.
  */
 export const customEndpointProviderProperties: Readonly<Record<string, readonly string[]>> = {
-    aws: ["endpoints"],
-    "aws-native": ["endpoints"],
+    aws: ["endpoints", "httpProxy", "httpsProxy", "noProxy", "customCaBundle", "insecure"],
+    "aws-native": ["endpoints", "insecure"],
 };
 
 /**
@@ -33,6 +33,15 @@ export const denyCustomAwsServiceEndpoints: ResourceValidationPolicy = {
         }
 
         for (const propertyName of endpointProperties) {
+            if (propertyName === "insecure") {
+                const value = readOptionalProperty(args.props, propertyName);
+                if (value !== undefined && value !== false) {
+                    reportViolation(
+                        `TARGET-004: Provider '${args.name}' must not configure custom endpoint property '${propertyName}'.`,
+                    );
+                }
+                continue;
+            }
             if (isPropertyConfigured(args.props, propertyName)) {
                 reportViolation(
                     `TARGET-004: Provider '${args.name}' must not configure custom endpoint property '${propertyName}'.`,

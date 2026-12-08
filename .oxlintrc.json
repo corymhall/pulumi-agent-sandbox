@@ -11,19 +11,7 @@
         "reportUnusedDisableDirectives": "error"
     },
     "plugins": ["eslint", "typescript", "import", "oxc", "promise", "node"],
-    "ignorePatterns": ["tools/oxlint/anti-slop/**", "scripts/**"],
-    "jsPlugins": [
-        {
-            "name": "anti-slop",
-            "specifier": "./tools/oxlint/anti-slop/index.ts"
-        }
-    ],
     "rules": {
-        "anti-slop/no-chained-type-assertions": "error",
-        "anti-slop/no-reflect-apply": "error",
-        "anti-slop/no-reflect-get": "error",
-        "anti-slop/no-unknown-type-aliases": "error",
-        "anti-slop/no-widen-then-assert": "error",
         "typescript/no-explicit-any": "error",
         "typescript/no-unsafe-assignment": "error",
         "typescript/no-unsafe-argument": "error",

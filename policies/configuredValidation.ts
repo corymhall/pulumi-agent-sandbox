@@ -5,7 +5,11 @@ import type { ReportViolation, ResourceValidationArgs, ResourceValidationPolicy 
  * generic getConfig method satisfies this narrower requirement. Configuration is
  * trusted and schema-checked by the runner; this type does not decode raw input.
  */
-export type ConfiguredValidationArgs<TConfig extends object> = Omit<ResourceValidationArgs, "getConfig"> & {
+export type ConfiguredValidationArgs<TConfig extends object> = Omit<ResourceValidationArgs, "getConfig" | "props"> & {
+    /**
+     * Raw resource inputs typed as `unknown` values rather than `any`.
+     */
+    props: Record<string, unknown>;
     /**
      * Returns this policy's trusted configuration, not a caller-selected type.
      */

@@ -39,83 +39,43 @@ npm run build
 
 ### TypeScript standards
 
-Oxlint loads the vendored [anti-slop rules](tools/oxlint/anti-slop/UPSTREAM.md)
-from `.oxlintrc.json`. [AGENTS.md](AGENTS.md) defines the type and review guidance;
-the vendored plugin notes record local rule changes. The selected rules are errors.
-Runtime `typeof` checks are permitted in parsers, validators, callback checks,
-and branches over validated union types. Review whether each check establishes
-what the following operation needs; a type-predicate return annotation is not
-required. Disabled rules and the unused Effect plugin are not included in the
-local copy.
+[AGENTS.md](AGENTS.md) defines the type and review guidance for both production code and tests. Oxlint runs built-in and type-aware TypeScript checks from `.oxlintrc.json`, rejecting explicit `any`, unsafe assignments, arguments, calls, member access, returns, and narrowing assertions (`no-explicit-any`, `no-unsafe-*`), as well as non-null assertions (`no-non-null-assertion`) and TypeScript error-suppression directives (`ban-ts-comment`). The type-aware checks run with `npm run typecheck`. TypeScript enables `noUncheckedIndexedAccess` so that array and dictionary reads include the possibility of a missing entry.
 
-The configuration also rejects explicit `any`, unsafe assignments, arguments,
-calls, member access, returns, and narrowing assertions. Non-null assertions and
-TypeScript error-suppression directives are rejected. The unsafe-value checks run with
-`npm run typecheck`. TypeScript enables `noUncheckedIndexedAccess` so that array
-and dictionary reads include the possibility of a missing entry.
+Use provider-derived resource types, named domain types, and documented test fixtures. Raw input readers, parsers, validators, and test helpers may use `unknown` and `Record<string, unknown>`. A validation boundary can span several functions. Preserve established domain types downstream and let Pulumi unknown-value errors propagate. Explain non-obvious assertion invariants during review; lint rules do not replace runtime validation or review.
 
-Use provider-derived resource types, named domain types, and documented test
-fixtures. Raw input readers, parsers, validators, and test helpers may use
-`unknown` and `Record<string, unknown>`. A validation boundary can span several
-functions. Preserve established domain types downstream and let Pulumi unknown-value
-errors propagate. `AGENTS.md` defines the type and JSDoc requirements
-for both code and tests. Explain non-obvious assertion invariants during review;
-no fixed `SAFETY:` marker is required. The type-aware unsafe-assertion rule remains
-enabled. Lint rules do not replace runtime validation or review.
+### Resource-type allowlist
 
-Keep `oxlint` and `@oxlint/plugins` at the same exact version. To update the
-vendored plugin, review the upstream changes and its recorded revision before
-replacing files. The vendored plugin is excluded from formatting and linting.
-By explicit project decision, `scripts/` is excluded from Oxlint, including
-`npm run typecheck`; formatting and suppression-comment checks still cover scripts.
-Policy code and tests remain included. Do not move them into excluded paths.
+`EXEC-003` enforces default-deny admission backed by the reviewed allowlist in `policies/resource/approvedResourceTypes.ts` and permanent-deny rules in `policies/resource/resourceTypeDecisions.ts`:
 
-`npm run test:lint` checks selected rule behavior with both rejected and valid
-examples and rejects suppression comments in owned code and tests. It runs first
-in `npm run check`. The full policy migration remains
-separate from installation of the rules.
+- **Approved (`allow` / `allow-with-controls`):** Explicitly reviewed `aws`, `aws-native`, and `awsx` resource types permitted in the sandbox.
+- **Permanently denied:** Dynamic providers, unconditional credential producers, unsupported IAM types, indirect provisioning (such as CloudFormation, Elastic Beanstalk, CodePipeline, Step Functions), commercial commitments, and protected network connectivity.
+- **Unreviewed (default-deny):** Any other existing or newly added resource type fails closed with a message instructing the agent to stop and ask the user to review and allowlist it before deploying.
 
-### Resource-type inventory
-
-`EXEC-003` uses the checked-in exact provider inventory in `policies/resource/reviewedResourceTypes.ts`. Regenerate it after a provider schema upgrade, then review the allow and deny classifiers in `policies/resource/resourceTypeDecisions.ts`:
-
-```sh
-node scripts/generateResourceTypeInventory.mjs \
-  /path/to/pulumi-aws/schema.json \
-  /path/to/pulumi-aws-native/schema.json \
-  /path/to/pulumi-awsx/schema.json
-npm run generate:resource-modules
-npm run format
-npm test
-```
-
-`policies/resource/resourceTypeReviews.json` records the resource-level review status, reason, and required policies for every allowed type. `policies/resource/reviewedResourceModules.md` renders those records under foldable service-module headings. Review metadata documents the decision but does not change authorization. `policies/resource/RESOURCE_REVIEW.md` defines the review dimensions and explains why each dimension matters.
-
-A new resource type remains denied until the inventory and decision logic are checked in. Services listed in `policies/resource/deferredServiceNames.ts` also remain denied until their service-specific controls are implemented and tested.
+To approve a new resource type after reviewing its IAM roles, resource policies, credential outputs, and cost properties, add it to `policies/resource/approvedResourceTypes.ts`, add any required policy adapters or tests, and run `npm test`.
 
 ## Implemented policies
 
-| Rule              | Behavior                                                                                                                                                       |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `EXEC-002`        | Allows only the `aws`, `awsx`, and `aws-native` resource packages.                                                                                             |
-| `EXEC-003`        | Applies one source-controlled allow or deny decision to every reviewed resource type and denies unknown types.                                                 |
-| `TARGET-002`      | Requires `aws` and `aws-native` providers to use `us-east-2`, with narrow `us-east-1` resource exceptions. `awsx` is checked through its managed AWS children. |
-| `TARGET-003`      | Rejects provider authentication inputs so credentials come from the trusted runner environment.                                                                |
-| `TARGET-004`      | Rejects custom service endpoints configured on `aws` and `aws-native` providers.                                                                               |
-| `CRED-006`        | Rejects credential-producing input forms on otherwise allowed resource types.                                                                                  |
-| `ESCAPE-011`      | Requires Lambda, ECS, EKS, Batch, and App Runner roles to reference exact bounded IAM resources declared in the same stack.                                    |
-| `IAM-002`         | Remediates bounded roles with the trusted permissions boundary and restricts IAM identities to configured prefixes.                                            |
-| `IAM-012`         | Restricts role trust policies to configured AWS service principals and `sts:AssumeRole`.                                                                       |
-| `IAM-017`         | Rejects resource-policy grants that are not owned by a supported integration rule.                                                                             |
-| `INTEGRATION-001` | Allows bounded same-account S3-to-Lambda invocation permissions.                                                                                               |
-| `INTEGRATION-002` | Allows bounded same-account EventBridge-to-Lambda invocation permissions.                                                                                      |
-| `INTEGRATION-003` | Allows bounded same-account SNS-to-SQS resource policies.                                                                                                      |
+| Rule              | Behavior                                                                                                                                                                          |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EXEC-002`        | Allows only the `aws`, `awsx`, and `aws-native` resource packages.                                                                                                                |
+| `EXEC-003`        | Enforces default-deny resource admission using the reviewed allowlist in `policies/resource/approvedResourceTypes.ts` and permanent-deny rules.                                   |
+| `TARGET-002`      | Requires `aws` and `aws-native` providers and resource overrides to use `us-east-2`, `us-west-2`, or `us-east-1`. `awsx` is checked through its managed AWS children.             |
+| `TARGET-003`      | Rejects provider authentication inputs so credentials come from the trusted runner environment.                                                                                   |
+| `TARGET-004`      | Rejects custom service endpoints, proxy overrides, and custom TLS/insecure transport settings on `aws` and `aws-native` providers.                                                |
+| `CRED-006`        | Rejects credential-producing input forms on otherwise allowed resource types.                                                                                                     |
+| `ESCAPE-011`      | Requires workload roles, instance profiles, and IAM role policy attachments to reference exact bounded IAM resources declared in the same stack.                                  |
+| `IAM-002`         | Remediates bounded roles with the trusted workload permissions boundary and optional IAM path prefix, blocks boundary-name collisions, and optionally enforces IAM name prefixes. |
+| `IAM-012`         | Restricts role trust policies to configured AWS service principals and `sts:AssumeRole`.                                                                                          |
+| `IAM-017`         | Rejects resource-policy grants that are not owned by a supported integration rule.                                                                                                |
+| `INTEGRATION-001` | Allows bounded same-account S3-to-Lambda invocation permissions.                                                                                                                  |
+| `INTEGRATION-002` | Allows bounded same-account EventBridge-to-Lambda invocation permissions.                                                                                                         |
+| `INTEGRATION-003` | Allows bounded same-account SNS-to-SQS resource policies.                                                                                                                         |
 
 `TARGET-003` cannot inspect the provider process environment or prove that the trusted runner isolated credentials correctly. Pulumi ESC is one possible credential source; it is not required. The runner must keep credentials out of the agent and generated program processes, remove other AWS credential sources, and prevent fallback to workload metadata credentials.
 
-`IAM-002` requires trusted policy configuration for `permissionsBoundaryArn`, `iamNamePrefix`, and `iamPathPrefix`. `IAM-012` applies one exact allowlist of AWS service principals to every role; workload types do not need separate trust-principal lists. Each integration policy requires `sandboxAccountId` and `sandboxNamePrefix`.
+`IAM-002` requires trusted policy configuration for `permissionsBoundaryArn`; `iamNamePrefix` and `iamPathPrefix` are optional so bug reproductions can use auto-named roles while optionally auto-remediating a path like `/sandbox-agent/` for path-scoped `iam:PassRole` isolation under a two-boundary AWS setup. `IAM-012` applies one exact allowlist of AWS service principals to every role; workload types do not need separate trust-principal lists. Each integration policy requires `sandboxAccountId` and `sandboxNamePrefix`.
 
-`ESCAPE-011` requires each supported workload role or instance-profile property to resolve through exact same-stack IAM resources to a bounded role. The trusted permissions boundary must remain safe if arbitrary workload code extracts and discloses its temporary role credentials.
+`ESCAPE-011` is a `StackValidationPolicy` that verifies workload role, instance-profile, and IAM attachment properties resolve to exact same-stack bounded IAM resources. Because Pulumi evaluates stack policies after resource mutations during `pulumi up`, AWS IAM permissions boundaries (with path-scoped `iam:PassRole` or SCPs where available) remain the hard pre-create boundary. The trusted workload permissions boundary must remain safe if arbitrary workload code extracts and discloses its temporary role credentials.
 
 ## Local use
 
@@ -134,9 +94,8 @@ Policy configuration is keyed by policy name. Integration configuration must be 
 ```json
 {
     "iam-002-require-bounded-iam-resources": {
-        "permissionsBoundaryArn": "arn:aws:iam::123456789012:policy/sandbox-boundary",
-        "iamNamePrefix": "sandbox-",
-        "iamPathPrefix": "/sandbox/"
+        "permissionsBoundaryArn": "arn:aws:iam::123456789012:policy/pulumi-agent-sandbox-workload-boundary-dev",
+        "iamPathPrefix": "/sandbox-agent/"
     },
     "iam-012-restrict-role-trust": {
         "allowedServicePrincipals": ["events.amazonaws.com", "lambda.amazonaws.com"]

@@ -51,7 +51,7 @@ export const requireEnvironmentAwsCredentials: ResourceValidationPolicy = {
             if (isPropertyConfigured(args.props, propertyName)) {
                 reportViolation(
                     `TARGET-003: Provider '${args.name}' must not configure authentication property '${propertyName}'. ` +
-                        "Supply AWS credentials through ESC environment variables.",
+                        "Supply AWS credentials through the trusted runner environment.",
                 );
             }
         }

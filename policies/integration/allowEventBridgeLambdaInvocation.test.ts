@@ -37,6 +37,22 @@ void test("INTEGRATION-002 permits bounded EventBridge Lambda permissions for bo
         await violations("aws-native:lambda:Permission", { ...common, functionName: "sandbox-function" }),
         [],
     );
+    assert.deepEqual(
+        await violations("aws:lambda/permission:Permission", {
+            ...common,
+            function: "sandbox-function",
+            sourceArn: "arn:aws:events:us-west-2:123456789012:rule/sandbox-rule",
+        }),
+        [],
+    );
+    assert.deepEqual(
+        await violations("aws:lambda/permission:Permission", {
+            ...common,
+            function: "sandbox-function:prod",
+            sourceArn: "arn:aws:events:us-east-1:123456789012:rule/sandbox-",
+        }),
+        [],
+    );
 });
 
 void test("INTEGRATION-002 rejects unbounded EventBridge Lambda permission fields", async () => {
@@ -52,6 +68,8 @@ void test("INTEGRATION-002 rejects unbounded EventBridge Lambda permission field
         { ...base, function: "protected-function" },
         { ...base, sourceAccount: "999999999999" },
         { ...base, sourceArn: "arn:aws:events:us-east-2:999999999999:rule/sandbox-rule" },
+        { ...base, sourceArn: "arn:aws:events:eu-west-1:123456789012:rule/sandbox-rule" },
+        { ...base, sourceArn: "arn:aws:events:us-east-2:123456789012:rule/sandbox-*" },
         { ...base, functionUrlAuthType: "NONE" },
     ]) {
         assert.equal((await violations("aws:lambda/permission:Permission", props)).length, 1);

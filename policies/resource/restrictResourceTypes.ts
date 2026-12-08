@@ -14,11 +14,11 @@ function isPolicyInfrastructureResource(resourceType: string): boolean {
  */
 export const restrictResourceTypes: ResourceValidationPolicy = {
     name: "exec-003-restrict-resource-types",
-    description: "Every managed resource type must have one reviewed allow decision.",
+    description: "Every managed resource type must be explicitly reviewed and allowlisted.",
     enforcementLevel: "mandatory",
     severity: "critical",
     /**
-     * Denies unreviewed resource types and reviewed types with a permanent deny decision.
+     * Denies unreviewed resource types and permanently denied resource types.
      */
     validateResource: (args, reportViolation) => {
         if (isPolicyInfrastructureResource(args.type)) {
@@ -27,12 +27,14 @@ export const restrictResourceTypes: ResourceValidationPolicy = {
 
         const decision = getResourceTypeDecision(args.type);
         if (!decision) {
-            reportViolation(`EXEC-003: Resource type '${args.type}' has not been reviewed and is not permitted.`);
+            reportViolation(
+                `EXEC-003: Resource type '${args.type}' has not been reviewed yet. Stop and ask the user to review and allowlist this resource type before deploying.`,
+            );
             return;
         }
         if (decision.decision === "deny") {
             reportViolation(
-                `EXEC-003: Resource type '${args.type}' is not permitted (${decision.category}: ${decision.reason}).`,
+                `EXEC-003: Resource type '${args.type}' is permanently denied (${decision.category}: ${decision.reason}). Do not request allowlisting.`,
             );
         }
     },

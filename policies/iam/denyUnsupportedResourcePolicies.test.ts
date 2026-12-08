@@ -1,7 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import { resourceValidationArgs } from "../testing/resourceValidation";
+import { resourceValidationArgs, unknownCheckingProxy, unknownPreviewValue } from "../testing/resourceValidation";
 import { denyUnsupportedResourcePolicies } from "./denyUnsupportedResourcePolicies";
 
 /**
@@ -36,6 +36,59 @@ void test("IAM-017 denies unsupported resource-policy principal grants", async (
         ).length,
         1,
     );
+    assert.equal(
+        (
+            await violations("aws-native:ecr:Repository", {
+                repositoryPolicyText: policyDocument,
+            })
+        ).length,
+        1,
+    );
+    assert.equal(
+        (
+            await violations("aws-native:logs:LogGroup", {
+                resourcePolicyDocument: policyDocument,
+            })
+        ).length,
+        1,
+    );
+    assert.equal(
+        (
+            await violations("aws-native:dynamodb:Table", {
+                streamSpecification: {
+                    streamViewType: "NEW_IMAGE",
+                    resourcePolicy: { policyDocument },
+                },
+            })
+        ).length,
+        1,
+    );
+    assert.equal((await violations("aws:opensearch/domain:Domain", { accessPolicies: policy })).length, 1);
+    assert.equal(
+        (
+            await violations("aws:s3/bucketPolicy:BucketPolicy", {
+                policy: JSON.stringify({
+                    Statement: {
+                        Effect: "Allow",
+                        NotPrincipal: { AWS: "arn:aws:iam::123456789012:root" },
+                        Action: "s3:GetObject",
+                        Resource: "*",
+                    },
+                }),
+            })
+        ).length,
+        1,
+    );
+});
+
+void test("IAM-017 reads only policy properties so unknown siblings do not skip preview checks", async () => {
+    const props = unknownCheckingProxy({
+        bucket: unknownPreviewValue,
+        policy: JSON.stringify({
+            Statement: { Effect: "Allow", Principal: "*", Action: "s3:GetObject", Resource: "*" },
+        }),
+    });
+    assert.equal((await violations("aws:s3/bucketPolicy:BucketPolicy", props)).length, 1);
 });
 
 void test("IAM-017 denies SQS redrive permission policies", async () => {
@@ -86,8 +139,35 @@ void test("IAM-017 reports malformed unsupported policy properties", async () =>
     assert.equal((await violations("aws:s3/bucketPolicy:BucketPolicy", { policy: "not-json" })).length, 1);
 });
 
-void test("IAM-017 ignores ordinary properties", async () => {
+void test("IAM-017 ignores ordinary properties and non-IAM lifecycle policies", async () => {
     assert.deepEqual(await violations("aws:s3/bucket:Bucket", { tags: { policy: "not a policy document" } }), []);
+    assert.deepEqual(
+        await violations("aws:ecr/lifecyclePolicy:LifecyclePolicy", {
+            repository: "sandbox-repo",
+            policy: JSON.stringify({ rules: [{ rulePriority: 1, action: { type: "expire" } }] }),
+        }),
+        [],
+    );
+    assert.deepEqual(
+        await violations("aws-native:dynamodb:Table", {
+            streamSpecification: { streamViewType: "NEW_IMAGE" },
+        }),
+        [],
+    );
+    assert.deepEqual(
+        await violations("aws:s3/bucketPolicy:BucketPolicy", {
+            policy: JSON.stringify({
+                Statement: {
+                    Effect: "Deny",
+                    Principal: "*",
+                    Action: "s3:*",
+                    Resource: "arn:aws:s3:::sandbox/*",
+                    Condition: { Bool: { "aws:SecureTransport": false } },
+                },
+            }),
+        }),
+        [],
+    );
 });
 
 void test("IAM-017 propagates an unknown nested resource ARN", async () => {

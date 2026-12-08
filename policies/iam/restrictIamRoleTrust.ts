@@ -17,11 +17,11 @@ const trustPolicyPropertyByResourceType: Readonly<Record<string, string>> = {
 };
 
 /**
- * `IAM-012` restricts role trust to configured principals and sources.
+ * `IAM-012` restricts role trust to configured AWS service principals and `sts:AssumeRole`.
  */
 export const restrictIamRoleTrust: ConfiguredValidationPolicy<ServiceTrustConfig> = {
     name: "iam-012-restrict-role-trust",
-    description: "IAM role trust policies must use approved principals and source conditions.",
+    description: "IAM role trust policies must use approved AWS service principals.",
     enforcementLevel: "mandatory",
     severity: "critical",
     configSchema: { properties: { ...serviceTrustConfigSchemaProperties } },

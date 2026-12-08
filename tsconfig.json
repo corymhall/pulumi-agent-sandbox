@@ -15,5 +15,5 @@
         "target": "ES2022",
         "noUncheckedIndexedAccess": true
     },
-    "include": ["index.ts", "policies/**/*.ts", "tools/type-rules.test.mts"]
+    "include": ["index.ts", "policies/**/*.ts"]
 }

@@ -37,6 +37,28 @@ void test("INTEGRATION-001 permits bounded S3 Lambda permissions for both provid
         await violations("aws-native:lambda:Permission", { ...common, functionName: "sandbox-function" }),
         [],
     );
+    assert.deepEqual(
+        await violations("aws:lambda/permission:Permission", {
+            ...common,
+            function: "arn:aws:lambda:us-west-2:123456789012:function:sandbox-function",
+        }),
+        [],
+    );
+    assert.deepEqual(
+        await violations("aws:lambda/permission:Permission", {
+            ...common,
+            function: "sandbox-:live",
+            sourceArn: "arn:aws:s3:::sandbox-",
+        }),
+        [],
+    );
+    assert.deepEqual(
+        await violations("aws:lambda/permission:Permission", {
+            ...common,
+            function: "arn:aws:lambda:us-east-1:123456789012:function:sandbox-function:v1",
+        }),
+        [],
+    );
 });
 
 void test("INTEGRATION-001 rejects unbounded S3 Lambda permission fields", async () => {
@@ -50,8 +72,11 @@ void test("INTEGRATION-001 rejects unbounded S3 Lambda permission fields", async
     for (const props of [
         { ...base, action: "lambda:*" },
         { ...base, function: "protected-function" },
+        { ...base, function: "sandbox-*" },
+        { ...base, function: "arn:aws:lambda:eu-west-1:123456789012:function:sandbox-function" },
         { ...base, sourceAccount: "999999999999" },
         { ...base, sourceArn: "arn:aws:s3:::protected-source" },
+        { ...base, sourceArn: "arn:aws:s3:::sandbox-*" },
         { ...base, principalOrgId: "o-example" },
     ]) {
         assert.equal((await violations("aws:lambda/permission:Permission", props)).length, 1);

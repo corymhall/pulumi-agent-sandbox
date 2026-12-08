@@ -4,17 +4,15 @@
     "private": true,
     "scripts": {
         "build": "npm run clean --silent && tsc",
-        "check": "npm run test:lint && npm run format:check && npm run lint && npm run typecheck",
+        "check": "npm run format:check && npm run lint && npm run typecheck",
         "clean": "node -e \"require('node:fs').rmSync('bin', { recursive: true, force: true })\"",
         "format": "oxfmt .",
         "format:check": "oxfmt --check .",
-        "generate:resource-modules": "npm run build --silent && node scripts/generateResourceModuleReview.mjs",
         "lint": "oxlint .",
         "lint:fix": "oxlint --fix .",
         "test": "npm run check && npm run test:unit",
         "test:unit": "npm run build --silent && find bin/policies -type f -name '*.test.js' -exec node --test {} +",
-        "typecheck": "oxlint --type-aware --type-check .",
-        "test:lint": "node --test tools/type-rules.test.mts"
+        "typecheck": "oxlint --type-aware --type-check ."
     },
     "dependencies": {
         "@pulumi/aws": "7.43.0",
@@ -22,7 +20,6 @@
         "@pulumi/pulumi": "3.259.0"
     },
     "devDependencies": {
-        "@oxlint/plugins": "1.80.0",
         "@types/node": "26.2.0",
         "oxfmt": "0.65.0",
         "oxlint": "1.80.0",

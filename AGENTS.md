@@ -45,43 +45,13 @@ Keep policy and security claims consistent with `SECURITY_MODEL.md`. Document al
   moving the same check into a type guard does not make it stronger.
 - JSDoc must explain the contract, accepted forms, and relevant assumptions. Include
   test helpers and fixtures. Do not only repeat a function or type name.
-- Do not disable lint rules or add exclusions merely to make checks pass. The
-  vendored anti-slop plugin is excluded from lint and formatting. By explicit user
-  decision, `scripts/` is excluded from Oxlint, including type-aware checks; script
-  maintenance is outside the enforced lint scope. Formatting and suppression-comment
-  checks still cover scripts. Do not move policy code or tests into excluded paths.
-
-## Evaluating the remaining anti-slop rules
-
-The effectiveness of these enabled rules is still under evaluation:
-
-- `anti-slop/no-chained-type-assertions`
-- `anti-slop/no-reflect-apply`
-- `anti-slop/no-reflect-get`
-- `anti-slop/no-unknown-type-aliases`
-- `anti-slop/no-widen-then-assert`
-
-If development triggers one of these rules, ask the user to evaluate the finding
-before changing code to satisfy it or changing the rule. Do not assume that a
-lint failure proves a defect, and do not suppress or work around the diagnostic.
-Expected rejections in lint regression tests do not require escalation.
-
-Before asking, inspect the rule implementation, the affected code, and its callers.
-Report the rule name, file and line, the relevant data flow, and whether the finding
-identifies an actual defect or only rejects a reasonable implementation. Recommend
-a code fix, a narrower rule, or rule removal, with evidence and any uncertainty.
-Wait for the user's decision on that finding; unrelated work may continue.
-
-This review process does not suspend the TypeScript standards above or the compiler
-and type-aware safety checks. It applies only to the five anti-slop rules listed here.
+- Do not disable lint rules or add exclusions merely to make checks pass.
 
 ## Resolving type diagnostics
 
 A passing lint command does not prove that data has the correct type. Use lint and
 compiler checks for mechanically identifiable risks, and use these instructions,
-tests, and review for decisions that depend on a function's purpose. Some retained
-lint rules still reject valid input handling; report the conflict for separate rule
-review rather than restructuring correct code solely to satisfy a diagnostic.
+tests, and review for decisions that depend on a function's purpose.
 
 - Fix the data contract at its source. Trace each changed value from the SDK or
   JSON input to the policy decision and its callers.

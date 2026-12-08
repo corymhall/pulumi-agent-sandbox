@@ -1,69 +1,50 @@
 import type { PolicyProviderResource, ResourceValidationPolicy } from "@pulumi/policy";
 
 import { getResourcePackage } from "../exec/restrictResourcePackages";
-import { readOptionalProperty } from "../readProperty";
+import { isPropertyRecord, readOptionalProperty } from "../readProperty";
 
 /**
- * Primary Region for sandbox resources and providers.
+ * Approved AWS Regions for sandbox providers and resources.
  */
-export const primaryAwsRegion = "us-east-2";
+export const approvedAwsRegions = ["us-east-2", "us-west-2", "us-east-1"] as const;
+
 /**
- * Region used by approved AWS global-service exceptions.
+ * Set form of the approved AWS Region allowlist.
  */
-export const globalAwsRegion = "us-east-1";
+export const approvedAwsRegionSet: ReadonlySet<string> = new Set(approvedAwsRegions);
+
+/**
+ * Formatted Region allowlist used in violation diagnostics.
+ */
+const approvedAwsRegionList = approvedAwsRegions.join(", ");
 
 /**
  * AWS provider packages that expose Region configuration.
  */
 const regionalProviderPackages: ReadonlySet<string> = new Set(["aws", "aws-native"]);
-/**
- * ACM resource types permitted in the global-service Region.
- */
-const usEast1AcmResourceTypes: ReadonlySet<string> = new Set([
-    "aws:acm/certificate:Certificate",
-    "aws:acm/certificateValidation:CertificateValidation",
-]);
-/**
- * WAF resource types permitted in the global-service Region when scoped to CloudFront.
- */
-const cloudFrontScopedWafResourceTypes: ReadonlySet<string> = new Set([
-    "aws:wafv2/apiKey:ApiKey",
-    "aws:wafv2/ipSet:IpSet",
-    "aws:wafv2/regexPatternSet:RegexPatternSet",
-    "aws:wafv2/ruleGroup:RuleGroup",
-    "aws:wafv2/webAcl:WebAcl",
-]);
 
 /**
- * Returns whether a resource qualifies for a narrow `us-east-1` exception.
+ * Returns whether a raw property value is one of the approved AWS Regions.
  */
-function isUsEast1Exception(resourceType: string, props: Record<string, unknown>): boolean {
-    if (usEast1AcmResourceTypes.has(resourceType)) {
-        return true;
-    }
-
-    if (!cloudFrontScopedWafResourceTypes.has(resourceType)) {
-        return false;
-    }
-
-    return readOptionalProperty(props, "scope") === "CLOUDFRONT";
+function isApprovedRegion(value: unknown): boolean {
+    return typeof value === "string" && approvedAwsRegionSet.has(value);
 }
 
 /**
- * Reports a violation when an associated provider does not use the primary Region.
+ * Reports a violation when an associated provider does not use an approved Region.
  */
 function validateProviderRegion(provider: PolicyProviderResource, reportViolation: (message: string) => void): void {
     const region = readOptionalProperty(provider.props, "region");
-    if (region !== primaryAwsRegion) {
+    if (!isApprovedRegion(region)) {
         const actualRegion = typeof region === "string" ? region : "unset";
         reportViolation(
-            `TARGET-002: Provider '${provider.name}' must use Region '${primaryAwsRegion}', not '${actualRegion}'.`,
+            `TARGET-002: Provider '${provider.name}' must use an approved Region (${approvedAwsRegionList}), not '${actualRegion}'.`,
         );
     }
 }
 
 /**
- * `TARGET-002` restricts AWS provider and resource Regions.
+ * `TARGET-002` restricts AWS provider and resource Regions to the approved allowlist.
  */
 export const requireApprovedAwsRegions: ResourceValidationPolicy = {
     name: "target-002-require-approved-aws-regions",
@@ -104,17 +85,68 @@ export const requireApprovedAwsRegions: ResourceValidationPolicy = {
         validateProviderRegion(args.provider, reportViolation);
 
         const resourceRegion = readOptionalProperty(args.props, "region");
-        if (resourceRegion === undefined || resourceRegion === primaryAwsRegion) {
-            return;
-        }
-        if (resourceRegion === globalAwsRegion && isUsEast1Exception(args.type, args.props)) {
-            return;
+        if (resourceRegion !== undefined && !isApprovedRegion(resourceRegion)) {
+            const actualRegion = typeof resourceRegion === "string" ? resourceRegion : "invalid";
+            reportViolation(
+                `TARGET-002: Resource type '${args.type}' cannot use Region '${actualRegion}'. ` +
+                    `Use an approved Region (${approvedAwsRegionList}).`,
+            );
         }
 
-        const actualRegion = typeof resourceRegion === "string" ? resourceRegion : "invalid";
-        reportViolation(
-            `TARGET-002: Resource type '${args.type}' cannot use Region '${actualRegion}'. ` +
-                `Use '${primaryAwsRegion}' or an approved '${globalAwsRegion}' global-service exception.`,
-        );
+        if (args.type === "aws:dynamodb/table:Table") {
+            validateDynamoDbMultiRegionTargets(args.props, reportViolation);
+        }
     },
 };
+
+/**
+ * Validates DynamoDB Global Table `replicas` and `globalTableWitness` Region overrides.
+ */
+function validateDynamoDbMultiRegionTargets(
+    props: Record<string, unknown>,
+    reportViolation: (message: string) => void,
+): void {
+    const replicas = readOptionalProperty(props, "replicas");
+    if (replicas !== undefined) {
+        if (!Array.isArray(replicas)) {
+            reportViolation(
+                "TARGET-002: Resource type 'aws:dynamodb/table:Table' property 'replicas' must be a list of replica configurations.",
+            );
+        } else {
+            for (const replica of replicas) {
+                if (!isPropertyRecord(replica)) {
+                    reportViolation(
+                        "TARGET-002: Resource type 'aws:dynamodb/table:Table' replica entry must be an object.",
+                    );
+                    continue;
+                }
+                const regionName = readOptionalProperty(replica, "regionName");
+                if (regionName !== undefined && !isApprovedRegion(regionName)) {
+                    const actualRegion = typeof regionName === "string" ? regionName : "invalid";
+                    reportViolation(
+                        `TARGET-002: Resource type 'aws:dynamodb/table:Table' replica cannot use Region '${actualRegion}'. ` +
+                            `Use an approved Region (${approvedAwsRegionList}).`,
+                    );
+                }
+            }
+        }
+    }
+
+    const witness = readOptionalProperty(props, "globalTableWitness");
+    if (witness !== undefined) {
+        if (!isPropertyRecord(witness)) {
+            reportViolation(
+                "TARGET-002: Resource type 'aws:dynamodb/table:Table' property 'globalTableWitness' must be an object.",
+            );
+        } else {
+            const regionName = readOptionalProperty(witness, "regionName");
+            if (regionName !== undefined && !isApprovedRegion(regionName)) {
+                const actualRegion = typeof regionName === "string" ? regionName : "invalid";
+                reportViolation(
+                    `TARGET-002: Resource type 'aws:dynamodb/table:Table' witness cannot use Region '${actualRegion}'. ` +
+                        `Use an approved Region (${approvedAwsRegionList}).`,
+                );
+            }
+        }
+    }
+}

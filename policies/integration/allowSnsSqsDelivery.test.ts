@@ -124,6 +124,36 @@ void test("INTEGRATION-003 permits bounded SNS policies in each provider form", 
         }),
         [],
     );
+    assert.deepEqual(
+        await violations("aws:sqs/queuePolicy:QueuePolicy", {
+            queueUrl: "https://sqs.us-west-2.amazonaws.com/123456789012/sandbox-queue",
+            policy: JSON.stringify(
+                policy({
+                    Resource: "arn:aws:sqs:us-west-2:123456789012:sandbox-queue",
+                    Condition: {
+                        ArnEquals: { "aws:SourceArn": "arn:aws:sns:us-west-2:123456789012:sandbox-topic" },
+                        StringEquals: { "aws:SourceAccount": config.sandboxAccountId },
+                    },
+                }),
+            ),
+        } satisfies QueuePolicyArgs),
+        [],
+    );
+    assert.deepEqual(
+        await violations("aws:sqs/queuePolicy:QueuePolicy", {
+            queueUrl: "https://sqs.us-east-1.amazonaws.com/123456789012/sandbox-",
+            policy: JSON.stringify(
+                policy({
+                    Resource: "arn:aws:sqs:us-east-1:123456789012:sandbox-",
+                    Condition: {
+                        ArnEquals: { "aws:SourceArn": "arn:aws:sns:us-east-1:123456789012:sandbox-" },
+                        StringEquals: { "aws:SourceAccount": config.sandboxAccountId },
+                    },
+                }),
+            ),
+        } satisfies QueuePolicyArgs),
+        [],
+    );
 });
 
 void test("INTEGRATION-003 rejects unsupported grants and targets", async () => {
@@ -138,6 +168,24 @@ void test("INTEGRATION-003 rejects unsupported grants and targets", async () => 
         queue(policy({ Principal: "*" })),
         queue(policy({ Action: "sqs:*" })),
         queue(policy({ Resource: "*" })),
+        queue(policy({ Resource: "arn:aws:sqs:us-east-2:123456789012:sandbox-*" })),
+        queue(policy({ Resource: "arn:aws:sqs:eu-west-1:123456789012:sandbox-queue" })),
+        queue(
+            policy({
+                Condition: {
+                    ArnEquals: { "aws:SourceArn": "arn:aws:sns:us-east-2:123456789012:sandbox-*" },
+                    StringEquals: { "aws:SourceAccount": config.sandboxAccountId },
+                },
+            }),
+        ),
+        queue(
+            policy({
+                Condition: {
+                    ArnEquals: { "aws:SourceArn": "arn:aws:sns:eu-west-1:123456789012:sandbox-topic" },
+                    StringEquals: { "aws:SourceAccount": config.sandboxAccountId },
+                },
+            }),
+        ),
         queue(policy({ Condition: {} })),
         queue(policy(), "protected-queue"),
     ];
