@@ -1,12 +1,10 @@
 import type { PolicyProviderResource, ResourceValidationPolicy } from "@pulumi/policy";
 
+import { approvedAwsRegions } from "../../../shared/sandboxDefaults";
 import { getResourcePackage } from "../exec/restrictResourcePackages";
 import { isPropertyRecord, readOptionalProperty } from "../readProperty";
 
-/**
- * Approved AWS Regions for sandbox providers and resources.
- */
-export const approvedAwsRegions = ["us-east-2", "us-west-2", "us-east-1"] as const;
+export { approvedAwsRegions };
 
 /**
  * Set form of the approved AWS Region allowlist.

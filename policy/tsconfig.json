@@ -7,7 +7,7 @@
         "noFallthroughCasesInSwitch": true,
         "noImplicitReturns": true,
         "outDir": "bin",
-        "rootDir": ".",
+        "rootDir": "..",
         "skipLibCheck": true,
         "sourceMap": true,
         "strict": true,
@@ -15,5 +15,5 @@
         "target": "ES2022",
         "noUncheckedIndexedAccess": true
     },
-    "include": ["index.ts", "policies/**/*.ts", "scripts/**/*.ts"]
+    "include": ["index.ts", "policies/**/*.ts", "scripts/**/*.ts", "../shared/**/*.ts"]
 }

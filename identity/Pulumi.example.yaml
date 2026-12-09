@@ -1,0 +1,17 @@
+# Copy to Pulumi.<stack>.yaml or set values via `pulumi config set` before running `pulumi up`.
+config:
+  pulumi-agent-sandbox-identity:region: us-east-2
+  pulumi-agent-sandbox-identity:escProject: aws-login
+  pulumi-agent-sandbox-identity:humanEscEnvironment: sandbox-admin
+  pulumi-agent-sandbox-identity:agentEscEnvironment: sandbox-agent
+  pulumi-agent-sandbox-identity:policyConfigEscProject: policy
+  pulumi-agent-sandbox-identity:policyConfigEscEnvironment: agent-sandbox-config
+  pulumi-agent-sandbox-identity:agentTeamName: local-agents
+  pulumi-agent-sandbox-identity:exemptPersonalUsers:
+    - example-admin
+  # Optional AWS provider default tags applied to created AWS resources:
+  # pulumi-agent-sandbox-identity:defaultTags:
+  #   owner: example-team
+  # Optional overrides if migrating an existing stack to avoid replacements:
+  # pulumi-agent-sandbox-identity:caCommonName: my-org-agent-ca-dev
+  # pulumi-agent-sandbox-identity:oidcIssuerName: my-org-aws-dev

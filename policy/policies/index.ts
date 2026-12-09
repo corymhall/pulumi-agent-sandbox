@@ -1,5 +1,6 @@
 import type { Policies } from "@pulumi/policy";
 
+import { withCallerExemption } from "./callerExemption";
 import { denyCredentialProducingResources } from "./cred/denyCredentialProducingResources";
 import { requireSameStackWorkloadRoles } from "./escape/requireSameStackWorkloadRoles";
 import { restrictResourcePackages } from "./exec/restrictResourcePackages";
@@ -31,4 +32,4 @@ export const policies: Policies = [
     allowEventBridgeLambdaInvocation,
     allowSnsSqsDelivery,
     denyUnsupportedResourcePolicies,
-];
+].map(withCallerExemption);

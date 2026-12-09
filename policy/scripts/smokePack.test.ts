@@ -187,8 +187,55 @@ function createPolicyConfig(
     return config;
 }
 
+/**
+ * Builds a `ConfigureAnalyzerRequest` setting `callerExemption` across all policies alongside
+ * required sandbox configuration for IAM and service integration rules.
+ */
+function createConfiguredRequest(callerExemption?: Record<string, JavaScriptValue>): ConfigureAnalyzerRequest {
+    const configureReq = new ConfigureAnalyzerRequest();
+    const configMap = configureReq.getPolicyconfigMap();
+
+    const perPolicyProperties = new Map<string, Record<string, JavaScriptValue>>([
+        [
+            "iam-002-require-bounded-iam-resources",
+            {
+                permissionsBoundaryArn: "arn:aws:iam::123456789012:policy/pulumi-agent-sandbox-workload-boundary-dev",
+                iamPathPrefix: "/sandbox-agent/",
+            },
+        ],
+        [
+            "iam-012-restrict-role-trust",
+            {
+                allowedServicePrincipals: ["events.amazonaws.com", "lambda.amazonaws.com"],
+            },
+        ],
+        [
+            "integration-001-allow-s3-lambda-invocation",
+            { sandboxAccountId: "123456789012", sandboxNamePrefix: "sandbox-" },
+        ],
+        [
+            "integration-002-allow-eventbridge-lambda-invocation",
+            { sandboxAccountId: "123456789012", sandboxNamePrefix: "sandbox-" },
+        ],
+        ["integration-003-allow-sns-sqs-delivery", { sandboxAccountId: "123456789012", sandboxNamePrefix: "sandbox-" }],
+    ]);
+
+    for (const policy of policies) {
+        const enforcementLevel =
+            policy.enforcementLevel === "remediate" ? EnforcementLevel.REMEDIATE : EnforcementLevel.MANDATORY;
+        const baseProperties = perPolicyProperties.get(policy.name) ?? {};
+        const properties: Record<string, JavaScriptValue> =
+            callerExemption === undefined ? baseProperties : { ...baseProperties, callerExemption };
+        if (Object.keys(properties).length > 0 || callerExemption !== undefined) {
+            configMap.set(policy.name, createPolicyConfig(enforcementLevel, properties));
+        }
+    }
+
+    return configureReq;
+}
+
 void test("self-contained dist pack installs offline and handles gRPC Analyzer RPCs", async () => {
-    const repoRoot = path.resolve(__dirname, "../..");
+    const repoRoot = path.resolve(__dirname, "../../..");
     const distDir = path.join(repoRoot, "dist");
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "policy-pack-smoke-"));
 
@@ -237,40 +284,24 @@ void test("self-contained dist pack installs offline and handles gRPC Analyzer R
                 policyInfo.getRemediationSteps().trim().length > 0,
                 `Expected non-empty remediationSteps for policy '${policyInfo.getName()}'`,
             );
+            const configSchema = policyInfo.getConfigschema();
+            assert.ok(configSchema, `Expected configSchema for policy '${policyInfo.getName()}'`);
+            const schemaProperties = configSchema.getProperties()?.toJavaScript();
+            assert.ok(
+                schemaProperties && "callerExemption" in schemaProperties,
+                `Expected optional callerExemption property in configSchema for '${policyInfo.getName()}'`,
+            );
+            assert.equal(
+                configSchema.getRequiredList().includes("callerExemption"),
+                false,
+                `Expected callerExemption not to be required for '${policyInfo.getName()}'`,
+            );
         }
 
         // 2. Configure: apply trusted sandbox runner configuration.
-        const configureReq = new ConfigureAnalyzerRequest();
-        const configMap = configureReq.getPolicyconfigMap();
-        configMap.set(
-            "iam-002-require-bounded-iam-resources",
-            createPolicyConfig(EnforcementLevel.REMEDIATE, {
-                permissionsBoundaryArn: "arn:aws:iam::123456789012:policy/pulumi-agent-sandbox-workload-boundary-dev",
-                iamPathPrefix: "/sandbox-agent/",
-            }),
-        );
-        configMap.set(
-            "iam-012-restrict-role-trust",
-            createPolicyConfig(EnforcementLevel.MANDATORY, {
-                allowedServicePrincipals: ["events.amazonaws.com", "lambda.amazonaws.com"],
-            }),
-        );
-        for (const integrationPolicyName of [
-            "integration-001-allow-s3-lambda-invocation",
-            "integration-002-allow-eventbridge-lambda-invocation",
-            "integration-003-allow-sns-sqs-delivery",
-        ]) {
-            configMap.set(
-                integrationPolicyName,
-                createPolicyConfig(EnforcementLevel.MANDATORY, {
-                    sandboxAccountId: "123456789012",
-                    sandboxNamePrefix: "sandbox-",
-                }),
-            );
-        }
         await callUnary<ConfigureAnalyzerRequest, Empty>(
             (req, md, opts, cb) => activeClient.configure(req, md, opts, cb),
-            configureReq,
+            createConfiguredRequest(),
         );
 
         const approvedProvider = createApprovedAwsProvider();
@@ -341,26 +372,28 @@ void test("self-contained dist pack installs offline and handles gRPC Analyzer R
         );
         assert.equal(specialValuesResponse.getDiagnosticsList().length, 0);
 
+        const iamRoleRequest = createAnalyzeRequest(
+            "aws:iam/role:Role",
+            "smoke-role",
+            {
+                assumeRolePolicy: JSON.stringify({
+                    Version: "2012-10-17",
+                    Statement: [
+                        {
+                            Effect: "Allow",
+                            Principal: { Service: "lambda.amazonaws.com" },
+                            Action: "sts:AssumeRole",
+                        },
+                    ],
+                }),
+            },
+            approvedProvider,
+        );
+
         // 6. Remediate IAM role with IAM-002 boundary and path prefix.
         const remediateResponse = await callUnary<AnalyzeRequest, RemediateResponse>(
             (req, md, opts, cb) => activeClient.remediate(req, md, opts, cb),
-            createAnalyzeRequest(
-                "aws:iam/role:Role",
-                "smoke-role",
-                {
-                    assumeRolePolicy: JSON.stringify({
-                        Version: "2012-10-17",
-                        Statement: [
-                            {
-                                Effect: "Allow",
-                                Principal: { Service: "lambda.amazonaws.com" },
-                                Action: "sts:AssumeRole",
-                            },
-                        ],
-                    }),
-                },
-                approvedProvider,
-            ),
+            iamRoleRequest,
         );
         const iamRemediation = remediateResponse
             .getRemediationsList()
@@ -397,6 +430,86 @@ void test("self-contained dist pack installs offline and handles gRPC Analyzer R
                 ),
             "Expected ESCAPE-011 diagnostic on Lambda function with external role",
         );
+
+        // 8. Re-Configure with callerExemption: enforce for team or unallowlisted callers, bypass for allowlisted personal caller.
+        const badStackRequest = createAnalyzeRequest(
+            "aws:cloudformation/stack:Stack",
+            "bad-stack",
+            {},
+            approvedProvider,
+        );
+
+        for (const nonExemptCaller of [
+            {
+                tokenType: "team",
+                userLogin: "team-account:smoke",
+                exemptPersonalUsers: ["example-admin"],
+            },
+            {
+                tokenType: "personal",
+                userLogin: "other-user",
+                exemptPersonalUsers: ["example-admin"],
+            },
+        ]) {
+            await callUnary<ConfigureAnalyzerRequest, Empty>(
+                (req, md, opts, cb) => activeClient.configure(req, md, opts, cb),
+                createConfiguredRequest(nonExemptCaller),
+            );
+            const nonExemptAnalyze = await callUnary<AnalyzeRequest, AnalyzeResponse>(
+                (req, md, opts, cb) => activeClient.analyze(req, md, opts, cb),
+                badStackRequest,
+            );
+            assert.ok(
+                nonExemptAnalyze
+                    .getDiagnosticsList()
+                    .some((diagnostic) => diagnostic.getMessage().includes("EXEC-003")),
+                `Expected EXEC-003 enforcement for non-exempt caller '${nonExemptCaller.userLogin}'`,
+            );
+            const nonExemptRemediate = await callUnary<AnalyzeRequest, RemediateResponse>(
+                (req, md, opts, cb) => activeClient.remediate(req, md, opts, cb),
+                iamRoleRequest,
+            );
+            assert.ok(
+                nonExemptRemediate
+                    .getRemediationsList()
+                    .some((remediation) => remediation.getPolicyname() === "iam-002-require-bounded-iam-resources"),
+                `Expected IAM-002 remediation for non-exempt caller '${nonExemptCaller.userLogin}'`,
+            );
+            const nonExemptStack = await callUnary<AnalyzeStackRequest, AnalyzeResponse>(
+                (req, md, opts, cb) => activeClient.analyzeStack(req, md, opts, cb),
+                stackRequest,
+            );
+            assert.ok(
+                nonExemptStack
+                    .getDiagnosticsList()
+                    .some((diagnostic) => diagnostic.getMessage().includes("ESCAPE-011")),
+                `Expected ESCAPE-011 enforcement for non-exempt caller '${nonExemptCaller.userLogin}'`,
+            );
+        }
+
+        await callUnary<ConfigureAnalyzerRequest, Empty>(
+            (req, md, opts, cb) => activeClient.configure(req, md, opts, cb),
+            createConfiguredRequest({
+                tokenType: "personal",
+                userLogin: "example-admin",
+                exemptPersonalUsers: ["example-admin"],
+            }),
+        );
+        const exemptAnalyze = await callUnary<AnalyzeRequest, AnalyzeResponse>(
+            (req, md, opts, cb) => activeClient.analyze(req, md, opts, cb),
+            badStackRequest,
+        );
+        assert.equal(exemptAnalyze.getDiagnosticsList().length, 0);
+        const exemptRemediate = await callUnary<AnalyzeRequest, RemediateResponse>(
+            (req, md, opts, cb) => activeClient.remediate(req, md, opts, cb),
+            iamRoleRequest,
+        );
+        assert.equal(exemptRemediate.getRemediationsList().length, 0);
+        const exemptStack = await callUnary<AnalyzeStackRequest, AnalyzeResponse>(
+            (req, md, opts, cb) => activeClient.analyzeStack(req, md, opts, cb),
+            stackRequest,
+        );
+        assert.equal(exemptStack.getDiagnosticsList().length, 0);
     } finally {
         client?.close();
         server?.stop();

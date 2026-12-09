@@ -493,7 +493,7 @@ function writeLauncher(targetDir: string): void {
  * Bundles the policy pack into a zero-runtime-dependency `dist/` directory and verifies its invariants.
  */
 async function buildPack(): Promise<void> {
-    const repoRoot = path.resolve(__dirname, "../..");
+    const repoRoot = path.resolve(__dirname, "../../..");
     const distDir = path.join(repoRoot, "dist");
     const bundlePath = path.join(distDir, "index.js");
 

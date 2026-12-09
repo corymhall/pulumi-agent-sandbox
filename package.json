@@ -1,35 +1,13 @@
 {
-    "name": "pulumi-agent-sandbox-policy",
-    "version": "0.0.1",
+    "name": "pulumi-agent-sandbox",
     "private": true,
     "scripts": {
-        "build": "npm run clean --silent && tsc",
-        "build:pack": "npm run build --silent && node bin/scripts/buildPack.js",
-        "check": "npm run format:check && npm run lint && npm run typecheck",
-        "clean": "node -e \"require('node:fs').rmSync('bin', { recursive: true, force: true }); require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
-        "format": "oxfmt .",
-        "format:check": "oxfmt --check .",
-        "lint": "oxlint .",
-        "lint:fix": "oxlint --fix .",
-        "test": "npm run check && npm run test:unit && npm run build:pack && npm run test:smoke",
-        "test:smoke": "node --test bin/scripts/smokePack.test.js",
-        "test:unit": "npm run build --silent && find bin/policies -type f -name '*.test.js' -exec node --test {} +",
-        "typecheck": "oxlint --type-aware --type-check ."
-    },
-    "dependencies": {
-        "@pulumi/policy": "1.21.0",
-        "@pulumi/pulumi": "3.259.0"
-    },
-    "devDependencies": {
-        "@grpc/grpc-js": "1.14.4",
-        "@pulumi/aws": "7.43.0",
-        "@types/google-protobuf": "3.15.12",
-        "@types/node": "26.2.0",
-        "esbuild": "0.28.2",
-        "google-protobuf": "3.21.4",
-        "oxfmt": "0.65.0",
-        "oxlint": "1.80.0",
-        "oxlint-tsgolint": "7.0.2001",
-        "typescript": "6.0.3"
+        "build:pack": "npm --prefix policy run build:pack",
+        "check": "npm --prefix policy run check && npm --prefix identity run check",
+        "format": "npm --prefix policy run format && npm --prefix identity run format",
+        "format:check": "npm --prefix policy run format:check && npm --prefix identity run format:check",
+        "lint": "npm --prefix policy run lint && npm --prefix identity run lint",
+        "test": "npm --prefix policy test && npm --prefix identity run check",
+        "typecheck": "npm --prefix policy run typecheck && npm --prefix identity run typecheck"
     }
 }
