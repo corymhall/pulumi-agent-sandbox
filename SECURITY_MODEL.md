@@ -46,15 +46,19 @@ Agents must operate only in dedicated sandbox AWS accounts. These accounts must 
 
 This separation is necessary because agents can create arbitrary workloads. Workload code, workload data, and temporary workload credentials can become public or leave the account. The system accepts this behavior. Account isolation prevents it from exposing protected resources or networks.
 
+When an account is shared with other developers, scoping agent IAM identities to a dedicated path prevents IAM escalation and passing pre-existing roles. Broad non-IAM permissions can still reach existing workloads, so full isolation requires a dedicated account.
+
 ### Separate developer and agent roles
 
-Developers and agents must use different IAM roles. The agent sandbox must not have access to developer credentials or the ability to assume the developer role.
+Developers and agents must use different IAM roles and different Pulumi identities. The agent sandbox must not have access to developer credentials or the ability to assume the developer role.
 
-This separation lets AWS guardrails restrict all sandbox identities except explicitly approved developer roles. It also prevents an agent from bypassing its restrictions by using the developer's trusted access.
+This separation lets AWS guardrails and Pulumi policy configuration distinguish between developer and agent runs. An organization-wide policy group can then exempt allowlisted personal developer accounts using trusted environment configuration while enforcing the pack on every agent run.
 
 ### Service control policies
 
 The sandbox account should have service control policies that deny restricted actions for every principal except approved developer roles. The SCP is attached to the account or one of its parent organizational units. Principal conditions identify the developer roles that are exempt from a deny statement.
+
+When AWS Organizations SCPs are not available, attach a provisioner permissions boundary directly to the agent role instead. That boundary limits IAM management and role passing to a dedicated agent path and requires every created role to carry a stricter workload permissions boundary.
 
 This design restricts the agent provisioner role, agent-created workload roles, and unexpected new roles by default. Restricting only the provisioner role is insufficient because a deployed Lambda function, container, or virtual machine uses its own workload role.
 
