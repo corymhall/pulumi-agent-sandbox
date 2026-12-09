@@ -184,8 +184,8 @@ To deploy `policy/agent-sandbox-config`, build and publish `pulumi-agent-sandbox
 
 ```sh
 pulumi -C identity up
-(cd ../policy && npm run build:pack)
-(cd ../policy/dist && pulumi policy publish <org>)
+(cd policy && npm run build:pack)
+(cd policy/dist && pulumi policy publish <org>)
 pulumi policy enable <org>/pulumi-agent-sandbox latest \
   --config <(echo '{"environments":["policy/agent-sandbox-config"]}')
 ```

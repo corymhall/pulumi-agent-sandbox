@@ -2,5 +2,6 @@ bin/
 dist/
 node_modules/
 *.tsbuildinfo
+grpc.json
 Pulumi.*.yaml
 !Pulumi.example.yaml

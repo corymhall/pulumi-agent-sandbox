@@ -56,7 +56,7 @@ To approve a new resource type after reviewing its IAM roles, resource policies,
 | Rule              | Behavior                                                                                                                                                                          |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `EXEC-002`        | Allows only the `aws`, `awsx`, and `aws-native` resource packages.                                                                                                                |
-| `EXEC-003`        | Enforces default-deny resource admission using the reviewed allowlist in `policies/resource/approvedResourceTypes.ts` and permanent-deny rules.                                   |
+| `EXEC-003`        | Enforces default-deny resource admission using the reviewed allowlist in `policy/policies/resource/approvedResourceTypes.ts` and permanent-deny rules.                                   |
 | `TARGET-002`      | Requires `aws` and `aws-native` providers and resource overrides to use `us-east-2`, `us-west-2`, or `us-east-1`. `awsx` is checked through its managed AWS children.             |
 | `TARGET-003`      | Rejects provider authentication inputs so credentials come from the trusted runner environment.                                                                                   |
 | `TARGET-004`      | Rejects custom service endpoints, proxy overrides, and custom TLS/insecure transport settings on `aws` and `aws-native` providers.                                                |
