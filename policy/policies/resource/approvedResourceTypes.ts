@@ -373,4 +373,8 @@ export const approvedResourceTypes: Readonly<Record<string, ApprovedResourceRevi
         "AWS Native DynamoDB tables are allowed; inline resource policies are checked by IAM-017.",
         ["IAM-017"],
     ),
+
+    // CloudFront
+    "aws:cloudfront/originRequestPolicy:OriginRequestPolicy": allow("Configures CloudFront origin request policies."),
+    "aws-native:cloudfront:OriginRequestPolicy": allow("Configures AWS Native CloudFront origin request policies."),
 };

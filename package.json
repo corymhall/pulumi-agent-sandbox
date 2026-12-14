@@ -7,6 +7,7 @@
         "format": "npm --prefix policy run format && npm --prefix identity run format",
         "format:check": "npm --prefix policy run format:check && npm --prefix identity run format:check",
         "lint": "npm --prefix policy run lint && npm --prefix identity run lint",
+        "publish:policy": "./scripts/publish-policy.sh",
         "test": "npm --prefix policy test && npm --prefix identity run check",
         "typecheck": "npm --prefix policy run typecheck && npm --prefix identity run typecheck"
     }

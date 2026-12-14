@@ -8,7 +8,7 @@ Read [SECURITY_MODEL.md](SECURITY_MODEL.md) before using or changing either comp
 policy/    TypeScript Pulumi policy pack (bundles zero-dependency pack in policy/dist/)
 identity/  AWS two-boundary IAM, Roles Anywhere CA, and Pulumi ESC environments
 shared/    Shared defaults imported by both policy/ and identity/ (Regions, policy names)
-scripts/   Workstation Pulumi CLI credential helper (scripts/pulumi-agent-credential-helper.sh)
+scripts/   Workstation credential helper and policy publish scripts
 ```
 
 > [!WARNING]
@@ -114,9 +114,10 @@ Policy configuration is keyed by policy name. Integration configuration must be 
 }
 ```
 
-To publish a self-contained version to Pulumi Cloud, update `version` in `policy/package.json`, build `policy/dist/`, and publish from `policy/dist/`:
+To publish a self-contained version to Pulumi Cloud and enable it on your organization's policy group, bump `version` in `policy/package.json` and run:
 
 ```sh
-npm run build:pack
-(cd policy/dist && pulumi policy publish <organization>)
+npm run publish:policy -- <organization>   # or omit <organization> when PULUMI_AGENT_ORG is set
 ```
+
+The script checks that `policy/package.json`'s version has not already been published, runs `policy/` checks and tests, builds `policy/dist/`, publishes the pack, and enables it with `policy/agent-sandbox-config` attached (override with `PULUMI_POLICY_CONFIG_ENV` or `PULUMI_POLICY_GROUP`).

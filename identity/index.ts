@@ -462,6 +462,24 @@ const provisionerBoundaryPolicy = new awsNative.iam.ManagedPolicy(
               Resource: '*',
             },
             {
+              // Permit AWS Cloud Control API for `aws-native` while keeping CloudFormation stacks,
+              // StackSets, and type registration blocked. Cloud Control invokes downstream handlers
+              // under the caller's session, so this boundary still governs every underlying API call.
+              Sid: 'AllowCloudControlApi',
+              Effect: 'Allow',
+              Action: [
+                'cloudformation:CreateResource',
+                'cloudformation:GetResource',
+                'cloudformation:UpdateResource',
+                'cloudformation:DeleteResource',
+                'cloudformation:ListResources',
+                'cloudformation:GetResourceRequestStatus',
+                'cloudformation:ListResourceRequests',
+                'cloudformation:CancelResourceRequest',
+              ],
+              Resource: '*',
+            },
+            {
               Sid: 'AllowIamRead',
               Effect: 'Allow',
               Action: ['iam:Get*', 'iam:List*', 'iam:Generate*'],

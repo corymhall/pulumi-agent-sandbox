@@ -31,6 +31,8 @@ void test("EXEC-003 permits explicitly reviewed starter resource types across pa
         "awsx:lb:ApplicationLoadBalancer",
         "aws:wafv2/webAcl:WebAcl",
         "aws:dynamodb/table:Table",
+        "aws:cloudfront/originRequestPolicy:OriginRequestPolicy",
+        "aws-native:cloudfront:OriginRequestPolicy",
     ]) {
         assert.deepEqual(await violations(resourceType), [], resourceType);
     }
